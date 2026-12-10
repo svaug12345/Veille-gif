@@ -40,9 +40,12 @@ CHAMPS :
  * Un appel à l'API Claude : on envoie un texte, on reçoit un texte.
  * `outils` sert uniquement aux signalements (recherche web).
  */
-async function demander(question, { maxTokens = 8000, outils = null } = {}) {
+async function demander(question, { maxTokens = 32000, outils = null } = {}) {
   if (!iaDisponible()) throw new Error("Pas de clé ANTHROPIC_API_KEY");
-  const corps = { model: MODELE, max_tokens: maxTokens, messages: [{ role: "user", content: question }] };
+  // Le modèle « réfléchit » avant de répondre, et cette réflexion compte dans max_tokens : avec une limite
+  // trop basse, la réponse est coupée au milieu. On prévoit donc large (on ne paie que ce qui est utilisé)
+  // et on demande un effort réduit, suffisant pour recopier un agenda.
+  const corps = { model: MODELE, max_tokens: maxTokens, output_config: { effort: "low" }, messages: [{ role: "user", content: question }] };
   if (outils) corps.tools = outils;
 
   // 3 essais : l'API peut répondre « surchargée » (529) ou « trop de demandes » (429) quelques secondes
@@ -54,6 +57,7 @@ async function demander(question, { maxTokens = 8000, outils = null } = {}) {
     });
     if (r.ok) {
       const json = await r.json();
+      if (json.stop_reason === "max_tokens") throw new Error("Réponse de l'IA coupée (trop longue)");
       // La réponse est une liste de blocs ; on ne garde que le texte
       return json.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     }
@@ -115,7 +119,7 @@ Ajoute "garder": false pour celles qui ne sont PAS une sortie selon les règles 
 Réponds UNIQUEMENT par un tableau JSON : [{"n":0,"public":"famille","categorie":"spectacle","garder":true}]
 
 ${lignes}`;
-  const liste = extraireJson(await demander(question, { maxTokens: 6000 }));
+  const liste = extraireJson(await demander(question));
   const parNumero = {};
   for (const x of Array.isArray(liste) ? liste : []) parNumero[x.n] = x;
   return parNumero;
@@ -144,10 +148,10 @@ Exemple de "recurrence" : {"titre":"Quiz du jeudi","jour":4,"heure":"20:30","cat
   // (modèle ou compte qui ne l'autorise pas), on recommence sans, plutôt que d'échouer.
   let reponse;
   try {
-    reponse = await demander(question, { maxTokens: 3000, outils: [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }] });
+    reponse = await demander(question, { maxTokens: 16000, outils: [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }] });
   } catch (e) {
     console.log(`  (recherche web indisponible : ${e.message.slice(0, 120)})`);
-    reponse = await demander(question, { maxTokens: 3000 });
+    reponse = await demander(question, { maxTokens: 16000 });
   }
   return extraireJson(reponse);
 }

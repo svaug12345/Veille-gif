@@ -366,7 +366,15 @@ async function lirePage(source, memoire, aujourdhui) {
   let brutes = jsonLd;
   let message = `${texte.length} caractères lus`;
   if (iaDisponible()) {
-    const parIa = await extraireSorties(texte, source, aujourdhui);
+    let parIa;
+    try { parIa = await extraireSorties(texte, source, aujourdhui); }
+    catch (e) {
+      // L'IA a échoué : plutôt que de perdre la source, on garde ce qu'on savait déjà et ce qui se lit sans elle.
+      // La mémoire reste inchangée : la page sera donc relue la nuit prochaine.
+      brutes = [...(memoire.sorties ?? []), ...jsonLd];
+      if (!brutes.length) throw e;
+      return { brutes, message: `lue sans l'IA (${String(e.message).slice(0, 120)})`, memoire };
+    }
     // Si la page fournit aussi du JSON-LD, on le garde : dedoublonner() fusionnera les deux
     brutes = [...parIa.map((s) => ({ ...s, classeParIa: true })), ...jsonLd];
     message += `, ${parIa.length} sorties trouvées par l'IA`;
@@ -471,10 +479,9 @@ async function principal() {
   console.log(`Signalements : ${bilanSignalements}`);
   ecrireJson(F_SOURCES, sources);
 
-  // ----- 2. Lecture des sources, l'une après l'autre (une panne n'arrête pas les autres) -----
-  const toutes = [];
-  const bilan = [];
-  for (const source of sources) {
+  // ----- 2. Lecture des sources, quatre à la fois (une panne n'arrête pas les autres) -----
+  const lus = [];      // une case par source, pour garder leur ordre même si elles finissent en désordre
+  const lireSource = async (source, rang) => {
     try {
       let brutes, message = "";
       if (source.type === "openagenda") {
@@ -487,15 +494,21 @@ async function principal() {
         etat.pages[source.id] = lu.memoire;
       }
       const propres = brutes.map((b) => nettoyer(b, source, aujourdhui)).filter(Boolean);
-      toutes.push(...propres);
       const attente = source.type === "page" && !iaDisponible() && propres.length === 0;
-      bilan.push({ id: source.id, nom: source.nom, etat: attente ? "attente" : "ok", nb: propres.length, message });
+      lus[rang] = { propres, bilan: { id: source.id, nom: source.nom, etat: attente ? "attente" : "ok", nb: propres.length, message } };
       console.log(`  ✔ ${source.nom} : ${propres.length} sortie(s) ${message ? `(${message})` : ""}`);
     } catch (e) {
-      bilan.push({ id: source.id, nom: source.nom, etat: "erreur", nb: 0, message: String(e.message).slice(0, 200) });
+      lus[rang] = { propres: [], bilan: { id: source.id, nom: source.nom, etat: "erreur", nb: 0, message: String(e.message).slice(0, 200) } };
       console.log(`  ✘ ${source.nom} : ${e.message}`);
     }
-  }
+  };
+  // Quatre « guichets » prennent chacun la source suivante dès qu'ils ont fini la précédente
+  let suivante = 0;
+  await Promise.all([1, 2, 3, 4].map(async () => {
+    while (suivante < sources.length) { const rang = suivante++; await lireSource(sources[rang], rang); }
+  }));
+  const toutes = lus.flatMap((l) => l.propres);
+  const bilan = lus.map((l) => l.bilan);
 
   // ----- 3. Sorties signalées à la main + rendez-vous réguliers -----
   const sourceManuelle = { id: "signalement", nom: "Signalé par Sébastien" };
@@ -515,7 +528,7 @@ async function principal() {
       try {
         const reponses = await classer(lot);
         lot.forEach((s, n) => { if (reponses[n]) etat.classes[s.id] = { p: reponses[n].public, c: reponses[n].categorie, g: reponses[n].garder !== false }; });
-      } catch (e) { console.log(`  Classement IA interrompu : ${e.message}`); break; }
+      } catch (e) { console.log(`  Un lot non classé : ${e.message}`); }
     }
   }
   let sorties = toutes.filter((s) => {
