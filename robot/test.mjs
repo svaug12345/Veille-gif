@@ -149,6 +149,7 @@ test("week-end : vendredi soir → dimanche, limites de trajet", () => {
   const sorties = [
     mk({ titre: "Samedi famille", debut: "2026-12-12" }),
     mk({ titre: "Soirée à deux", debut: "2026-12-11", heure: "20:30", public: "adultes" }),
+    mk({ titre: "Concert tout public", debut: "2026-12-13", public: "tous" }),
     mk({ titre: "Vendredi matin", debut: "2026-12-11", heure: "10:00" }),
     mk({ titre: "Trop loin", debut: "2026-12-12", voitureMin: 50 }),
     mk({ titre: "Loin mais RER", debut: "2026-12-12", voitureMin: 50, rerMin: 18 }),
@@ -158,10 +159,11 @@ test("week-end : vendredi soir → dimanche, limites de trajet", () => {
   const s = selection(sorties, "2026-12-10");
   assert.deepEqual(s.famille.map((x) => x.titre), ["Samedi famille", "Loin mais RER"]);
   assert.deepEqual(s.aDeux.map((x) => x.titre), ["Soirée à deux"]);
+  assert.deepEqual(s.pourTous.map((x) => x.titre), ["Concert tout public"]);
   assert.deepEqual(s.enCours.map((x) => x.titre), ["Expo longue"]);
   assert.equal(aPortee({ voitureMin: null, rerMin: null }), false);
   const mail = composer({ sorties, jour: "2026-12-10" }, "2026-12-10");
-  assert.match(mail.sujet, /3 idées/);
+  assert.match(mail.sujet, /4 idées/);
   assert.match(mail.html, /Samedi famille/);
 });
 

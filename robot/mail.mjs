@@ -39,7 +39,7 @@ const ecartJours = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a
 
 /**
  * Choisit et range les sorties du week-end.
- * Renvoie { famille, aDeux, enCours } : trois listes déjà triées.
+ * Renvoie { famille, pourTous, aDeux, enCours } : quatre listes déjà triées.
  */
 export function selection(sorties, aujourdhui) {
   const { vendredi, dimanche } = prochainWeekEnd(aujourdhui);
@@ -50,7 +50,8 @@ export function selection(sorties, aujourdhui) {
   const longues = (s) => ecartJours(s.debut, s.fin) > DUREE_LONGUE;
   const ponctuelles = duWeekEnd.filter((s) => !longues(s));
   return {
-    famille: ponctuelles.filter((s) => s.public !== "adultes"),
+    famille: ponctuelles.filter((s) => s.public === "famille"),
+    pourTous: ponctuelles.filter((s) => s.public !== "famille" && s.public !== "adultes"),
     aDeux: ponctuelles.filter((s) => s.public === "adultes"),
     enCours: duWeekEnd.filter(longues),
   };
@@ -90,9 +91,9 @@ function rubrique(titre, liste) {
 
 /** Fabrique le mail complet : { sujet, html, total }. */
 export function composer(donnees, aujourdhui) {
-  const { famille, aDeux, enCours } = selection(donnees.sorties, aujourdhui);
+  const { famille, pourTous, aDeux, enCours } = selection(donnees.sorties, aujourdhui);
   const { samedi, dimanche } = prochainWeekEnd(aujourdhui);
-  const total = famille.length + aDeux.length;
+  const total = famille.length + pourTous.length + aDeux.length;
   const sujet = `Ce week-end autour de Gif : ${total} idée${total > 1 ? "s" : ""} de sortie`;
   const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f2f7f7;font-family:Arial,Helvetica,sans-serif">
 <div style="max-width:620px;margin:0 auto;padding:22px 18px;background:#ffffff">
@@ -101,6 +102,7 @@ export function composer(donnees, aujourdhui) {
   <div style="font-size:14px;color:#4a6062">Samedi ${Number(samedi.slice(8))} et dimanche ${Number(dimanche.slice(8))} · à moins de ${VOITURE_MAX} min de voiture ou ${RER_MAX} min de RER</div>
   ${total === 0 ? `<p style="font-size:15px;color:#1c2b2d;margin-top:22px">Rien de particulier repéré pour ce week-end dans ce périmètre.</p>` : ""}
   ${rubrique("En famille", famille)}
+  ${rubrique("Pour tous", pourTous)}
   ${rubrique("À deux", aDeux)}
   ${rubrique("Toujours en cours", enCours.slice(0, 8))}
   <p style="font-size:12px;color:#7a9092;margin-top:28px">Veille mise à jour le ${echapper(donnees.jour ?? "")}. Les temps de trajet sont des estimations.
