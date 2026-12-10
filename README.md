@@ -48,3 +48,10 @@ d'invitation et quotas, écran d'administration avec interrupteurs par fonction,
 météo du week-end, alerte d'ouverture des réservations, liste « ça nous tente » partagée,
 filtre gratuit / petit prix, carte, suivi d'un lieu ou d'une troupe, carnet « on y est allés »,
 partage WhatsApp, notification de dernière minute.
+
+## Billetteries : où on en est
+
+Eventbrite refuse le robot (erreur 405) : source retirée le 10 déc. 2026. Pistes restantes pour
+capter ce que les billetteries mettent en avant, et l'état « complet » : HelloAsso (associations),
+Billetweb, les pages « agenda » de Fnac Spectacles et Ticketmaster (souvent fermées aux robots ou
+soumises à une clé d'accès). À reprendre une fois la clé IA en place.
