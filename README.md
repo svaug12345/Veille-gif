@@ -11,7 +11,7 @@ vie associative, plateau de Moulon… pour ne plus passer à côté.
 |---|---|
 | Robot de collecte (`robot/`) | écrit et vérifié par `node robot/test.mjs` ; première vraie lecture des sites à contrôler |
 | Mail du jeudi soir (`robot/mail.mjs`) | écrit ; attend le secret `RESEND_API_KEY` et le destinataire `MAIL_DEST` |
-| Appli Android (`app/`) | version 0.3.1 : réglages en plein écran et feuilles redessinées ; design « soir de fête » avec images, carte « À l'affiche », fiche détaillée, rubriques Paris et « Ça nous tente », carte OpenStreetMap, filtres (trajet, genres, gratuit, complet), partage, IA, signalement |
+| Appli Android (`app/`) | version 0.4.0 : couleurs SV, fiche avec genre et nom de la salle, pouces et partage en icônes, « Pas pour nous » qui propose de cacher un genre ou un mot, mots à éviter, maison sur la carte, publication Play Store (test interne) ; avant : réglages en plein écran et feuilles redessinées ; design « soir de fête » avec images, carte « À l'affiche », fiche détaillée, rubriques Paris et « Ça nous tente », carte OpenStreetMap, filtres (trajet, genres, gratuit, complet), partage, IA, signalement |
 | Interface tablette / ordinateur | reportée : pour l'instant, uniquement l'appli téléphone |
 
 ## Comment ça marche
@@ -29,6 +29,13 @@ Chaque changement dans `app/` poussé sur `main` (avec `versionCode` et `version
 un APK dans « Releases ». L'appli le repère à l'ouverture ; « Mettre à jour » ouvre le fichier dans le navigateur.
 La 0.3.0 s'installait elle-même : Google Play Protect l'a bloquée (10 déc. 2026), la fonction a été retirée.
 Pour de vraies mises à jour automatiques, la piste est le Play Store (test interne).
+
+## Publier sur le Play Store
+
+Le robot `publier.yml` (Actions → « Publier On sort ? ») fabrique le paquet `.aab` signé avec la clé d'envoi
+secrète (jamais dans le dépôt) et l'envoie sur la piste choisie (test interne par défaut).
+Secrets : `KEYSTORE_BASE64`, `STOREPASSWORD`, `KEYALIAS`, `KEYPASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`.
+Installée par le Play Store, l'appli ne cherche plus de version sur GitHub.
 
 ## Signaler un oubli
 

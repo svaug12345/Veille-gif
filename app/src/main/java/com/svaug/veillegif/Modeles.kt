@@ -17,7 +17,8 @@ data class Sortie(
     val debut: LocalDate,
     val fin: LocalDate,
     val heure: String?,        // "20:30" ou null
-    val lieu: String?,
+    val lieu: String?,         // nom de la salle (« Théâtre de la Chouette »)
+    val adresse: String?,      // la rue, si on la connaît
     val ville: String,
     val categorie: String,     // spectacle, concert, fete, marche…
     val publicVise: String,    // "famille", "adultes" ou "tous"
@@ -54,6 +55,7 @@ data class Sortie(
                 fin = o.texte("fin")?.let { LocalDate.parse(it) } ?: debut,
                 heure = o.texte("heure"),
                 lieu = o.texte("lieu"),
+                adresse = o.texte("adresse"),
                 ville = o.texte("ville") ?: "",
                 categorie = o.texte("categorie") ?: "autre",
                 publicVise = o.texte("public") ?: "tous",
@@ -180,5 +182,44 @@ object Dates {
         Periode.PLUS_TARD -> aujourdhui.plusDays(7) to aujourdhui.plusDays(120)
         // Paris et « Ça nous tente » : tout ce qui est à venir
         Periode.PARIS, Periode.ENVIES -> aujourdhui to aujourdhui.plusDays(120)
+    }
+}
+
+/**
+ * Comparaison de mots « à plat » : sans accents, sans majuscules, tirets et apostrophes remplacés par des espaces.
+ * Ainsi « Vide-greniers », « VIDE GRENIER » et « vide grenier » se reconnaissent.
+ */
+object Mots {
+    fun aPlat(texte: String): String =
+        java.text.Normalizer.normalize(texte, java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "")           // enlève les accents
+            .lowercase()
+            .replace(Regex("[^a-z0-9]+"), " ")
+            .trim()
+
+    /**
+     * true si `texte` (déjà à plat) contient le mot `mot`, au singulier comme au pluriel :
+     * « brocante » attrape aussi « brocantes », « vide grenier » attrape « vide greniers ».
+     */
+    fun contient(texte: String, mot: String): Boolean {
+        val m = aPlat(mot)
+        if (m.isEmpty()) return false
+        return Regex("\\b" + Regex.escape(m).removeSuffix("s") + "s?\\b").containsMatchIn(texte)
+    }
+
+    /** Petits mots sans intérêt pour un filtre. */
+    private val VIDES = setOf("avec", "pour", "dans", "chez", "sous", "entre", "des", "les", "une", "aux", "sur", "par",
+        "la", "le", "du", "de", "et", "en", "au", "noel", "fete", "grand", "grande", "petit", "petite", "edition", "saison",
+        "2026", "2027", "spectacle", "soiree", "journee")
+
+    /** Les mots d'un titre qui pourraient servir de filtre (« Vide-greniers de Bures » → « vide greniers », « bures »). */
+    fun candidats(titre: String): List<String> {
+        val liste = mutableListOf<String>()
+        // Les expressions composées connues passent en premier, en un seul morceau (accents gardés pour l'affichage)
+        Regex("vide[- ]?greniers?|foire à tout|bourses? aux \\w+|marché de noël", RegexOption.IGNORE_CASE).find(titre)?.let { liste += it.value.lowercase() }
+        titre.lowercase().split(Regex("[^\\p{L}0-9]+"))
+            .filter { it.length >= 5 && aPlat(it) !in VIDES && it.none(Char::isDigit) }
+            .forEach { mot -> if (liste.none { aPlat(it).contains(aPlat(mot)) }) liste += mot }
+        return liste.distinct().take(4)
     }
 }

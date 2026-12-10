@@ -76,6 +76,28 @@ object Reseau {
     }
 
     // ---------------------------------------------------------------------------------
+    // Adresse → position (pour placer « chez nous » sur la carte)
+    // ---------------------------------------------------------------------------------
+
+    /**
+     * Demande à Nominatim (le service de recherche d'OpenStreetMap, gratuit) la position d'une adresse.
+     * Renvoie (latitude, longitude). Sa règle d'usage : se présenter avec le nom de l'appli, une demande à la fois.
+     */
+    fun position(adresse: String): Pair<Double, Double> {
+        val url = okhttp3.HttpUrl.Builder().scheme("https").host("nominatim.openstreetmap.org").addPathSegment("search")
+            .addQueryParameter("q", adresse).addQueryParameter("format", "json").addQueryParameter("limit", "1")
+            .addQueryParameter("countrycodes", "fr").build()
+        val requete = Request.Builder().url(url).header("User-Agent", "OnSort/${BuildConfig.VERSION_NAME} (appli perso)").build()
+        client.newCall(requete).execute().use { r ->
+            if (!r.isSuccessful) throw Erreur("Le service de cartes répond ${r.code}")
+            val liste = JSONArray(r.body?.string() ?: "[]")
+            if (liste.length() == 0) throw Erreur("Adresse introuvable. Essaie avec la ville, ex. : 1 rue de la Paix, Gif-sur-Yvette")
+            val p = liste.getJSONObject(0)
+            return p.getString("lat").toDouble() to p.getString("lon").toDouble()
+        }
+    }
+
+    // ---------------------------------------------------------------------------------
     // Mises à jour de l'appli
     // ---------------------------------------------------------------------------------
 

@@ -70,6 +70,19 @@ object Carte {
             carte.overlays.add(repere)
         }
 
+        // « Chez nous » : un repère turquoise, posé en dernier pour passer au-dessus des autres
+        e.reglages.maison?.let { (lat, lon) ->
+            carte.overlays.add(Marker(carte).apply {
+                position = GeoPoint(lat, lon)
+                icon = ContextCompat.getDrawable(e, R.drawable.ic_home)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                title = "Chez nous"
+                setOnMarkerClickListener { m, _ -> m.showInfoWindow(); true }
+            })
+            // Hors rubrique Paris, la carte s'ouvre centrée sur la maison
+            if (!e.rubriqueParis) carte.controller.setCenter(GeoPoint(lat, lon))
+        }
+
         /** Une petite étiquette arrondie posée par-dessus la carte. */
         fun etiquette(texte: String, plein: Boolean) = TextView(e).apply {
             text = texte

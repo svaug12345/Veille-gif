@@ -27,12 +27,13 @@ object Visuels {
         "expo" to h("Expo", "#C2478C", "#6E1F4C", "🖼️"),
         "fete" to h("Fête", "#F2B84B", "#B8791A", "🎉"),
         "marche" to h("Marché", "#C9722B", "#7A3E10", "🧺"),
+        "brocante" to h("Brocante", "#A07A55", "#5A3F25", "🏺"),
         "atelier" to h("Atelier", "#4C9F70", "#22573A", "✂️"),
         "conference" to h("Conférence", "#5C6B8A", "#2E3850", "🎤"),
         "sport" to h("Sport", "#1FA3C8", "#0D5870", "🏃"),
         "nature" to h("Nature", "#6A994E", "#35552A", "🌳"),
     )
-    private val AUTRE = h("Sortie", "#3F6B70", "#1E3B3F", "✨")
+    private val AUTRE = h("Sortie", "#1D6B6E", "#0B4F55", "✨")   // teal SV
 
     /** Les catégories dans l'ordre où le filtre les propose : identifiant → nom affiché. */
     val CATEGORIES: List<Pair<String, String>> =

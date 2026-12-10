@@ -52,13 +52,6 @@
             android:src="@drawable/ic_settings" />
     </LinearLayout>
 
-    <!-- La guirlande de fanions, étirée sur toute la largeur -->
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="16dp"
-        android:importantForAccessibility="no"
-        android:scaleType="fitXY"
-        android:src="@drawable/guirlande" />
 
     <!-- Rubriques : des « pilules » qu'on fait glisser si elles ne tiennent pas toutes à l'écran -->
     <HorizontalScrollView

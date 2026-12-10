@@ -35,7 +35,34 @@ object PageReglages {
         }
 
         // ----- L'appli et sa mise à jour -----
-        corps.addView(CarteMiseAJour(e, permanente = true), LinearLayout.LayoutParams(large, ajuste))
+        // (installée par le Play Store, c'est lui qui s'occupe des mises à jour : on montre juste la version)
+        val playStore = MiseAJour.parLePlayStore(e)
+        if (playStore) corps.addView(Briques.texte(e, "On sort ? version ${BuildConfig.VERSION_NAME}, mise à jour par le Play Store", 14f))
+        else corps.addView(CarteMiseAJour(e, permanente = true), LinearLayout.LayoutParams(large, ajuste))
+
+        // ----- Chez nous -----
+        val maison = rubrique("Chez nous")
+        val adresse = Briques.champ(e, r.adresseMaison, "Ex. : 1 rue de la Paix, Gif-sur-Yvette")
+        val etatMaison = Briques.texte(e, if (r.maison != null) "✔ Placée sur la carte." else "Pas encore placée.", 14f, if (r.maison != null) R.color.famille else R.color.muted, margeHaut = 8)
+        maison.addView(Briques.champNomme(e, "Notre adresse, pour la voir sur la carte", adresse, margeHaut = 0))
+        maison.addView(etatMaison)
+        maison.addView(Briques.lien(e, "Placer sur la carte") {
+            val texte = adresse.text.toString().trim()
+            if (texte.isEmpty()) return@lien
+            etatMaison.text = "Recherche…"
+            Reseau.enArrierePlan(e, { Reseau.position(texte) }) { resultat ->
+                resultat.onSuccess {
+                    r.adresseMaison = texte
+                    r.maison = it
+                    etatMaison.text = "✔ Placée sur la carte."
+                    etatMaison.setTextColor(Briques.couleur(e, R.color.famille))
+                }.onFailure {
+                    etatMaison.text = it.message ?: "Adresse introuvable"
+                    etatMaison.setTextColor(Briques.couleur(e, R.color.alerte))
+                }
+            }
+        })
+        maison.addView(Briques.texte(e, "Enregistrée sur ce téléphone seulement.", 13f))
 
         // ----- Nos goûts -----
         val gouts = rubrique("Nos goûts")
@@ -83,7 +110,7 @@ object PageReglages {
         val etat = rubrique("La veille")
         remplirVeille(e, etat)
 
-        // ----- En-tête : retour, titre, guirlande -----
+        // ----- En-tête : retour et titre -----
         val entete = LinearLayout(e).apply {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(Briques.dp(e, 16), Briques.dp(e, 10), Briques.dp(e, 16), Briques.dp(e, 8))
@@ -98,8 +125,6 @@ object PageReglages {
         val page = Briques.colonne(e).apply {
             setBackgroundColor(Briques.couleur(e, R.color.bg))
             addView(entete)
-            addView(ImageView(e).apply { setImageResource(R.drawable.guirlande); scaleType = ImageView.ScaleType.FIT_XY },
-                LinearLayout.LayoutParams(large, Briques.dp(e, 16)))
             addView(NestedScrollView(e).apply { addView(corps) }, LinearLayout.LayoutParams(large, 0, 1f))
             // Empêche le premier champ de prendre le focus (et d'ouvrir le clavier) à l'ouverture
             isFocusableInTouchMode = true
@@ -119,13 +144,14 @@ object PageReglages {
             r.cleClaude = cle.text.toString()
             r.modeleClaude = modele.text.toString()
             r.profil = profil.text.toString()
+            r.adresseMaison = adresse.text.toString()
             e.afficher()
         }
         fenetre.show()
         page.requestFocus()
 
         // On regarde tout de suite s'il y a du neuf, sauf si on le sait déjà
-        if (MiseAJour.etat !is MiseAJour.Etat.Disponible) MiseAJour.verifier()
+        if (!playStore && MiseAJour.etat !is MiseAJour.Etat.Disponible) MiseAJour.verifier()
     }
 
     /** Le résumé de la collecte ; la longue liste des sources ne s'ouvre que si on la demande. */

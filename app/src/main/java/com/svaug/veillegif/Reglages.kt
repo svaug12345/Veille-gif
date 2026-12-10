@@ -28,7 +28,7 @@ class Reglages(ctx: Context) {
 
     /** Montrer aussi les sorties dont on ne connaît pas le temps de trajet. */
     var avecTrajetInconnu: Boolean
-        get() = prefs.getBoolean("avecTrajetInconnu", true)
+        get() = prefs.getBoolean("avecTrajetInconnu", false)
         set(v) = prefs.edit().putBoolean("avecTrajetInconnu", v).apply()
 
     // ----- Autres filtres (fenêtre « Filtrer ») -----
@@ -48,8 +48,29 @@ class Reglages(ctx: Context) {
         get() = prefs.getStringSet("categoriesMasquees", emptySet()) ?: emptySet()
         set(v) = prefs.edit().putStringSet("categoriesMasquees", v).apply()
 
+    /** Mots à éviter : toute sortie dont le titre, le résumé ou le lieu contient l'un d'eux est cachée. */
+    var motsExclus: Set<String>
+        get() = prefs.getStringSet("motsExclus", emptySet()) ?: emptySet()
+        set(v) = prefs.edit().putStringSet("motsExclus", v).apply()
+
     /** Nombre de filtres actifs en plus du trajet (pour l'afficher sur le bouton). */
-    fun filtresEnPlus(): Int = categoriesMasquees.size + (if (gratuitSeul) 1 else 0) + (if (masquerComplets) 1 else 0)
+    fun filtresEnPlus(): Int = categoriesMasquees.size + motsExclus.size + (if (gratuitSeul) 1 else 0) + (if (masquerComplets) 1 else 0)
+
+    // ----- Chez nous (point de départ, affiché sur la carte) -----
+    // Rangé sur le téléphone et non dans le code : le dépôt GitHub est public.
+
+    var adresseMaison: String
+        get() = prefs.getString("adresseMaison", "") ?: ""
+        set(v) = prefs.edit().putString("adresseMaison", v.trim()).apply()
+
+    /** Position de la maison, trouvée à partir de l'adresse (null tant qu'elle n'est pas placée). */
+    var maison: Pair<Double, Double>?
+        get() = if (prefs.contains("maisonLat")) prefs.getFloat("maisonLat", 0f).toDouble() to prefs.getFloat("maisonLon", 0f).toDouble() else null
+        set(v) {
+            val ed = prefs.edit()
+            if (v == null) ed.remove("maisonLat").remove("maisonLon") else ed.putFloat("maisonLat", v.first.toFloat()).putFloat("maisonLon", v.second.toFloat())
+            ed.apply()
+        }
 
     // ----- IA -----
 
@@ -148,7 +169,6 @@ class Reglages(ctx: Context) {
         const val F_IA = "ia"
         const val F_SIGNALER = "signaler"
         const val F_POUCES = "pouces"
-        const val F_AGENDA = "agenda"
         const val F_PARTAGE = "partage"
         const val F_AFFICHE = "affiche"
         const val F_PARIS = "paris"
@@ -167,7 +187,6 @@ class Reglages(ctx: Context) {
             Fonction(F_SIGNALER, ACCUEIL, "👀", "J'ai vu passer quelque chose", "Signaler un lieu que la veille a raté"),
             Fonction(F_MAJ_AUTO, ACCUEIL, "🎁", "Nouvelles versions", "Prévenir dès qu'une mise à jour existe"),
             Fonction(F_POUCES, FICHE, "♥️", "Ça nous tente", "Garder une sortie et classer selon nos goûts"),
-            Fonction(F_AGENDA, FICHE, "📅", "Agenda", "Ajouter la sortie à l'agenda du téléphone"),
             Fonction(F_PARTAGE, FICHE, "💬", "Partage", "Envoyer la sortie par WhatsApp, SMS…"),
         )
     }

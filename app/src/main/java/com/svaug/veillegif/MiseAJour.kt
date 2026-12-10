@@ -1,5 +1,7 @@
 package com.svaug.veillegif
 
+import android.content.Context
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 
@@ -43,6 +45,19 @@ object MiseAJour {
             observateurs.toList().forEach { it(nouveau) }
         }
     }
+
+    /**
+     * true si l'appli a été installée par le Play Store : c'est alors lui qui la met à jour,
+     * et la version GitHub (signée avec une autre clé) ne pourrait de toute façon pas la remplacer.
+     */
+    fun parLePlayStore(ctx: Context): Boolean = try {
+        val installeur = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            ctx.packageManager.getInstallSourceInfo(ctx.packageName).installingPackageName
+        } else {
+            @Suppress("DEPRECATION") ctx.packageManager.getInstallerPackageName(ctx.packageName)
+        }
+        installeur == "com.android.vending"
+    } catch (e: Exception) { false }
 
     /** Compare la version installée à la dernière publiée. */
     fun verifier() {

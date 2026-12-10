@@ -11,6 +11,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import android.graphics.drawable.GradientDrawable
 import androidx.core.widget.NestedScrollView
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
@@ -100,7 +101,34 @@ object Dialogues {
         Visuels.CATEGORIES.forEach { (identifiant, nom) -> genres.addView(pastille(e, identifiant, nom, masquees)) }
         boite.addView(genres)
 
+        // --- Mots à éviter : « brocante », « loto »… (aussi proposés après un pouce baissé)
+        boite.addView(Briques.titre(e, "Mots à éviter", 19f, margeHaut = 18))
+        boite.addView(Briques.texte(e, "Toute sortie qui contient l'un de ces mots est cachée. Touche un mot pour le retirer.").apply { setPadding(0, 0, 0, Briques.dp(e, 6)) })
+        val mots = r.motsExclus.toMutableSet()
+        val groupeMots = ChipGroup(e)
+        fun ajouterPastille(mot: String) = groupeMots.addView(Chip(e).apply {
+            text = "$mot  ✕"
+            textSize = 14f
+            chipBackgroundColor = ColorStateList.valueOf(Briques.couleur(e, R.color.track))
+            setTextColor(Briques.couleur(e, R.color.text))
+            setOnClickListener { mots.remove(mot); groupeMots.removeView(this) }
+        })
+        mots.sorted().forEach { ajouterPastille(it) }
+        boite.addView(groupeMots)
+        val nouveauMot = Briques.champ(e, "", "Ajouter un mot (ex. : brocante)")
+        nouveauMot.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+        nouveauMot.setOnEditorActionListener { _, _, _ ->
+            val mot = nouveauMot.text.toString().trim().lowercase()
+            if (mot.length >= 3 && mots.add(mot)) ajouterPastille(mot)
+            nouveauMot.setText("")
+            true
+        }
+        boite.addView(nouveauMot, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Briques.dp(e, 6) })
+
         Briques.feuille(e, "Filtrer", boite, "Voir les sorties") {
+            // Un mot tapé sans valider compte quand même
+            nouveauMot.text.toString().trim().lowercase().takeIf { it.length >= 3 }?.let { mots.add(it) }
+            r.motsExclus = mots.toSet()
             r.voitureMax = voiture.value.toInt()
             r.rerMax = rer.value.toInt()
             r.avecTrajetInconnu = avecInconnu
@@ -248,13 +276,28 @@ $lignes"""
             s.heure != null -> "$jour à ${Dates.heure(s.heure)}"
             else -> jour
         }
+        val habillage = Visuels.de(s.categorie)
         val corps = LinearLayout(e).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(Briques.dp(e, 20), Briques.dp(e, 16), Briques.dp(e, 20), Briques.dp(e, 28))
+            // Le genre en premier : on sait tout de suite de quoi il s'agit (théâtre, concert, brocante…)
+            addView(TextView(e).apply {
+                text = "${habillage.symbole}  ${if (s.categorie == "autre") "Sortie" else habillage.nom}".uppercase()
+                textSize = 12f
+                letterSpacing = 0.08f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setTextColor(android.graphics.Color.WHITE)
+                background = GradientDrawable().apply { cornerRadius = Briques.dp(e, 6).toFloat(); setColor(habillage.fonce) }
+                setPadding(Briques.dp(e, 10), Briques.dp(e, 5), Briques.dp(e, 10), Briques.dp(e, 5))
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = Briques.dp(e, 10) })
             addView(Briques.texte(e, quand, 14f, R.color.accent).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) })
             addView(Briques.titre(e, s.titre, 24f, margeHaut = 4))
-            val lieu = listOfNotNull(s.lieu, s.ville.ifBlank { null }).distinct().joinToString(", ")
-            if (lieu.isNotEmpty()) addView(Briques.texte(e, lieu, 15f, R.color.muted, margeHaut = 6))
+
+            // Où : le nom de la salle en clair, puis l'adresse et la ville
+            if (!s.lieu.isNullOrBlank()) addView(Briques.texte(e, "📍  ${s.lieu}", 16f, R.color.text, margeHaut = 8).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) })
+            val ou = listOfNotNull(s.adresse, s.ville.ifBlank { null }).distinct().joinToString(", ")
+            if (ou.isNotEmpty()) addView(Briques.texte(e, if (s.lieu.isNullOrBlank()) "📍  $ou" else ou, 15f, R.color.muted, margeHaut = if (s.lieu.isNullOrBlank()) 8 else 2))
+
             val infos = infosPratiques(e, s)
             if (infos.isNotEmpty()) addView(TextView(e).apply {
                 text = infos
@@ -265,25 +308,21 @@ $lignes"""
             if (s.resume != null) addView(Briques.texte(e, s.resume, 15f, R.color.text, margeHaut = 14))
             if (s.sourceNom.isNotEmpty()) addView(Briques.texte(e, "Repéré sur : ${s.sourceNom}", 12f, R.color.muted, margeHaut = 12))
 
-            // --- Les actions, de la plus utile à la moins utile
+            // --- Les actions : la page de réservation, puis trois boutons ronds (pouces, partage)
+            addView(View(e), LinearLayout.LayoutParams(1, Briques.dp(e, 18)))
+            val ronds = LinearLayout(e).apply { gravity = android.view.Gravity.CENTER_VERTICAL }
             if (!s.url.isNullOrBlank()) {
-                addView(View(e), LinearLayout.LayoutParams(1, Briques.dp(e, 16)))   // un peu d'air avant les boutons
-                addView(Briques.bouton(e, if (s.complet) "Voir la page (annoncé complet)" else "Voir la page et réserver", plein = true) { e.ouvrir(s.url) })
+                ronds.addView(Briques.bouton(e, if (s.complet) "Voir (annoncé complet)" else "Voir et réserver", plein = true) { e.ouvrir(s.url) },
+                    LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Briques.dp(e, 6) })
             }
             if (r.actif(Reglages.F_POUCES)) {
                 val tente = r.avis(s) == 1
-                addView(Briques.rangee(e,
-                    Briques.bouton(e, if (tente) "♥ Ça nous tente (retirer)" else "♥ Ça nous tente", plein = false) { feuille.dismiss(); e.pouceLeve(s) },
-                    Briques.bouton(e, "Pas pour nous", plein = false) { feuille.dismiss(); e.pouceBaisse(s) },
-                ))
+                ronds.addView(Briques.rond(e, R.drawable.ic_thumb_up, if (tente) "Retirer de « Ça nous tente »" else "Ça nous tente", actif = tente) { feuille.dismiss(); e.pouceLeve(s) })
+                ronds.addView(Briques.rond(e, R.drawable.ic_thumb_down, "Pas pour nous", actif = false) { feuille.dismiss(); e.pouceBaisse(s) })
             }
-            val agenda = if (r.actif(Reglages.F_AGENDA)) Briques.bouton(e, "Mettre à l'agenda", plein = false) { e.ajouterAgenda(s) } else null
-            val partage = if (r.actif(Reglages.F_PARTAGE)) Briques.bouton(e, "Partager", plein = false) { e.partager(s) } else null
-            if (agenda != null && partage != null) addView(Briques.rangee(e, agenda, partage))
-            else (agenda ?: partage)?.let { seul ->
-                addView(View(e), LinearLayout.LayoutParams(1, Briques.dp(e, 10)))
-                addView(seul)
-            }
+            if (r.actif(Reglages.F_PARTAGE)) ronds.addView(Briques.rond(e, R.drawable.ic_share, "Partager", actif = false) { e.partager(s) })
+            addView(ronds)
+            if (r.actif(Reglages.F_POUCES)) addView(Briques.texte(e, "👍 ça nous tente   ·   👎 pas pour nous", 12f, R.color.muted, margeHaut = 8).apply { gravity = android.view.Gravity.END })
         }
 
         val page = LinearLayout(e).apply {
@@ -296,5 +335,37 @@ $lignes"""
         // Les coins arrondis de la feuille découpent aussi la photo
         feuille.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.clipToOutline = true
         Briques.ouvrirEnGrand(feuille)
+    }
+
+    // =====================================================================================
+    // « Pas pour nous » : la sortie est cachée ; faut-il cacher aussi ce qui lui ressemble ?
+    // =====================================================================================
+
+    fun pasPourNous(e: MainActivity, s: Sortie) {
+        val r = e.reglages
+        val habillage = Visuels.de(s.categorie)
+        val boite = Briques.colonne(e)
+        var feuille: BottomSheetDialog? = null
+
+        /** Une grande ligne cliquable : un symbole, une phrase. */
+        fun choix(symbole: String, libelle: String, action: () -> Unit) = boite.addView(Briques.ligneChoix(e, symbole, libelle) {
+            action()
+            feuille?.dismiss()
+        })
+
+        boite.addView(Briques.texte(e, "« ${s.titre} » ne s'affichera plus. Veux-tu cacher aussi ce qui lui ressemble ?", 15f, R.color.text).apply { setPadding(0, 0, 0, Briques.dp(e, 10)) })
+        if (s.categorie != "autre") choix(habillage.symbole, "Tout le genre « ${habillage.nom} »") {
+            r.categoriesMasquees = r.categoriesMasquees + s.categorie
+            e.afficher(); e.message("Genre « ${habillage.nom} » caché. Il se rallume dans Filtrer.")
+        }
+        Mots.candidats(s.titre).forEach { mot ->
+            choix("🚫", "Tout ce qui parle de « $mot »") {
+                r.motsExclus = r.motsExclus + mot
+                e.afficher(); e.message("« $mot » ajouté aux mots à éviter (dans Filtrer).")
+            }
+        }
+        choix("↩️", "Annuler : la remettre dans la liste") { e.annulerPouceBaisse(s) }
+
+        feuille = Briques.feuille(e, "Pas pour nous", boite, "Juste celle-ci") { true }
     }
 }

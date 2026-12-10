@@ -4,7 +4,6 @@ import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
-import android.provider.CalendarContract
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -108,8 +107,11 @@ class MainActivity : AppCompatActivity() {
         afficher()
 
         // ----- Mise à jour de l'appli : la carte n'apparaît que s'il y a une nouvelle version -----
-        findViewById<FrameLayout>(R.id.zoneMiseAJour).addView(CarteMiseAJour(this, permanente = false))
-        if (reglages.actif(Reglages.F_MAJ_AUTO)) MiseAJour.verifier()
+        // Installée depuis le Play Store, l'appli est mise à jour par le Play Store : rien à vérifier ici
+        if (!MiseAJour.parLePlayStore(this)) {
+            findViewById<FrameLayout>(R.id.zoneMiseAJour).addView(CarteMiseAJour(this, permanente = false))
+            if (reglages.actif(Reglages.F_MAJ_AUTO)) MiseAJour.verifier()
+        }
         if (reglages.vientDEtreMiseAJour()) {
             Snackbar.make(racine, "C'est à jour : version ${BuildConfig.VERSION_NAME}", Snackbar.LENGTH_LONG).show()
         }
@@ -178,6 +180,11 @@ class MainActivity : AppCompatActivity() {
         if (categorie in reglages.categoriesMasquees) return false
         if (reglages.gratuitSeul && s.gratuit != true) return false
         if (reglages.masquerComplets && s.complet) return false
+        val mots = reglages.motsExclus
+        if (mots.isNotEmpty()) {
+            val texte = Mots.aPlat("${s.titre} ${s.resume ?: ""} ${s.lieu ?: ""}")
+            if (mots.any { Mots.contient(texte, it) }) return false
+        }
         return true
     }
 
@@ -311,25 +318,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Ouvre l'agenda du téléphone avec la sortie pré-remplie (on choisit ensuite l'agenda « Famille »). */
-    fun ajouterAgenda(s: Sortie) {
-        val heure = try { s.heure?.let { LocalTime.parse(it) } } catch (e: Exception) { null }
-        val jour = Dates.plusTardif(s.debut, LocalDate.now(PARIS))
-        val debut = jour.atTime(heure ?: LocalTime.of(10, 0)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        val intention = Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI)
-            .putExtra(CalendarContract.Events.TITLE, s.titre)
-            .putExtra(CalendarContract.Events.EVENT_LOCATION, listOfNotNull(s.lieu, s.ville.ifBlank { null }).joinToString(", "))
-            .putExtra(CalendarContract.Events.DESCRIPTION, listOfNotNull(s.resume, s.prix, s.url).joinToString("\n\n"))
-            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, debut)
-            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, debut + 2 * 3600 * 1000L)   // 2 heures par défaut
-            .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, heure == null)
-        try {
-            startActivity(intention)
-        } catch (e: Exception) {
-            Toast.makeText(this, "Aucune appli d'agenda trouvée", Toast.LENGTH_SHORT).show()
-        }
-    }
-
     /** Propose d'envoyer la sortie par WhatsApp, SMS, mail… (Android affiche la liste des applis). */
     fun partager(s: Sortie) {
         val aujourdhui = LocalDate.now(PARIS)
@@ -355,17 +343,24 @@ class MainActivity : AppCompatActivity() {
         afficher()
     }
 
-    /** Pouce baissé : la sortie disparaît (avec un bouton « Annuler » pendant quelques secondes). */
+    /**
+     * Pouce baissé : la sortie disparaît, puis une feuille propose d'aller plus loin
+     * (cacher tout son genre, ou tout ce qui contient un mot comme « brocante »).
+     */
     fun pouceBaisse(s: Sortie) {
         if (reglages.avis(s) != -1) reglages.donnerAvis(s, -1)
         afficher()
-        Snackbar.make(racine, "Sortie masquée", Snackbar.LENGTH_LONG)
-            .setAction("Annuler") {
-                reglages.donnerAvis(s, -1)   // le même pouce une deuxième fois annule l'avis
-                afficher()
-            }
-            .show()
+        Dialogues.pasPourNous(this, s)
     }
+
+    /** Annule le pouce baissé (bouton « Annuler » de la feuille). */
+    fun annulerPouceBaisse(s: Sortie) {
+        if (reglages.avis(s) == -1) reglages.donnerAvis(s, -1)   // le même pouce une deuxième fois annule l'avis
+        afficher()
+    }
+
+    /** Un petit message en bas de l'écran. */
+    fun message(texte: String) = Snackbar.make(racine, texte, Snackbar.LENGTH_LONG).show()
 
     companion object {
         /** Toutes les dates de l'appli sont comptées à l'heure de Paris. */

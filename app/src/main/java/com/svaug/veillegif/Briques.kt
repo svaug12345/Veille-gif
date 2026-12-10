@@ -65,7 +65,7 @@ object Briques {
     private fun avecOnde(e: MainActivity, fond: GradientDrawable, rayon: Int) =
         RippleDrawable(ColorStateList.valueOf(Color.parseColor("#33FFFFFF")), fond, arrondi(e, rayon, Color.WHITE))
 
-    /** Un gros bouton arrondi. `plein` : rempli en jaune (action principale) ; sinon simplement entouré. */
+    /** Un gros bouton arrondi. `plein` : rempli en teal (action principale) ; sinon simplement entouré. */
     fun bouton(e: MainActivity, libelle: String, plein: Boolean, action: () -> Unit) = TextView(e).apply {
         text = libelle
         textSize = 15f
@@ -79,7 +79,33 @@ object Briques {
         setOnClickListener { action() }
     }
 
-    /** Une ligne de texte jaune sur laquelle on peut appuyer. */
+    /** Un bouton rond avec une icône (pouces, partage). `actif` : rempli en teal. */
+    fun rond(e: MainActivity, icone: Int, description: String, actif: Boolean, action: () -> Unit) = ImageButton(e).apply {
+        setImageResource(icone)
+        contentDescription = description
+        setColorFilter(couleur(e, if (actif) R.color.onAccent else R.color.text))
+        val fond = if (actif) arrondi(e, 25, couleur(e, R.color.accent)) else arrondi(e, 25, Color.TRANSPARENT, couleur(e, R.color.muted))
+        background = avecOnde(e, fond, 25)
+        setPadding(dp(e, 13), dp(e, 13), dp(e, 13), dp(e, 13))
+        scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+        layoutParams = LinearLayout.LayoutParams(dp(e, 50), dp(e, 50)).apply { marginStart = dp(e, 6) }
+        setOnClickListener { action() }
+    }
+
+    /** Une grande ligne de choix (symbole dans une pastille + phrase), dans une carte. */
+    fun ligneChoix(e: MainActivity, symbole: String, libelle: String, action: () -> Unit) = LinearLayout(e).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = dp(e, 58)
+        setPadding(dp(e, 12), dp(e, 6), dp(e, 12), dp(e, 6))
+        background = avecOnde(e, arrondi(e, 14, couleur(e, R.color.bg)), 14)
+        addView(TextView(e).apply { text = symbole; textSize = 18f; gravity = Gravity.CENTER; background = arrondi(e, 12, couleur(e, R.color.track)) },
+            LinearLayout.LayoutParams(dp(e, 40), dp(e, 40)).apply { marginEnd = dp(e, 14) })
+        addView(texte(e, libelle, 16f, R.color.text), LinearLayout.LayoutParams(0, AJUSTE, 1f))
+        layoutParams = LinearLayout.LayoutParams(LARGE, AJUSTE).apply { bottomMargin = dp(e, 8) }
+        setOnClickListener { action() }
+    }
+
+    /** Une ligne de texte teal sur laquelle on peut appuyer. */
     fun lien(e: MainActivity, libelle: String, action: (TextView) -> Unit) = TextView(e).apply {
         text = libelle
         textSize = 15f

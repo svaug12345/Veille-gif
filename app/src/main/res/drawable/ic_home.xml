@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp"
+    android:viewportWidth="40" android:viewportHeight="40">
+    <!-- Repère « chez nous » sur la carte : une pastille teal SV avec une maison -->
+    <path android:fillColor="#FF0E1A1C" android:pathData="M20,2a18,18 0 1,0 0.01,0z"/>
+    <path android:fillColor="#FF3CC2B8" android:pathData="M20,4a16,16 0 1,0 0.01,0z"/>
+    <path android:fillColor="#FF062022" android:pathData="M20,11 L29,18.5 L26.5,18.5 L26.5,28 L22,28 L22,22 L18,22 L18,28 L13.5,28 L13.5,18.5 L11,18.5 Z"/>
+</vector>

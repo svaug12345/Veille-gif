@@ -12,25 +12,34 @@ android {
         minSdk = 26          // Android 8 minimum
         targetSdk = 36
         // ⚠️ À augmenter à CHAQUE mise à jour (versionCode +1, versionName au choix)
-        versionCode = 5
-        versionName = "0.3.1"
+        versionCode = 6
+        versionName = "0.4.0"
     }
 
-    // Clé de signature fixe : indispensable pour installer une mise à jour
-    // par-dessus l'ancienne version sans tout désinstaller (et sans perdre ses réglages).
+    // Deux clés de signature :
+    //  - « github » : la clé d'origine, publique (elle est dans le dépôt), pour l'APK des Releases GitHub ;
+    //  - « play »   : la clé secrète d'envoi au Play Store. Elle n'est JAMAIS dans le dépôt : le robot
+    //                 publier.yml la recrée à partir des secrets GitHub et donne son chemin dans UPLOAD_KEYSTORE.
+    val clePlay = System.getenv("UPLOAD_KEYSTORE")
     signingConfigs {
-        create("release") {
+        create("github") {
             storeFile = file("veillegif.jks")
             storePassword = "veillegif"
             keyAlias = "veillegif"
             keyPassword = "veillegif"
+        }
+        if (clePlay != null) create("play") {
+            storeFile = file(clePlay)
+            storePassword = System.getenv("UPLOAD_STOREPASSWORD")
+            keyAlias = System.getenv("UPLOAD_KEYALIAS")
+            keyPassword = System.getenv("UPLOAD_KEYPASSWORD")
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.getByName(if (clePlay != null) "play" else "github")
         }
     }
 
