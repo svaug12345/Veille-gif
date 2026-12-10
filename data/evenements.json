@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T18:04:32.556Z",
+ "maj": "2026-12-10T18:12:44.652Z",
  "jour": "2026-12-10",
  "ia": false,
  "nb": 560,
@@ -16,7 +16,7 @@
    "nom": "Ville de Gif-sur-Yvette",
    "etat": "attente",
    "nb": 0,
-   "message": "11378 caractères lus — en attente de la clé IA pour en extraire les sorties"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "mjc-cyrano",
@@ -44,7 +44,7 @@
    "nom": "Ville de Saint-Rémy-lès-Chevreuse",
    "etat": "attente",
    "nb": 0,
-   "message": "page inchangée depuis la dernière lecture"
+   "message": "12597 caractères lus — en attente de la clé IA pour en extraire les sorties"
   },
   {
    "id": "villebon",
@@ -58,21 +58,21 @@
    "nom": "Ville des Ulis (dont l'espace Boris Vian)",
    "etat": "attente",
    "nb": 0,
-   "message": "3975 caractères lus — en attente de la clé IA pour en extraire les sorties"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-palaiseau",
    "nom": "Alentoor (agenda local, Palaiseau)",
    "etat": "ok",
    "nb": 15,
-   "message": "16289 caractères lus, 30 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "universite-paris-saclay",
    "nom": "Université Paris-Saclay (plateau de Moulon : Lumen, Scène de recherche…)",
    "etat": "attente",
    "nb": 0,
-   "message": "8075 caractères lus — en attente de la clé IA pour en extraire les sorties"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "opera-massy",
@@ -86,7 +86,7 @@
    "nom": "Théâtre de Saint-Quentin-en-Yvelines",
    "etat": "attente",
    "nb": 0,
-   "message": "2953 caractères lus — en attente de la clé IA pour en extraire les sorties"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "chevreuse",
@@ -114,105 +114,105 @@
    "nom": "Alentoor (agenda local, Gif)",
    "etat": "ok",
    "nb": 20,
-   "message": "18668 caractères lus, 30 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-orsay",
    "nom": "Alentoor (agenda local, Orsay)",
    "etat": "ok",
    "nb": 15,
-   "message": "16929 caractères lus, 31 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "vide-greniers",
    "nom": "Vide-greniers et brocantes autour de Gif",
    "etat": "ok",
    "nb": 85,
-   "message": "25251 caractères lus, 85 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-saint-remy",
    "nom": "Alentoor (agenda local, Saint-Rémy)",
    "etat": "ok",
    "nb": 26,
-   "message": "17971 caractères lus, 31 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-bures-sur-yvette",
    "nom": "Alentoor (agenda local, Bures-sur-Yvette)",
    "etat": "ok",
    "nb": 17,
-   "message": "17481 caractères lus, 32 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-les-ulis",
    "nom": "Alentoor (agenda local, Les Ulis)",
    "etat": "ok",
    "nb": 17,
-   "message": "17377 caractères lus, 31 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-villebon-sur-yvette",
    "nom": "Alentoor (agenda local, Villebon-sur-Yvette)",
    "etat": "ok",
    "nb": 18,
-   "message": "18479 caractères lus, 34 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-chevreuse",
    "nom": "Alentoor (agenda local, Chevreuse)",
    "etat": "ok",
    "nb": 27,
-   "message": "17435 caractères lus, 31 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-massy",
    "nom": "Alentoor (agenda local, Massy)",
    "etat": "ok",
    "nb": 23,
-   "message": "15505 caractères lus, 30 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-saclay",
    "nom": "Alentoor (agenda local, Saclay)",
    "etat": "ok",
    "nb": 22,
-   "message": "19836 caractères lus, 34 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-limours",
    "nom": "Alentoor (agenda local, Limours)",
    "etat": "ok",
    "nb": 24,
-   "message": "17892 caractères lus, 33 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-igny",
    "nom": "Alentoor (agenda local, Igny)",
    "etat": "ok",
    "nb": 17,
-   "message": "16895 caractères lus, 30 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-jouy-en-josas",
    "nom": "Alentoor (agenda local, Jouy-en-Josas)",
    "etat": "ok",
    "nb": 26,
-   "message": "20547 caractères lus, 31 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-gometz-le-chatel",
    "nom": "Alentoor (agenda local, Gometz-le-Châtel)",
    "etat": "ok",
    "nb": 19,
-   "message": "17455 caractères lus, 32 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "alentoor-versailles",
    "nom": "Alentoor (agenda local, Versailles)",
    "etat": "ok",
    "nb": 29,
-   "message": "20518 caractères lus, 30 sorties lues sans IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "paris",
@@ -220,6 +220,41 @@
    "etat": "ok",
    "nb": 160,
    "message": ""
+  },
+  {
+   "id": "eventbrite-gif-sur-yvette",
+   "nom": "Eventbrite (billetterie, Gif-sur-Yvette)",
+   "etat": "erreur",
+   "nb": 0,
+   "message": "HTTP 405"
+  },
+  {
+   "id": "eventbrite-orsay",
+   "nom": "Eventbrite (billetterie, Orsay)",
+   "etat": "erreur",
+   "nb": 0,
+   "message": "HTTP 405"
+  },
+  {
+   "id": "eventbrite-massy",
+   "nom": "Eventbrite (billetterie, Massy)",
+   "etat": "erreur",
+   "nb": 0,
+   "message": "HTTP 405"
+  },
+  {
+   "id": "eventbrite-palaiseau",
+   "nom": "Eventbrite (billetterie, Palaiseau)",
+   "etat": "erreur",
+   "nb": 0,
+   "message": "HTTP 405"
+  },
+  {
+   "id": "eventbrite-versailles",
+   "nom": "Eventbrite (billetterie, Versailles)",
+   "etat": "erreur",
+   "nb": 0,
+   "message": "HTTP 405"
   }
  ],
  "sorties": [
@@ -6280,31 +6315,6 @@
    "rerMin": null
   },
   {
-   "titre": "Au Moulin Comedy Club !",
-   "debut": "2026-12-16",
-   "fin": "2026-12-16",
-   "heure": "19:00",
-   "lieu": "Le Moulin à Café",
-   "ville": "Paris",
-   "lat": 48.85658,
-   "lon": 2.35183,
-   "categorie": "spectacle",
-   "public": "tous",
-   "ageMin": 16,
-   "gratuit": true,
-   "prix": "Sorte au chapeau",
-   "resume": "6ème édition de la scène stand-up du Moulin à Café !",
-   "url": "https://www.paris.fr/evenements/au-moulin-comedy-club-128119",
-   "image": "https://cdn.paris.fr/qfapv4/2026/11/13/huge-f6a627ba581523287b2cdc207dc6045e.jpg",
-   "autresDates": null,
-   "source": "paris",
-   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
-   "zone": "paris",
-   "id": "3641e122cdf4",
-   "voitureMin": 50,
-   "rerMin": 56
-  },
-  {
    "titre": "En pente - Marie-Louise Bischofberger",
    "debut": "2026-12-16",
    "fin": "2026-12-16",
@@ -6328,6 +6338,31 @@
    "id": "eb19a126170d",
    "voitureMin": 50,
    "rerMin": null
+  },
+  {
+   "titre": "Au Moulin Comedy Club !",
+   "debut": "2026-12-16",
+   "fin": "2026-12-16",
+   "heure": "19:00",
+   "lieu": "Le Moulin à Café",
+   "ville": "Paris",
+   "lat": 48.85658,
+   "lon": 2.35183,
+   "categorie": "spectacle",
+   "public": "tous",
+   "ageMin": 16,
+   "gratuit": true,
+   "prix": "Sorte au chapeau",
+   "resume": "6ème édition de la scène stand-up du Moulin à Café !",
+   "url": "https://www.paris.fr/evenements/au-moulin-comedy-club-128119",
+   "image": "https://cdn.paris.fr/qfapv4/2026/11/13/huge-f6a627ba581523287b2cdc207dc6045e.jpg",
+   "autresDates": null,
+   "source": "paris",
+   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
+   "zone": "paris",
+   "id": "3641e122cdf4",
+   "voitureMin": 50,
+   "rerMin": 56
   },
   {
    "titre": "Jerome Sabbagh Quartet - Stand Up!",
@@ -6801,31 +6836,6 @@
    "rerMin": null
   },
   {
-   "titre": "Concert de Noël",
-   "debut": "2026-12-17",
-   "fin": "2026-12-17",
-   "heure": "18:00",
-   "lieu": "Conservatoire Municipal W. A. Mozart (Centre)",
-   "ville": "Paris",
-   "lat": 48.86153,
-   "lon": 2.34752,
-   "categorie": "concert",
-   "public": "tous",
-   "ageMin": null,
-   "gratuit": true,
-   "prix": null,
-   "resume": "Rendez-vous pour un moment de partage et de convivialité",
-   "url": "https://www.paris.fr/evenements/concert-de-noel-127671",
-   "image": "https://cdn.paris.fr/qfapv4/2026/11/17/huge-cfd84d3123754af950ee45fa9e0e2965.jpg",
-   "autresDates": null,
-   "source": "paris",
-   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
-   "zone": "paris",
-   "id": "46c7542d0db6",
-   "voitureMin": 50,
-   "rerMin": 49
-  },
-  {
    "titre": "Tickles • Antimoine",
    "debut": "2026-12-17",
    "fin": "2026-12-17",
@@ -6849,6 +6859,31 @@
    "id": "75607ca608c3",
    "voitureMin": 50,
    "rerMin": null
+  },
+  {
+   "titre": "Concert de Noël",
+   "debut": "2026-12-17",
+   "fin": "2026-12-17",
+   "heure": "18:00",
+   "lieu": "Conservatoire Municipal W. A. Mozart (Centre)",
+   "ville": "Paris",
+   "lat": 48.86153,
+   "lon": 2.34752,
+   "categorie": "concert",
+   "public": "tous",
+   "ageMin": null,
+   "gratuit": true,
+   "prix": null,
+   "resume": "Rendez-vous pour un moment de partage et de convivialité",
+   "url": "https://www.paris.fr/evenements/concert-de-noel-127671",
+   "image": "https://cdn.paris.fr/qfapv4/2026/11/17/huge-cfd84d3123754af950ee45fa9e0e2965.jpg",
+   "autresDates": null,
+   "source": "paris",
+   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
+   "zone": "paris",
+   "id": "46c7542d0db6",
+   "voitureMin": 50,
+   "rerMin": 49
   },
   {
    "titre": "QUATRE JOURS À PARIS",
