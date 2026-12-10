@@ -15,6 +15,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -538,7 +539,8 @@ class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<Recycle
         v.quand.text = moment
         v.quand.visibility = if (moment.isEmpty()) View.GONE else View.VISIBLE
         v.categorie.text = habillage.nom
-        v.categorie.setTextColor(habillage.clair)
+        // Couleur éclaircie : certaines (cinéma, conférence…) seraient illisibles sur le fond bleu nuit
+        v.categorie.setTextColor(ColorUtils.blendARGB(habillage.clair, android.graphics.Color.WHITE, 0.4f))
         v.coeur.visibility = if (ecran.reglages.avis(s) == 1) View.VISIBLE else View.GONE
 
         v.titre.text = s.titre

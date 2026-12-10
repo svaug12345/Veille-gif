@@ -26,10 +26,6 @@
         </activity>
 
         <!-- Reçoit d'Android le résultat d'une mise à jour (voir MiseAJour.kt) -->
-        <receiver android:name=".RecepteurMiseAJour" android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-        </receiver>
+        <receiver android:name=".RecepteurMiseAJour" android:exported="false" />
     </application>
 </manifest>

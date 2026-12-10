@@ -189,17 +189,10 @@ object MiseAJour {
     }
 }
 
-/** Reçoit d'Android le résultat de l'installation (déclaré dans AndroidManifest.xml). */
+/**
+ * Reçoit d'Android le résultat de l'installation (déclaré dans AndroidManifest.xml).
+ * Après une mise à jour, Android interdit à l'appli de se rouvrir seule : c'est à nous de la relancer.
+ */
 class RecepteurMiseAJour : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, reponse: Intent) {
-        if (reponse.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
-            // La nouvelle version vient d'être installée : on tente de la rouvrir.
-            // Android peut l'interdire (une appli fermée n'ouvre pas d'écran) ; dans ce cas il ne se passe rien.
-            runCatching {
-                ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }
-        } else {
-            MiseAJour.resultat(ctx, reponse)
-        }
-    }
+    override fun onReceive(ctx: Context, reponse: Intent) = MiseAJour.resultat(ctx, reponse)
 }
