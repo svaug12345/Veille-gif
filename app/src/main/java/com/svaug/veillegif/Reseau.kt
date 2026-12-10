@@ -10,14 +10,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
-import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
 /**
  * Tout ce qui passe par Internet :
  *  - le fichier des sorties, écrit chaque nuit par le robot dans le dépôt GitHub ;
  *  - l'API Claude, pour le bouton ✨ ;
- *  - la dernière version publiée de l'appli, et son téléchargement (voir MiseAJour.kt).
+ *  - la dernière version publiée de l'appli (voir MiseAJour.kt).
  * ⚠️ Ces fonctions bloquent le temps de la réponse : toujours les appeler via enArrierePlan().
  */
 object Reseau {
@@ -92,34 +91,7 @@ object Reseau {
             version = version,
             url = apk.getString("browser_download_url"),
             taille = apk.getLong("size"),
-            empreinte = apk.texte("digest")?.removePrefix("sha256:"),
         )
-    }
-
-    /**
-     * Télécharge l'APK dans `cible` en annonçant le pourcentage, puis contrôle son empreinte SHA-256 :
-     * si un seul octet diffère du fichier publié, l'empreinte change et on refuse le fichier.
-     */
-    fun telechargerFichier(p: MiseAJour.Publication, cible: File, avancement: (Int) -> Unit) {
-        val calcul = MessageDigest.getInstance("SHA-256")
-        client.newCall(Request.Builder().url(p.url).build()).execute().use { r ->
-            if (!r.isSuccessful) throw Erreur("Le serveur répond ${r.code}")
-            val arrivee = r.body?.byteStream() ?: throw Erreur("Réponse vide")
-            cible.outputStream().use { sortie ->
-                val morceau = ByteArray(64 * 1024)
-                var recu = 0L
-                while (true) {
-                    val n = arrivee.read(morceau)
-                    if (n < 0) break
-                    sortie.write(morceau, 0, n)
-                    calcul.update(morceau, 0, n)
-                    recu += n
-                    if (p.taille > 0) avancement((recu * 100 / p.taille).toInt().coerceAtMost(100))
-                }
-            }
-        }
-        val obtenue = calcul.digest().joinToString("") { "%02x".format(it) }
-        if (p.empreinte != null && !obtenue.equals(p.empreinte, ignoreCase = true)) throw Erreur("Le fichier reçu est abîmé. Réessaie.")
     }
 
     /**

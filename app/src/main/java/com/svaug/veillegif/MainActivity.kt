@@ -118,7 +118,6 @@ class MainActivity : AppCompatActivity() {
     /** À chaque retour dans l'appli : on retélécharge la liste si elle date de plus d'une demi-heure. */
     override fun onResume() {
         super.onResume()
-        MiseAJour.reprendre(this)
         if (System.currentTimeMillis() - dernierChargement > 30 * 60 * 1000L) actualiser(bavard = false)
     }
 
