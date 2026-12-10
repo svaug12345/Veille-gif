@@ -107,6 +107,7 @@ export function nettoyer(brute, source, aujourdhui) {
     // On n'accepte que de vraies adresses web (jamais de « javascript: » ou autre)
     url: /^https?:\/\//.test(brute.url ?? "") ? brute.url : source.url ?? null,
     image: /^https?:\/\//.test(brute.image ?? "") ? brute.image : null,
+    autresDates: Number.isInteger(brute.autresDates) && brute.autresDates > 0 ? brute.autresDates : null, // d'autres jours prévus plus tard
     source: source.id,
     sourceNom: source.nom,
   };
@@ -141,8 +142,43 @@ export function dedoublonner(sorties) {
 /** Premier champ non vide parmi plusieurs noms possibles (les noms varient selon le jeu de données). */
 const premier = (objet, ...noms) => { for (const n of noms) if (objet[n] != null && objet[n] !== "") return objet[n]; return null; };
 
+/**
+ * Dans OpenAgenda, un événement peut avoir beaucoup de dates (« certains dimanches de 2024 à 2027 »).
+ * Le champ "timings" les liste toutes. On cherche ici la PROCHAINE date à venir :
+ *   - debut = le jour de la prochaine séance ;
+ *   - fin   = le dernier jour si les séances se suivent sans trou (une expo ouverte tous les jours),
+ *             sinon le même jour (un atelier une fois par mois) ;
+ *   - autresDates = le nombre d'autres jours prévus plus tard.
+ * Renvoie null si le champ est absent ou illisible (on se rabat alors sur première/dernière date).
+ */
+export function prochaineSeance(timings, aujourdhui) {
+  let seances;
+  try { seances = typeof timings === "string" ? JSON.parse(timings) : timings; } catch { return null; }
+  if (!Array.isArray(seances) || !seances.length) return null;
+  const heureParis = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
+  // Pour chaque jour à venir, on garde l'heure de la première séance de ce jour
+  const parJour = new Map();
+  for (const s of seances) {
+    const debut = new Date(s.begin), fin = new Date(s.end ?? s.begin);
+    if (isNaN(debut) || isNaN(fin)) continue;
+    // Une séance qui s'étale sur plusieurs jours compte pour chacun de ses jours
+    for (let jour = aujourdhuiParis(debut); jour <= aujourdhuiParis(fin); jour = plusJours(jour, 1)) {
+      if (jour < aujourdhui) continue;
+      const heure = jour === aujourdhuiParis(debut) ? heureParis.format(debut) : null;
+      if (!parJour.has(jour) || (heure && (parJour.get(jour) ?? "99") > heure)) parJour.set(jour, heure);
+      if (parJour.size > 400) break;
+    }
+  }
+  const jours = [...parJour.keys()].sort();
+  if (!jours.length) return null;
+  let i = 0;
+  while (i + 1 < jours.length && jours[i + 1] === plusJours(jours[i], 1)) i++; // jours qui se suivent
+  const heure = parJour.get(jours[0]);
+  return { debut: jours[0], fin: jours[i], heure: heure === "00:00" ? null : heure, autresDates: jours.length - 1 - i };
+}
+
 /** Convertit une ligne d'OpenAgenda vers notre format de sortie brute. */
-export function depuisOpenAgenda(r) {
+export function depuisOpenAgenda(r, aujourdhui = aujourdhuiParis()) {
   const coord = premier(r, "location_coordinates", "latlon", "geo_point_2d") ?? {};
   const debut = String(premier(r, "firstdate_begin", "date_start", "firstdate") ?? "");
   const fin = String(premier(r, "lastdate_end", "date_end", "lastdate") ?? "");
@@ -157,15 +193,19 @@ export function depuisOpenAgenda(r) {
   if (ageMax && ageMax <= 14) publicVise = "famille";
   else if (ageMin >= 16) publicVise = "adultes";
 
-  // Dans l'heure de début, on convertit vers l'heure de Paris
+  // Les dates : d'abord la prochaine séance ; à défaut, la première et la dernière date connues
   const dateDebut = new Date(debut);
-  const heure = isNaN(dateDebut) ? null : new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }).format(dateDebut);
+  const heureBrute = isNaN(dateDebut) ? null : new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }).format(dateDebut);
+  const seance = prochaineSeance(r.timings, aujourdhui) ?? {
+    debut: isNaN(dateDebut) ? debut.slice(0, 10) : aujourdhuiParis(dateDebut),
+    fin: isNaN(new Date(fin)) ? fin.slice(0, 10) : aujourdhuiParis(new Date(fin)),
+    heure: heureBrute === "00:00" ? null : heureBrute,
+    autresDates: 0,
+  };
 
   return {
     titre: premier(r, "title_fr", "title"),
-    debut: isNaN(dateDebut) ? debut.slice(0, 10) : aujourdhuiParis(dateDebut),
-    fin: isNaN(new Date(fin)) ? fin.slice(0, 10) : aujourdhuiParis(new Date(fin)),
-    heure: heure === "00:00" ? null : heure,
+    ...seance,
     lieu: premier(r, "location_name", "placename"),
     ville: premier(r, "location_city", "city"),
     lat: Number(coord.lat), lon: Number(coord.lon),
@@ -215,9 +255,7 @@ async function lireOpenAgenda(source, aujourdhui) {
     const r = await fetch(url, { signal: AbortSignal.timeout(40000) });
     if (!r.ok) throw new Error(`HTTP ${r.status} : ${(await r.text()).slice(0, 200)}`);
     const { results = [] } = await r.json();
-    // Pour la mise au point : on garde un exemple brut (le premier qui a plusieurs dates)
-    if (!lireOpenAgenda.exemple) lireOpenAgenda.exemple = results.find((x) => String(x.timings ?? "").length > 150) ?? results[0];
-    brutes.push(...results.map(depuisOpenAgenda));
+    brutes.push(...results.map((ligne) => depuisOpenAgenda(ligne, aujourdhui)));
     if (results.length < 100) break;
   }
   return brutes;
@@ -418,7 +456,7 @@ async function principal() {
 
   // ----- 6. Écriture -----
   ecrireJson(F_SORTIES, { maj: new Date().toISOString(), jour: aujourdhui, ia: iaDisponible(), nb: sorties.length, sources: bilan, sorties });
-  if (lireOpenAgenda.exemple) etat.exempleOpenAgenda = lireOpenAgenda.exemple;
+  delete etat.exempleOpenAgenda;
   ecrireJson(F_ETAT, etat);
 
   const resume = [

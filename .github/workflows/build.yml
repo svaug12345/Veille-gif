@@ -2,10 +2,14 @@
 # puis la publie dans « Releases » : c'est là qu'on télécharge l'APK à installer sur le téléphone.
 name: Build APK
 
-# ⚠️ Pour l'instant, lancement À LA MAIN uniquement (onglet Actions → Run workflow) :
-# l'écran principal de l'appli n'est pas encore écrit, une compilation automatique échouerait.
-# Quand l'appli sera complète, remettre le déclenchement sur « push » (modifications de app/).
 on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 permissions:

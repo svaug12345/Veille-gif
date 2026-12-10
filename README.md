@@ -9,8 +9,8 @@ vie associative, plateau de Moulon… pour ne plus passer à côté.
 |---|---|
 | Robot de collecte (`robot/`) | écrit et vérifié par `node robot/test.mjs` ; première vraie lecture des sites à contrôler |
 | Mail du jeudi soir (`robot/mail.mjs`) | écrit ; attend le secret `RESEND_API_KEY` et le destinataire `MAIL_DEST` |
-| Appli Android (`app/`) | **en chantier** : données, réglages et réseau écrits, écran principal à faire |
-| Interface tablette / ordinateur | à décider (appli web unique, Flutter, ou Android + page web) |
+| Appli Android (`app/`) | première version 0.1.0 : liste par jour, filtres de trajet, pouces, agenda, IA, signalement, mises à jour |
+| Interface tablette / ordinateur | reportée : pour l'instant, uniquement l'appli téléphone |
 
 ## Comment ça marche
 

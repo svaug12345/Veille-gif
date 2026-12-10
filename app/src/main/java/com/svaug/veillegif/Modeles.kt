@@ -30,6 +30,7 @@ data class Sortie(
     val sourceNom: String,
     val voitureMin: Int?,      // temps de voiture estimé depuis Gif (null = inconnu)
     val rerMin: Int?,          // temps de RER estimé depuis la gare de Gif (null = pas de gare proche)
+    val autresDates: Int?,     // nombre d'autres jours prévus plus tard (atelier qui revient chaque mois…)
 ) {
     /** Durée en jours (0 = sur une seule journée). */
     val dureeJours: Long get() = ChronoUnit.DAYS.between(debut, fin)
@@ -60,6 +61,7 @@ data class Sortie(
                 sourceNom = o.texte("sourceNom") ?: "",
                 voitureMin = o.entier("voitureMin"),
                 rerMin = o.entier("rerMin"),
+                autresDates = o.entier("autresDates"),
             )
         } catch (e: Exception) {
             null   // une ligne abîmée ne doit pas empêcher d'afficher les autres
@@ -120,6 +122,13 @@ object Dates {
         }
     }
 
+    /**
+     * La plus tardive de deux dates.
+     * (On n'utilise pas maxOf() : en Kotlin il rendrait un type de date plus général que LocalDate,
+     * et le compilateur refuserait ensuite de s'en servir comme d'une date ordinaire.)
+     */
+    fun plusTardif(a: LocalDate, b: LocalDate): LocalDate = if (a.isAfter(b)) a else b
+
     /** « 13 déc. » */
     fun court(jour: LocalDate): String = JOUR_COURT.format(jour)
 
@@ -140,7 +149,7 @@ object Dates {
             // Lundi = 1 … dimanche = 7. On recule ou on avance jusqu'au vendredi de cette semaine.
             val vendredi = aujourdhui.plusDays((DayOfWeek.FRIDAY.value - aujourdhui.dayOfWeek.value).toLong())
             val dimanche = vendredi.plusDays(2)
-            maxOf(vendredi, aujourdhui) to dimanche
+            plusTardif(vendredi, aujourdhui) to dimanche
         }
         Periode.SEMAINE -> aujourdhui to aujourdhui.plusDays(6)
         Periode.PLUS_TARD -> aujourdhui.plusDays(7) to aujourdhui.plusDays(120)

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { ajouterTrajets, normaliser, trouverCommune, rerDepuisGif, voitureEstimee } from "./trajets.mjs";
 import { htmlEnTexte, evenementsJsonLd, empreinte } from "./texte.mjs";
 import { extraireJson } from "./ia.mjs";
-import { titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
+import { prochaineSeance, titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
 import { prochainWeekEnd, selection, composer, aPortee } from "./mail.mjs";
 
 let n = 0;
@@ -94,6 +94,20 @@ test("OpenAgenda : conversion d'une ligne", () => {
   assert.equal(s.public, "famille");
   assert.equal(s.gratuit, true);
   assert.equal(s.categorie, "spectacle");
+});
+test("OpenAgenda : prochaine séance d'un événement à plusieurs dates", () => {
+  const t = (j, h = "11:00") => ({ begin: `${j}T${h}:00+01:00`, end: `${j}T13:00:00+01:00` });
+  // Un atelier certains dimanches : la prochaine date seule, et le nombre de dates suivantes
+  const atelier = prochaineSeance(JSON.stringify([t("2024-02-04"), t("2026-12-13"), t("2027-01-17"), t("2027-02-14")]), JOUR);
+  assert.deepEqual(atelier, { debut: "2026-12-13", fin: "2026-12-13", heure: "11:00", autresDates: 2 });
+  // Trois jours de suite : une seule période
+  const fete = prochaineSeance([t("2026-12-11", "18:00"), t("2026-12-12", "10:00"), t("2026-12-13", "10:00")], JOUR);
+  assert.deepEqual(fete, { debut: "2026-12-11", fin: "2026-12-13", heure: "18:00", autresDates: 0 });
+  assert.equal(prochaineSeance(JSON.stringify([t("2024-02-04")]), JOUR), null, "tout est passé");
+  assert.equal(prochaineSeance("pas du json", JOUR), null);
+  const ligne = depuisOpenAgenda({ title_fr: "Dimanches au vert", firstdate_begin: "2024-02-04T10:00:00+00:00", lastdate_end: "2027-06-27T12:00:00+00:00", timings: JSON.stringify([t("2024-02-04"), t("2026-12-13")]), location_city: "Meudon" }, JOUR);
+  assert.equal(ligne.debut, "2026-12-13");
+  assert.equal(nettoyer(ligne, SRC, JOUR).fin, "2026-12-13");
 });
 test("catégories devinées", () => {
   assert.equal(devinerCategorie(normaliser("Concours de caisses à savon")), "fete");
