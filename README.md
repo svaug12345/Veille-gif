@@ -1,4 +1,6 @@
-# Veille GIF
+# On sort ?
+
+(nom de chantier : Veille GIF — le dépôt et le nom technique de l'appli gardent ce nom)
 
 Veille des sorties autour de Gif-sur-Yvette : spectacles, fêtes locales, marchés de Noël,
 vie associative, plateau de Moulon… pour ne plus passer à côté.
@@ -35,7 +37,7 @@ Seuls les tickets du propriétaire du dépôt sont écoutés.
 | `ANTHROPIC_API_KEY` | secret | clé de l'API Claude : sans elle, seul OpenAgenda est lu |
 | `RESEND_API_KEY` | secret | envoi du mail du jeudi |
 | `MAIL_DEST` | variable ou secret | adresse(s) qui reçoivent le mail |
-| `MAIL_EXPEDITEUR` | variable | ex. `Veille GIF <veille@baiji.fr>` |
+| `MAIL_EXPEDITEUR` | variable | ex. `On sort ? <veille@baiji.fr>` |
 | `PROFIL_FAMILLE` | variable | pour qui on cherche (âges des enfants…), donné à l'IA |
 | `MODELE_IA` | variable | modèle Claude du robot (par défaut `claude-haiku-5-5`) |
 

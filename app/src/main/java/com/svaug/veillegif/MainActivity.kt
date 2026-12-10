@@ -386,7 +386,8 @@ class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<Recycle
         if (s.gratuit == true) badge(v.badges, "Gratuit", R.color.accent)
         else s.prix?.let { badge(v.badges, it, R.color.text) }
         s.ageMin?.let { badge(v.badges, "dès $it ans", R.color.text) }
-        s.autresDates?.let { badge(v.badges, if (it > 1) "+ $it autres dates" else "+ 1 autre date", R.color.muted) }
+        // Au-delà de 20 autres dates, le nombre n'apprend plus rien : on dit simplement « régulier »
+        s.autresDates?.let { badge(v.badges, if (it > 20) "régulier" else if (it > 1) "+ $it autres dates" else "+ 1 autre date", R.color.muted) }
 
         // --- Boutons (masqués si la fonction est désactivée dans l'administration)
         val pouces = reglages.actif(Reglages.F_POUCES)

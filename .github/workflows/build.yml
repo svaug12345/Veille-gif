@@ -31,7 +31,10 @@ jobs:
           gradle-version: "8.11.1"   # minimum demandé par le plugin Android 8.9
 
       - name: Compiler l'APK
-        run: gradle assembleRelease 2>&1 | tee build.log
+        # « pipefail » : si gradle échoue, l'étape échoue aussi (sinon seul « tee » compterait)
+        run: |
+          set -o pipefail
+          gradle assembleRelease 2>&1 | tee build.log
 
       # En cas d'échec, les erreurs du compilateur sont recopiées en « annotations » :
       # elles apparaissent en clair sur la page de l'exécution, sans fouiller dans le journal.
@@ -47,12 +50,12 @@ jobs:
         run: echo "name=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
 
       - name: Renommer le fichier
-        run: cp app/build/outputs/apk/release/app-release.apk "VeilleGif-v${{ steps.version.outputs.name }}.apk"
+        run: cp app/build/outputs/apk/release/app-release.apk "OnSort-v${{ steps.version.outputs.name }}.apk"
 
       - name: Publier la release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.name }}
-          name: Veille GIF v${{ steps.version.outputs.name }}
-          files: VeilleGif-*.apk
+          name: On sort ? v${{ steps.version.outputs.name }}
+          files: OnSort-*.apk
           make_latest: true

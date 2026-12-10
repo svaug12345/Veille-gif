@@ -310,7 +310,7 @@ $lignes"""
 
         // ----- Mises à jour -----
         boite.addView(rubrique(e, "L'APPLI"))
-        boite.addView(texte(e, "Veille GIF version ${BuildConfig.VERSION_NAME}", 14f, R.color.text))
+        boite.addView(texte(e, "On sort ? version ${BuildConfig.VERSION_NAME}", 14f, R.color.text))
         boite.addView(lien(e, "Vérifier les mises à jour") { e.verifierMiseAJour(bavard = true) })
 
         val defilement = ScrollView(e).apply { addView(boite) }

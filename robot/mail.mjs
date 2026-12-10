@@ -8,7 +8,7 @@
 // Réglages (onglet Settings → Secrets and variables → Actions du dépôt) :
 //   secret   RESEND_API_KEY     la clé Resend (obligatoire pour envoyer)
 //   variable MAIL_DEST          destinataire(s), séparés par des virgules
-//   variable MAIL_EXPEDITEUR    ex. « Veille GIF <veille@baiji.fr> » (domaine vérifié chez Resend)
+//   variable MAIL_EXPEDITEUR    ex. « On sort ? <veille@baiji.fr> » (domaine vérifié chez Resend)
 //   variable MAIL_VOITURE_MAX   minutes de voiture maximum (30 par défaut)
 //   variable MAIL_RER_MAX       minutes de RER maximum (20 par défaut)
 //
@@ -97,7 +97,7 @@ export function composer(donnees, aujourdhui) {
   const sujet = `Ce week-end autour de Gif : ${total} idée${total > 1 ? "s" : ""} de sortie`;
   const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f2f7f7;font-family:Arial,Helvetica,sans-serif">
 <div style="max-width:620px;margin:0 auto;padding:22px 18px;background:#ffffff">
-  <div style="font-size:13px;color:#0f7c7b;font-weight:bold;letter-spacing:.5px">VEILLE GIF</div>
+  <div style="font-size:13px;color:#0f7c7b;font-weight:bold;letter-spacing:.5px">ON SORT ?</div>
   <h1 style="font-size:24px;color:#1c2b2d;margin:4px 0 6px">Ce week-end autour de Gif</h1>
   <div style="font-size:14px;color:#4a6062">Samedi ${Number(samedi.slice(8))} et dimanche ${Number(dimanche.slice(8))} · à moins de ${VOITURE_MAX} min de voiture ou ${RER_MAX} min de RER</div>
   ${total === 0 ? `<p style="font-size:15px;color:#1c2b2d;margin-top:22px">Rien de particulier repéré pour ce week-end dans ce périmètre.</p>` : ""}
@@ -129,7 +129,7 @@ async function principal() {
     method: "POST",
     headers: { authorization: `Bearer ${cle}`, "content-type": "application/json" },
     body: JSON.stringify({
-      from: process.env.MAIL_EXPEDITEUR || "Veille GIF <veille@baiji.fr>",
+      from: process.env.MAIL_EXPEDITEUR || "On sort ? <veille@baiji.fr>",
       to: destinataires,
       subject: sujet,
       html,
