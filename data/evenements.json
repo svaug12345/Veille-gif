@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T07:52:09.255Z",
+ "maj": "2026-12-10T07:53:53.828Z",
  "jour": "2026-12-10",
  "ia": false,
  "nb": 331,
@@ -114,7 +114,7 @@
    "nom": "Alentoor (agenda local, Gif)",
    "etat": "ok",
    "nb": 20,
-   "message": "page inchangée depuis la dernière lecture"
+   "message": "18668 caractères lus, 30 sorties lues sans IA"
   },
   {
    "id": "alentoor-orsay",
