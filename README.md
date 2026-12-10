@@ -1,0 +1,48 @@
+# Veille GIF
+
+Veille des sorties autour de Gif-sur-Yvette : spectacles, fêtes locales, marchés de Noël,
+vie associative, plateau de Moulon… pour ne plus passer à côté.
+
+## Où en est le projet (10 déc. 2026)
+
+| Brique | État |
+|---|---|
+| Robot de collecte (`robot/`) | écrit et vérifié par `node robot/test.mjs` ; première vraie lecture des sites à contrôler |
+| Mail du jeudi soir (`robot/mail.mjs`) | écrit ; attend le secret `RESEND_API_KEY` et le destinataire `MAIL_DEST` |
+| Appli Android (`app/`) | **en chantier** : données, réglages et réseau écrits, écran principal à faire |
+| Interface tablette / ordinateur | à décider (appli web unique, Flutter, ou Android + page web) |
+
+## Comment ça marche
+
+1. Chaque nuit, GitHub Actions lance `robot/collecte.mjs`.
+2. Le robot lit les sources de `robot/sources.json` : la base ouverte OpenAgenda (sans IA)
+   et les pages d'agenda des communes et des salles (texte de la page lu par l'IA Claude).
+3. Il retire les doublons, calcule un temps de trajet **estimé** depuis Gif en voiture
+   (`robot/communes.json`) et en RER B (`robot/gares-rer.json`), puis écrit `data/evenements.json`.
+4. L'appli télécharge ce fichier. Le jeudi soir, `robot/mail.mjs` envoie les idées du week-end.
+
+## Signaler un oubli
+
+Ouvrir un ticket (« issue ») dont le titre commence par `[Oubli]`, par exemple
+`[Oubli] le pub d'Orsay fait un quiz tous les jeudis`. La nuit suivante, le robot le lit,
+ajoute le lieu aux sources surveillées, répond dans le ticket et le ferme.
+Seuls les tickets du propriétaire du dépôt sont écoutés.
+
+## Réglages à faire dans le dépôt (Settings → Secrets and variables → Actions)
+
+| Nom | Type | Rôle |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | secret | clé de l'API Claude : sans elle, seul OpenAgenda est lu |
+| `RESEND_API_KEY` | secret | envoi du mail du jeudi |
+| `MAIL_DEST` | variable ou secret | adresse(s) qui reçoivent le mail |
+| `MAIL_EXPEDITEUR` | variable | ex. `Veille GIF <veille@baiji.fr>` |
+| `PROFIL_FAMILLE` | variable | pour qui on cherche (âges des enfants…), donné à l'IA |
+| `MODELE_IA` | variable | modèle Claude du robot (par défaut `claude-haiku-5-5`) |
+
+## Idées retenues pour la suite
+
+Rubrique Paris (spectacles, ateliers et découvertes pour enfants), partage avec codes
+d'invitation et quotas, écran d'administration avec interrupteurs par fonction, filtre par âge,
+météo du week-end, alerte d'ouverture des réservations, liste « ça nous tente » partagée,
+filtre gratuit / petit prix, carte, suivi d'un lieu ou d'une troupe, carnet « on y est allés »,
+partage WhatsApp, notification de dernière minute.

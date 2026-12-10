@@ -1,0 +1,416 @@
+// ============================================================================
+// collecte.mjs — le robot de veille (lancé chaque nuit par GitHub Actions)
+// ----------------------------------------------------------------------------
+// Ce qu'il fait, dans l'ordre :
+//   1. il lit les signalements de Sébastien (« tu as raté ça ») et ajoute les lieux à suivre ;
+//   2. il lit chaque source de sources.json (OpenAgenda, sites des communes, salles…) ;
+//   3. il nettoie : dates valides, sorties passées retirées, doublons fusionnés ;
+//   4. il calcule les temps de trajet depuis Gif (voiture et RER) ;
+//   5. il écrit data/evenements.json, le fichier que l'appli télécharge.
+//
+// Pour l'essayer à la main :   node robot/collecte.mjs
+// ============================================================================
+import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { ajouterTrajets, normaliser, GIF } from "./trajets.mjs";
+import { htmlEnTexte, empreinte, evenementsJsonLd } from "./texte.mjs";
+import { iaDisponible, extraireSorties, classer, comprendreSignalement, CATEGORIES } from "./ia.mjs";
+
+// ----- Emplacement des fichiers (calculé à partir de ce script, pas du dossier courant) -----
+const RACINE = fileURLToPath(new URL("..", import.meta.url));
+const F_SOURCES = RACINE + "robot/sources.json";
+const F_SORTIES = RACINE + "data/evenements.json"; // ce que lit l'appli
+const F_ETAT = RACINE + "data/etat.json";          // la mémoire du robot d'une nuit à l'autre
+const F_MANUELS = RACINE + "data/manuels.json";    // ce que Sébastien a signalé
+
+// ----- Réglages -----
+const JOURS_A_VENIR = 120;       // on ne garde pas ce qui commence dans plus de 4 mois
+const TAILLE_MAX_PAGE = 60000;   // caractères de texte envoyés à l'IA par page (limite le coût)
+const VOITURE_MAX = 75;          // au-delà (et sans RER pratique), c'est trop loin : on ne garde pas
+
+const lireJson = (fichier, defaut) => (existsSync(fichier) ? JSON.parse(readFileSync(fichier, "utf8")) : defaut);
+const ecrireJson = (fichier, objet) => writeFileSync(fichier, JSON.stringify(objet, null, 1) + "\n");
+
+// ============================================================================
+// Dates
+// ============================================================================
+
+/** La date du jour À PARIS, au format AAAA-MM-JJ (les serveurs GitHub sont à l'heure UTC). */
+export function aujourdhuiParis(maintenant = new Date()) {
+  // Le format « en-CA » (Canada) a l'avantage de s'écrire AAAA-MM-JJ
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(maintenant);
+}
+
+/** Ajoute (ou retire) des jours à une date AAAA-MM-JJ. */
+export function plusJours(date, n) {
+  const d = new Date(date + "T12:00:00Z"); // midi : aucun risque de changer de jour avec l'heure d'été
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Jour de la semaine d'une date : 1 = lundi … 7 = dimanche. */
+export function jourSemaine(date) {
+  return new Date(date + "T12:00:00Z").getUTCDay() || 7;
+}
+
+const DATE_OK = /^\d{4}-\d{2}-\d{2}$/;
+
+// ============================================================================
+// Nettoyage d'une sortie
+// ============================================================================
+
+/** Identifiant stable d'une sortie : il ne change pas d'une nuit à l'autre (utile pour les pouces de l'appli). */
+export function identifiant(sortie) {
+  return createHash("sha1").update(`${normaliser(sortie.titre)}|${sortie.debut}|${normaliser(sortie.ville)}`).digest("hex").slice(0, 12);
+}
+
+/**
+ * Vérifie et met en forme une sortie brute (venue de l'IA, d'OpenAgenda ou d'un signalement).
+ * Renvoie null si elle est inutilisable (pas de titre, date illisible, déjà passée, trop lointaine).
+ */
+export function nettoyer(brute, source, aujourdhui) {
+  const titre = String(brute.titre ?? "").replace(/\s+/g, " ").trim();
+  const debut = String(brute.debut ?? "").slice(0, 10);
+  let fin = String(brute.fin ?? "").slice(0, 10);
+  if (!titre || !DATE_OK.test(debut)) return null;
+  if (!DATE_OK.test(fin) || fin < debut) fin = debut;
+  if (fin < aujourdhui) return null;                                // déjà passée
+  if (debut > plusJours(aujourdhui, JOURS_A_VENIR)) return null;    // trop loin dans le temps
+
+  const heure = /^\d{1,2}:\d{2}$/.test(brute.heure ?? "") ? brute.heure.padStart(5, "0") : null;
+  const sortie = {
+    titre: titre.slice(0, 140),
+    debut, fin, heure,
+    lieu: brute.lieu ? String(brute.lieu).trim().slice(0, 100) : null,
+    ville: String(brute.ville || source.ville || "").trim(),
+    lat: Number.isFinite(brute.lat) ? brute.lat : null,
+    lon: Number.isFinite(brute.lon) ? brute.lon : null,
+    categorie: CATEGORIES.includes(brute.categorie) ? brute.categorie : "autre",
+    public: ["famille", "adultes", "tous"].includes(brute.public) ? brute.public : "tous",
+    ageMin: Number.isInteger(brute.ageMin) ? brute.ageMin : null,
+    gratuit: typeof brute.gratuit === "boolean" ? brute.gratuit : null,
+    prix: brute.prix ? String(brute.prix).slice(0, 40) : null,
+    resume: brute.resume ? String(brute.resume).replace(/\s+/g, " ").trim().slice(0, 260) : null,
+    // On n'accepte que de vraies adresses web (jamais de « javascript: » ou autre)
+    url: /^https?:\/\//.test(brute.url ?? "") ? brute.url : source.url ?? null,
+    image: /^https?:\/\//.test(brute.image ?? "") ? brute.image : null,
+    source: source.id,
+    sourceNom: source.nom,
+  };
+  sortie.id = identifiant(sortie);
+  return sortie;
+}
+
+/**
+ * Deux sources annoncent souvent la même sortie (la mairie ET OpenAgenda).
+ * On les reconnaît à « même titre + même jour de début » et on garde la fiche la plus complète,
+ * complétée par les informations de l'autre.
+ */
+export function dedoublonner(sorties) {
+  const richesse = (s) => Object.values(s).filter((v) => v !== null && v !== "").length;
+  const parCle = new Map();
+  for (const s of sorties) {
+    const cle = `${normaliser(s.titre)}|${s.debut}`;
+    const deja = parCle.get(cle);
+    if (!deja) { parCle.set(cle, s); continue; }
+    const [meilleure, autre] = richesse(s) > richesse(deja) ? [s, deja] : [deja, s];
+    for (const [champ, valeur] of Object.entries(autre)) if (meilleure[champ] == null) meilleure[champ] = valeur;
+    parCle.set(cle, meilleure);
+  }
+  return [...parCle.values()];
+}
+
+// ============================================================================
+// Source « OpenAgenda » : données déjà structurées, pas besoin d'IA pour les lire
+// ============================================================================
+
+/** Premier champ non vide parmi plusieurs noms possibles (les noms varient selon le jeu de données). */
+const premier = (objet, ...noms) => { for (const n of noms) if (objet[n] != null && objet[n] !== "") return objet[n]; return null; };
+
+/** Convertit une ligne d'OpenAgenda vers notre format de sortie brute. */
+export function depuisOpenAgenda(r) {
+  const coord = premier(r, "location_coordinates", "latlon", "geo_point_2d") ?? {};
+  const debut = String(premier(r, "firstdate_begin", "date_start", "firstdate") ?? "");
+  const fin = String(premier(r, "lastdate_end", "date_end", "lastdate") ?? "");
+  const description = String(premier(r, "description_fr", "description", "free_text") ?? "").replace(/<[^>]+>/g, " ");
+  const motsCles = [].concat(premier(r, "keywords_fr", "tags") ?? []).join(" ");
+  const ageMin = Number(premier(r, "age_min")), ageMax = Number(premier(r, "age_max"));
+  const conditions = String(premier(r, "conditions_fr", "pricing_info") ?? "");
+  const tout = normaliser(`${premier(r, "title_fr", "title")} ${description} ${motsCles}`);
+
+  // Sans IA, on devine le public avec quelques mots-clés (l'IA affinera ensuite si elle est disponible)
+  let publicVise = "tous";
+  if ((ageMax && ageMax <= 14) || /\b(enfant|enfants|jeune public|famille|familial|familles|conte|contes|marionnette|marionnettes|gouter)\b/.test(tout)) publicVise = "famille";
+  else if (ageMin >= 16) publicVise = "adultes";
+
+  // Dans l'heure de début, on convertit vers l'heure de Paris
+  const dateDebut = new Date(debut);
+  const heure = isNaN(dateDebut) ? null : new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }).format(dateDebut);
+
+  return {
+    titre: premier(r, "title_fr", "title"),
+    debut: isNaN(dateDebut) ? debut.slice(0, 10) : aujourdhuiParis(dateDebut),
+    fin: isNaN(new Date(fin)) ? fin.slice(0, 10) : aujourdhuiParis(new Date(fin)),
+    heure: heure === "00:00" ? null : heure,
+    lieu: premier(r, "location_name", "placename"),
+    ville: premier(r, "location_city", "city"),
+    lat: Number(coord.lat), lon: Number(coord.lon),
+    categorie: devinerCategorie(tout),
+    public: publicVise,
+    ageMin: ageMin > 0 ? ageMin : null,
+    gratuit: /gratuit|entree libre|libre acces/.test(normaliser(conditions)) ? true : null,
+    prix: conditions && conditions.length <= 40 ? conditions : null,
+    resume: description.replace(/\s+/g, " ").trim().slice(0, 220) || null,
+    url: premier(r, "canonicalurl", "link"),
+    image: premier(r, "image", "thumbnail"),
+  };
+}
+
+/** Catégorie devinée à partir des mots du titre et de la description (texte déjà normalisé). */
+export function devinerCategorie(t) {
+  if (/\b(concert|musique|orchestre|chorale|jazz|recital|fanfare)\b/.test(t)) return "concert";
+  if (/\b(theatre|spectacle|danse|cirque|impro|improvisation|humour|marionnettes?|contes?)\b/.test(t)) return "spectacle";
+  if (/\b(cinema|projection|film|cine)\b/.test(t)) return "cinema";
+  if (/\b(exposition|expo|vernissage|musee)\b/.test(t)) return "expo";
+  if (/\b(marche de noel|marche|brocante|vide grenier|vide greniers|braderie|bourse)\b/.test(t)) return "marche";
+  if (/\b(fete|carnaval|feu d artifice|bal|kermesse|festival|loto|caisses a savon)\b/.test(t)) return "fete";
+  if (/\b(atelier|stage|initiation)\b/.test(t)) return "atelier";
+  if (/\b(conference|rencontre|debat|cafe)\b/.test(t)) return "conference";
+  if (/\b(course|tournoi|match|randonnee sportive|trail|competition)\b/.test(t)) return "sport";
+  if (/\b(balade|randonnee|nature|jardin|foret|oiseaux)\b/.test(t)) return "nature";
+  return "autre";
+}
+
+/** Télécharge les sorties d'OpenAgenda dans un rayon autour de Gif, page par page (100 lignes à la fois). */
+async function lireOpenAgenda(source, aujourdhui) {
+  const base = source.url ?? "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records";
+  const filtre = [
+    `within_distance(location_coordinates, geom'POINT(${GIF.lon} ${GIF.lat})', ${source.rayonKm ?? 25}km)`,
+    `lastdate_end >= date'${aujourdhui}'`,
+    `firstdate_begin <= date'${plusJours(aujourdhui, JOURS_A_VENIR)}'`,
+  ].join(" AND ");
+  const brutes = [];
+  for (let debut = 0; debut < 2000; debut += 100) {
+    const url = `${base}?where=${encodeURIComponent(filtre)}&order_by=firstdate_begin&limit=100&offset=${debut}`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(40000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status} : ${(await r.text()).slice(0, 200)}`);
+    const { results = [] } = await r.json();
+    brutes.push(...results.map(depuisOpenAgenda));
+    if (results.length < 100) break;
+  }
+  return brutes;
+}
+
+// ============================================================================
+// Source « page » : une page d'agenda quelconque, lue par l'IA
+// ============================================================================
+
+/**
+ * Lit une page d'agenda. Pour ne pas payer l'IA inutilement, on garde une empreinte du texte
+ * de la page : si elle est identique à celle de la nuit dernière, on reprend les sorties déjà extraites.
+ */
+async function lirePage(source, memoire, aujourdhui) {
+  const r = await fetch(source.url, {
+    signal: AbortSignal.timeout(40000),
+    redirect: "follow",
+    // Certains sites refusent les robots sans « carte de visite » : on se présente comme un navigateur
+    headers: { "user-agent": "Mozilla/5.0 (compatible; VeilleGif/1.0; +https://github.com/svaug12345/Veille-gif)", "accept-language": "fr-FR,fr;q=0.9" },
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const html = await r.text();
+  const texte = htmlEnTexte(html, source.url).slice(0, TAILLE_MAX_PAGE);
+  const jsonLd = evenementsJsonLd(html);
+  const marque = empreinte(texte);
+
+  if (memoire.empreinte === marque && Array.isArray(memoire.sorties) && memoire.avecIa === iaDisponible()) {
+    return { brutes: memoire.sorties, message: "page inchangée depuis la dernière lecture", memoire };
+  }
+  let brutes = jsonLd;
+  let message = `${texte.length} caractères lus`;
+  if (iaDisponible()) {
+    const parIa = await extraireSorties(texte, source, aujourdhui);
+    // Si la page fournit aussi du JSON-LD, on le garde : dedoublonner() fusionnera les deux
+    brutes = [...parIa, ...jsonLd];
+    message += `, ${parIa.length} sorties trouvées par l'IA`;
+  } else {
+    message += jsonLd.length ? `, ${jsonLd.length} sorties lues sans IA` : " — en attente de la clé IA pour en extraire les sorties";
+  }
+  return { brutes, message, memoire: { empreinte: marque, sorties: brutes, avecIa: iaDisponible() } };
+}
+
+// ============================================================================
+// Signalements : « tu es passé à côté de quelque chose »
+// ============================================================================
+// L'appli ouvre un ticket (« issue ») GitHub dont le titre commence par [Oubli].
+// Le robot les lit ici, demande à l'IA de les comprendre, ajoute le lieu aux sources
+// surveillées, puis répond dans le ticket et le ferme.
+
+const DEPOT = process.env.GITHUB_REPOSITORY ?? "svaug12345/Veille-gif";
+const JETON = process.env.GITHUB_TOKEN ?? "";
+
+async function github(chemin, options = {}) {
+  const r = await fetch(`https://api.github.com/repos/${DEPOT}${chemin}`, {
+    ...options,
+    headers: { accept: "application/vnd.github+json", ...(JETON ? { authorization: `Bearer ${JETON}` } : {}), ...(options.headers ?? {}) },
+  });
+  if (!r.ok) throw new Error(`GitHub ${r.status} sur ${chemin}`);
+  return r.json();
+}
+
+/** Transforme un nom en identifiant simple : "Le Pub d'Orsay" → "le-pub-d-orsay". */
+export const enIdentifiant = (nom) => normaliser(nom).replace(/ /g, "-").slice(0, 40) || "lieu";
+
+async function traiterSignalements(sources, manuels, aujourdhui) {
+  if (!JETON || !iaDisponible()) return "en attente (il faut la clé IA)";
+  const proprietaire = DEPOT.split("/")[0].toLowerCase();
+  const tickets = (await github("/issues?state=open&per_page=50")).filter((t) =>
+    !t.pull_request && /^\[oubli\]/i.test(t.title)
+    // SÉCURITÉ : le dépôt est public, n'importe qui peut y ouvrir un ticket.
+    // On n'écoute que les signalements du propriétaire du dépôt.
+    && t.user?.login?.toLowerCase() === proprietaire);
+
+  let traites = 0;
+  for (const ticket of tickets) {
+    const texte = `${ticket.title.replace(/^\[oubli\]\s*/i, "")}\n${ticket.body ?? ""}`.trim().slice(0, 2000);
+    try {
+      const compris = await comprendreSignalement(texte, aujourdhui);
+      const lignes = [compris.commentaire ?? "Signalement pris en compte."];
+
+      // 1. Le lieu rejoint la liste des sources surveillées chaque nuit (si on a trouvé son site)
+      if (/^https?:\/\//.test(compris.url ?? "") && !sources.some((s) => s.url === compris.url)) {
+        let id = enIdentifiant(compris.lieu);
+        while (sources.some((s) => s.id === id)) id += "-2";
+        sources.push({ id, nom: compris.lieu, type: "page", url: compris.url, ville: compris.ville, ajoutePar: "signalement", ajouteLe: aujourdhui });
+        lignes.push(`➕ Nouveau lieu surveillé chaque nuit : **${compris.lieu}** (${compris.url})`);
+      } else if (!compris.url) {
+        lignes.push("⚠️ Je n'ai pas trouvé de page web à surveiller pour ce lieu : je ne pourrai pas le relire tout seul.");
+      }
+      // 2. Les sorties datées sont ajoutées telles quelles
+      for (const s of compris.sorties ?? []) {
+        manuels.sorties.push({ ...s, lieu: s.lieu ?? compris.lieu, ville: s.ville ?? compris.ville, url: s.url ?? compris.url });
+        lignes.push(`📅 Sortie ajoutée : **${s.titre}** le ${s.debut}`);
+      }
+      // 3. Un rendez-vous régulier est mémorisé : il réapparaît chaque semaine
+      if (compris.recurrence?.jour) {
+        manuels.recurrences.push({ ...compris.recurrence, lieu: compris.lieu, ville: compris.ville, url: compris.url, ajouteLe: aujourdhui });
+        lignes.push(`🔁 Rendez-vous régulier mémorisé : **${compris.recurrence.titre ?? compris.lieu}**`);
+      }
+      await github(`/issues/${ticket.number}/comments`, { method: "POST", body: JSON.stringify({ body: lignes.join("\n\n") }) });
+      await github(`/issues/${ticket.number}`, { method: "PATCH", body: JSON.stringify({ state: "closed" }) });
+      traites++;
+    } catch (e) {
+      console.log(`  Signalement #${ticket.number} non traité : ${e.message}`);
+    }
+  }
+  return `${traites} traité(s) sur ${tickets.length}`;
+}
+
+/** Fabrique les prochaines dates d'un rendez-vous régulier (5 semaines à venir). */
+export function occurrences(recurrence, aujourdhui) {
+  const liste = [];
+  for (let i = 0; i < 35; i++) {
+    const date = plusJours(aujourdhui, i);
+    if (jourSemaine(date) === recurrence.jour) liste.push({ ...recurrence, titre: recurrence.titre ?? recurrence.lieu, debut: date, fin: date });
+  }
+  return liste;
+}
+
+// ============================================================================
+// Programme principal
+// ============================================================================
+async function principal() {
+  const aujourdhui = aujourdhuiParis();
+  const sources = lireJson(F_SOURCES, []);
+  const etat = lireJson(F_ETAT, { pages: {}, classes: {} });
+  const manuels = lireJson(F_MANUELS, { sorties: [], recurrences: [] });
+  mkdirSync(RACINE + "data", { recursive: true });
+  console.log(`Veille GIF — ${aujourdhui} — IA ${iaDisponible() ? "disponible" : "ABSENTE (ajouter le secret ANTHROPIC_API_KEY)"}`);
+
+  // ----- 1. Signalements -----
+  let bilanSignalements = "aucun";
+  try { bilanSignalements = await traiterSignalements(sources, manuels, aujourdhui); }
+  catch (e) { bilanSignalements = `erreur : ${e.message}`; }
+  console.log(`Signalements : ${bilanSignalements}`);
+  ecrireJson(F_SOURCES, sources);
+
+  // ----- 2. Lecture des sources, l'une après l'autre (une panne n'arrête pas les autres) -----
+  const toutes = [];
+  const bilan = [];
+  for (const source of sources) {
+    try {
+      let brutes, message = "";
+      if (source.type === "openagenda") {
+        brutes = await lireOpenAgenda(source, aujourdhui);
+      } else {
+        const lu = await lirePage(source, etat.pages[source.id] ?? {}, aujourdhui);
+        ({ brutes, message } = lu);
+        etat.pages[source.id] = lu.memoire;
+      }
+      const propres = brutes.map((b) => nettoyer(b, source, aujourdhui)).filter(Boolean);
+      toutes.push(...propres);
+      const attente = source.type === "page" && !iaDisponible() && propres.length === 0;
+      bilan.push({ id: source.id, nom: source.nom, etat: attente ? "attente" : "ok", nb: propres.length, message });
+      console.log(`  ✔ ${source.nom} : ${propres.length} sortie(s) ${message ? `(${message})` : ""}`);
+    } catch (e) {
+      bilan.push({ id: source.id, nom: source.nom, etat: "erreur", nb: 0, message: String(e.message).slice(0, 200) });
+      console.log(`  ✘ ${source.nom} : ${e.message}`);
+    }
+  }
+
+  // ----- 3. Sorties signalées à la main + rendez-vous réguliers -----
+  const sourceManuelle = { id: "signalement", nom: "Signalé par Sébastien" };
+  manuels.sorties = manuels.sorties.filter((s) => String(s.fin ?? s.debut) >= aujourdhui); // on oublie celles qui sont passées
+  const signalees = [...manuels.sorties, ...manuels.recurrences.flatMap((r) => occurrences(r, aujourdhui))]
+    .map((b) => nettoyer(b, sourceManuelle, aujourdhui)).filter(Boolean);
+  toutes.push(...signalees);
+  ecrireJson(F_MANUELS, manuels);
+
+  // ----- 4. Classement par l'IA des sorties d'OpenAgenda (famille / à deux, vraie sortie ou non) -----
+  // Le résultat est mémorisé par identifiant : chaque sortie n'est classée qu'une seule fois.
+  if (iaDisponible()) {
+    const aClasser = toutes.filter((s) => s.source === "openagenda" && !etat.classes[s.id]);
+    for (let i = 0; i < aClasser.length; i += 50) {
+      const lot = aClasser.slice(i, i + 50);
+      try {
+        const reponses = await classer(lot);
+        lot.forEach((s, n) => { if (reponses[n]) etat.classes[s.id] = { p: reponses[n].public, c: reponses[n].categorie, g: reponses[n].garder !== false }; });
+      } catch (e) { console.log(`  Classement IA interrompu : ${e.message}`); break; }
+    }
+  }
+  let sorties = toutes.filter((s) => {
+    const classe = etat.classes[s.id];
+    if (!classe) return true;
+    if (["famille", "adultes", "tous"].includes(classe.p)) s.public = classe.p;
+    if (CATEGORIES.includes(classe.c)) s.categorie = classe.c;
+    return classe.g;
+  });
+  // On ne garde en mémoire que les classements des sorties encore d'actualité
+  const vivants = new Set(toutes.map((s) => s.id));
+  for (const id of Object.keys(etat.classes)) if (!vivants.has(id)) delete etat.classes[id];
+
+  // ----- 5. Doublons, trajets, tri -----
+  sorties = dedoublonner(sorties).map(ajouterTrajets)
+    .filter((s) => s.voitureMin === null || s.voitureMin <= VOITURE_MAX || (s.rerMin !== null && s.rerMin <= 60))
+    .sort((a, b) => (a.debut + (a.heure ?? "99")).localeCompare(b.debut + (b.heure ?? "99")));
+
+  // ----- 6. Écriture -----
+  ecrireJson(F_SORTIES, { maj: new Date().toISOString(), jour: aujourdhui, ia: iaDisponible(), nb: sorties.length, sources: bilan, sorties });
+  ecrireJson(F_ETAT, etat);
+
+  const resume = [
+    `### Veille GIF — ${aujourdhui}`,
+    `**${sorties.length} sorties** à venir · IA ${iaDisponible() ? "active" : "absente"} · signalements : ${bilanSignalements}`,
+    "", "| Source | État | Sorties | Détail |", "|---|---|---|---|",
+    ...bilan.map((b) => `| ${b.nom} | ${b.etat === "ok" ? "✔" : b.etat === "attente" ? "⏳" : "✘"} | ${b.nb} | ${b.message ?? ""} |`),
+  ].join("\n");
+  console.log(`\n${sorties.length} sorties écrites dans data/evenements.json`);
+  // GitHub affiche ce résumé sur la page de l'exécution (onglet Actions)
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume + "\n");
+}
+
+// On ne lance le programme que si ce fichier est exécuté directement
+// (les tests, eux, importent seulement ses fonctions).
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  principal().catch((e) => { console.error(e); process.exit(1); });
+}

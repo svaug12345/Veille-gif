@@ -1,0 +1,5 @@
+<!-- Fond d'un badge (« En famille », « ≈ 12 min »…) : la couleur est changée par le code -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/tealSoft"/>
+    <corners android:radius="10dp"/>
+</shape>

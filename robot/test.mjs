@@ -1,0 +1,141 @@
+// ============================================================================
+// test.mjs — vérifications automatiques du robot (aucun accès à Internet)
+// Lancer :   node robot/test.mjs
+// ============================================================================
+import assert from "node:assert/strict";
+import { ajouterTrajets, normaliser, trouverCommune, rerDepuisGif, voitureEstimee } from "./trajets.mjs";
+import { htmlEnTexte, evenementsJsonLd, empreinte } from "./texte.mjs";
+import { extraireJson } from "./ia.mjs";
+import { nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
+import { prochainWeekEnd, selection, composer, aPortee } from "./mail.mjs";
+
+let n = 0;
+const test = (nom, f) => { f(); n++; console.log("  ✔ " + nom); };
+
+// ----- Trajets -----
+test("noms de ville comparés sans accents ni tirets", () => {
+  assert.equal(normaliser("St-Rémy-lès-Chevreuse"), "saint remy les chevreuse");
+  assert.equal(trouverCommune("SAINT REMY LES CHEVREUSE").nom, "Saint-Rémy-lès-Chevreuse");
+  assert.equal(trouverCommune("Paris 5e").nom, "Paris");
+  assert.equal(trouverCommune("Trifouillis"), null);
+});
+test("RER : Orsay est à quelques minutes, Les Ulis n'a pas de gare", () => {
+  const orsay = ajouterTrajets({ ville: "Orsay" });
+  assert.ok(orsay.rerMin >= 7 && orsay.rerMin <= 20, "Orsay rerMin=" + orsay.rerMin);
+  assert.equal(orsay.voitureMin, 12);
+  assert.equal(ajouterTrajets({ ville: "Les Ulis" }).rerMin, null);
+  assert.equal(rerDepuisGif({ lat: 48.6984, lon: 2.1367 }), 0);
+});
+test("voiture : estimation par la distance pour une commune inconnue", () => {
+  const v = voitureEstimee({ lat: 48.804, lon: 2.13 }); // Versailles
+  assert.ok(v >= 20 && v <= 35, "Versailles=" + v);
+  const inconnue = ajouterTrajets({ ville: "Trifouillis" });
+  assert.equal(inconnue.voitureMin, null);
+  const precise = ajouterTrajets({ ville: "Trifouillis", lat: 48.72, lon: 2.25 });
+  assert.ok(precise.voitureMin > 10 && precise.rerMin !== null);
+});
+test("Paris : loin en voiture, joignable en RER près d'une gare du B", () => {
+  const chatelet = ajouterTrajets({ ville: "Paris", lat: 48.862, lon: 2.347 });
+  assert.ok(chatelet.rerMin >= 48 && chatelet.rerMin <= 55);
+  assert.ok(chatelet.voitureMin >= 35);
+});
+
+// ----- Lecture des pages -----
+const PAGE = `<html><head><title>x</title><script>var a=1;</script></head><body>
+<nav><a href="/menu">Menu</a></nav>
+<div class="evt"><a href="/8-12655/agenda/fiche/marche-de-noel-2026.htm">March&eacute; de No&euml;l 2026</a><span>11 d&eacute;c.</span></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Event","name":"Match d&#39;impro","startDate":"2027-01-09T20:30:00+01:00","location":{"name":"MJC Cyrano","address":{"addressLocality":"Gif-sur-Yvette"}},"url":"https://exemple.fr/impro"}]}</script>
+</body></html>`;
+test("HTML → texte : liens absolus gardés, scripts et menus retirés", () => {
+  const t = htmlEnTexte(PAGE, "https://www.ville-gif.fr/8/agenda.htm");
+  assert.match(t, /Marché de Noël 2026 \(https:\/\/www\.ville-gif\.fr\/8-12655\/agenda\/fiche\/marche-de-noel-2026\.htm\)/);
+  assert.match(t, /11 déc\./);
+  assert.doesNotMatch(t, /var a|Menu/);
+  assert.equal(empreinte(t), empreinte(t));
+});
+test("JSON-LD : événement lu sans IA", () => {
+  const [e] = evenementsJsonLd(PAGE);
+  assert.equal(e.titre, "Match d'impro");
+  assert.equal(e.debut, "2027-01-09");
+  assert.equal(e.heure, "20:30");
+  assert.equal(e.ville, "Gif-sur-Yvette");
+});
+test("réponse de l'IA : JSON retrouvé même entouré de texte", () => {
+  assert.deepEqual(extraireJson('Voici :\n```json\n[{"titre":"a"}]\n```\nBonne soirée'), [{ titre: "a" }]);
+  assert.throws(() => extraireJson("désolé"));
+});
+
+// ----- Nettoyage -----
+const JOUR = "2026-12-10"; // un jeudi
+const SRC = { id: "gif", nom: "Ville de Gif", url: "https://www.ville-gif.fr/8/agenda.htm", ville: "Gif-sur-Yvette" };
+test("nettoyer : dates, valeurs par défaut, sorties passées écartées", () => {
+  const s = nettoyer({ titre: "  Marché   de Noël ", debut: "2026-12-11", fin: "2026-12-13", heure: "9:30", categorie: "marche", public: "famille", url: "javascript:alert(1)" }, SRC, JOUR);
+  assert.equal(s.titre, "Marché de Noël");
+  assert.equal(s.heure, "09:30");
+  assert.equal(s.ville, "Gif-sur-Yvette");
+  assert.equal(s.url, SRC.url, "une adresse douteuse est remplacée par celle de la source");
+  assert.equal(s.id.length, 12);
+  assert.equal(nettoyer({ titre: "Vieux", debut: "2026-12-01" }, SRC, JOUR), null);
+  assert.equal(nettoyer({ titre: "Sans date", debut: "bientôt" }, SRC, JOUR), null);
+  assert.equal(nettoyer({ titre: "Trop loin", debut: "2027-09-01" }, SRC, JOUR), null);
+  assert.equal(nettoyer({ titre: "Expo en cours", debut: "2026-10-16", fin: "2027-01-31" }, SRC, JOUR).categorie, "autre");
+});
+test("doublons : même titre et même jour fusionnés, fiche la plus complète gardée", () => {
+  const a = nettoyer({ titre: "Marché de Noël", debut: "2026-12-11" }, SRC, JOUR);
+  const b = nettoyer({ titre: "MARCHE DE NOEL", debut: "2026-12-11", lieu: "Place du marché", resume: "Chalets et vin chaud", image: "https://x.fr/i.jpg" }, { ...SRC, id: "openagenda" }, JOUR);
+  const fusion = dedoublonner([a, b]);
+  assert.equal(fusion.length, 1);
+  assert.equal(fusion[0].lieu, "Place du marché");
+});
+test("OpenAgenda : conversion d'une ligne", () => {
+  const s = depuisOpenAgenda({ title_fr: "Contes de Noël", description_fr: "Pour les <b>enfants</b> dès 4 ans", firstdate_begin: "2026-12-19T14:30:00+00:00", lastdate_end: "2026-12-19T15:30:00+00:00", location_name: "Médiathèque", location_city: "Orsay", location_coordinates: { lat: 48.698, lon: 2.187 }, canonicalurl: "https://openagenda.com/x", conditions_fr: "Entrée libre" });
+  assert.equal(s.debut, "2026-12-19");
+  assert.equal(s.heure, "15:30", "14:30 UTC = 15:30 à Paris en hiver");
+  assert.equal(s.public, "famille");
+  assert.equal(s.gratuit, true);
+  assert.equal(s.categorie, "spectacle");
+});
+test("catégories devinées", () => {
+  assert.equal(devinerCategorie(normaliser("Concours de caisses à savon")), "fete");
+  assert.equal(devinerCategorie(normaliser("Marché de Noël")), "marche");
+  assert.equal(devinerCategorie(normaliser("Match d'improvisation")), "spectacle");
+});
+test("rendez-vous régulier : 5 jeudis sur 5 semaines", () => {
+  const o = occurrences({ titre: "Quiz", jour: 4, heure: "20:30" }, JOUR);
+  assert.equal(o.length, 5);
+  assert.equal(o[0].debut, "2026-12-10");
+  assert.ok(o.every((x) => jourSemaine(x.debut) === 4));
+});
+test("dates", () => {
+  assert.equal(plusJours("2026-12-31", 1), "2027-01-01");
+  assert.equal(jourSemaine("2026-12-13"), 7);
+  assert.equal(aujourdhuiParis(new Date("2026-12-10T23:30:00Z")), "2026-12-11", "23h30 UTC = déjà demain à Paris");
+  assert.equal(enIdentifiant("Le Pub d'Orsay"), "le-pub-d-orsay");
+});
+
+// ----- Mail du jeudi -----
+test("week-end : vendredi soir → dimanche, limites de trajet", () => {
+  assert.deepEqual(prochainWeekEnd("2026-12-10"), { vendredi: "2026-12-11", samedi: "2026-12-12", dimanche: "2026-12-13" });
+  assert.equal(prochainWeekEnd("2026-12-13").samedi, "2026-12-12", "le dimanche, c'est encore le week-end en cours");
+  const base = { fin: null, heure: null, voitureMin: 12, rerMin: null, public: "famille" };
+  const mk = (x) => ({ ...base, ...x, fin: x.fin ?? x.debut });
+  const sorties = [
+    mk({ titre: "Samedi famille", debut: "2026-12-12" }),
+    mk({ titre: "Soirée à deux", debut: "2026-12-11", heure: "20:30", public: "adultes" }),
+    mk({ titre: "Vendredi matin", debut: "2026-12-11", heure: "10:00" }),
+    mk({ titre: "Trop loin", debut: "2026-12-12", voitureMin: 50 }),
+    mk({ titre: "Loin mais RER", debut: "2026-12-12", voitureMin: 50, rerMin: 18 }),
+    mk({ titre: "Lundi", debut: "2026-12-14" }),
+    mk({ titre: "Expo longue", debut: "2026-10-16", fin: "2027-01-31" }),
+  ];
+  const s = selection(sorties, "2026-12-10");
+  assert.deepEqual(s.famille.map((x) => x.titre), ["Samedi famille", "Loin mais RER"]);
+  assert.deepEqual(s.aDeux.map((x) => x.titre), ["Soirée à deux"]);
+  assert.deepEqual(s.enCours.map((x) => x.titre), ["Expo longue"]);
+  assert.equal(aPortee({ voitureMin: null, rerMin: null }), false);
+  const mail = composer({ sorties, jour: "2026-12-10" }, "2026-12-10");
+  assert.match(mail.sujet, /3 idées/);
+  assert.match(mail.html, /Samedi famille/);
+});
+
+console.log(`\n${n} vérifications réussies.`);

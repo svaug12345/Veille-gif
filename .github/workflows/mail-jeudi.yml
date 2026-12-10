@@ -1,0 +1,31 @@
+# Le récapitulatif du jeudi soir : un mail « Ce week-end autour de Gif ».
+# Il a besoin du secret RESEND_API_KEY et d'un destinataire MAIL_DEST (variable ou secret).
+# Sans eux, l'étape se termine simplement sans rien envoyer.
+name: Mail du jeudi
+
+on:
+  schedule:
+    # Jeudi à 17 h 07 UTC = 18 h 07 à Paris en hiver, 19 h 07 en été
+    - cron: "7 17 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Composer et envoyer le mail
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_DEST: ${{ vars.MAIL_DEST || secrets.MAIL_DEST }}
+          MAIL_EXPEDITEUR: ${{ vars.MAIL_EXPEDITEUR }}
+          MAIL_VOITURE_MAX: ${{ vars.MAIL_VOITURE_MAX }}
+          MAIL_RER_MAX: ${{ vars.MAIL_RER_MAX }}
+        run: node robot/mail.mjs

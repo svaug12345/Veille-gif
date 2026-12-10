@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran principal : barre du haut, onglets de période, onglets de public, résumé du filtre, liste -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <!-- Barre du haut : titre + boutons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Veille GIF"
+            android:textColor="@color/text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnIa"
+            style="@style/TopIcon"
+            android:contentDescription="Demander une idée à l'IA"
+            android:src="@drawable/ic_sparkle" />
+
+        <ImageButton
+            android:id="@+id/btnSignaler"
+            style="@style/TopIcon"
+            android:contentDescription="Signaler une sortie ou un lieu oublié"
+            android:src="@drawable/ic_add_place" />
+
+        <ImageButton
+            android:id="@+id/btnActualiser"
+            style="@style/TopIcon"
+            android:contentDescription="Actualiser"
+            android:src="@drawable/ic_refresh" />
+
+        <ImageButton
+            android:id="@+id/btnReglages"
+            style="@style/TopIcon"
+            android:contentDescription="Réglages"
+            android:src="@drawable/ic_settings" />
+    </LinearLayout>
+
+    <!-- Période : ce week-end / cette semaine / plus tard -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/ongletsPeriode"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="@color/bg"
+        app:tabIndicatorColor="@color/accent"
+        app:tabMode="fixed"
+        app:tabSelectedTextColor="@color/accent"
+        app:tabTextColor="@color/muted" />
+
+    <!-- Public : tout / en famille / à deux -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/ongletsPublic"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@color/bg"
+        app:tabIndicatorColor="@color/track"
+        app:tabIndicatorHeight="1dp"
+        app:tabMode="fixed"
+        app:tabSelectedTextColor="@color/text"
+        app:tabTextColor="@color/muted" />
+
+    <!-- Résumé du filtre de trajet : on touche pour le régler -->
+    <LinearLayout
+        android:id="@+id/zoneFiltre"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:id="@+id/texteFiltre"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/muted"
+            android:textSize="13sp" />
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="Régler le temps de trajet"
+            android:src="@drawable/ic_tune"
+            app:tint="@color/accent" />
+    </LinearLayout>
+
+    <!-- La liste des sorties (ou le message quand il n'y a rien) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/liste"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="24dp" />
+
+        <TextView
+            android:id="@+id/vide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:textColor="@color/muted"
+            android:textSize="15sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

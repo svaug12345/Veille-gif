@@ -1,0 +1,29 @@
+{
+  "_lisezmoi": "Gares du RER B. minutes = temps de trajet ESTIMÉ depuis la gare de Gif-sur-Yvette (hors attente sur le quai). Une sortie compte comme « accessible en RER » si elle est à moins de 1,2 km à pied d'une de ces gares : on ajoute alors le temps de marche. Valeurs à corriger à la main si besoin.",
+  "gares": [
+    { "nom": "Saint-Rémy-lès-Chevreuse", "lat": 48.7028, "lon": 2.0710, "minutes": 5 },
+    { "nom": "Courcelle-sur-Yvette", "lat": 48.7010, "lon": 2.0990, "minutes": 2 },
+    { "nom": "Gif-sur-Yvette", "lat": 48.6984, "lon": 2.1367, "minutes": 0 },
+    { "nom": "La Hacquinière", "lat": 48.6950, "lon": 2.1530, "minutes": 2 },
+    { "nom": "Bures-sur-Yvette", "lat": 48.6960, "lon": 2.1640, "minutes": 4 },
+    { "nom": "Orsay-Ville", "lat": 48.6975, "lon": 2.1820, "minutes": 7 },
+    { "nom": "Le Guichet", "lat": 48.7050, "lon": 2.1910, "minutes": 9 },
+    { "nom": "Lozère", "lat": 48.7060, "lon": 2.2120, "minutes": 11 },
+    { "nom": "Palaiseau-Villebon", "lat": 48.7080, "lon": 2.2370, "minutes": 13 },
+    { "nom": "Palaiseau", "lat": 48.7175, "lon": 2.2460, "minutes": 15 },
+    { "nom": "Massy-Palaiseau", "lat": 48.7250, "lon": 2.2585, "minutes": 18 },
+    { "nom": "Massy-Verrières", "lat": 48.7350, "lon": 2.2740, "minutes": 20 },
+    { "nom": "Les Baconnets", "lat": 48.7400, "lon": 2.2880, "minutes": 22 },
+    { "nom": "Fontaine-Michalon", "lat": 48.7440, "lon": 2.2960, "minutes": 24 },
+    { "nom": "Antony", "lat": 48.7550, "lon": 2.3010, "minutes": 26 },
+    { "nom": "La Croix de Berny", "lat": 48.7620, "lon": 2.3040, "minutes": 28 },
+    { "nom": "Bourg-la-Reine", "lat": 48.7800, "lon": 2.3120, "minutes": 31 },
+    { "nom": "Cité Universitaire", "lat": 48.8210, "lon": 2.3390, "minutes": 38 },
+    { "nom": "Denfert-Rochereau", "lat": 48.8340, "lon": 2.3320, "minutes": 40 },
+    { "nom": "Port-Royal", "lat": 48.8400, "lon": 2.3370, "minutes": 42 },
+    { "nom": "Luxembourg", "lat": 48.8460, "lon": 2.3400, "minutes": 44 },
+    { "nom": "Saint-Michel Notre-Dame", "lat": 48.8530, "lon": 2.3440, "minutes": 46 },
+    { "nom": "Châtelet-les-Halles", "lat": 48.8620, "lon": 2.3470, "minutes": 48 },
+    { "nom": "Gare du Nord", "lat": 48.8810, "lon": 2.3550, "minutes": 51 }
+  ]
+}
