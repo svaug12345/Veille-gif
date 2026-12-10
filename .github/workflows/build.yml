@@ -41,8 +41,13 @@ jobs:
       - name: Résumer les erreurs
         if: failure()
         run: |
-          grep -E "^(e: |ERROR|error:|FAILURE|\* What went wrong|> )" build.log | head -40 | while IFS= read -r ligne; do
-            echo "::error::${ligne}"
+          # GitHub n'affiche que 10 annotations : on choisit donc les lignes qui expliquent vraiment l'échec.
+          {
+            grep -E "^e: " build.log | head -7                                   # erreurs du compilateur Kotlin
+            grep -E "AAPT: error|error: resource|Android resource linking failed" build.log | head -2   # erreurs dans les fichiers XML
+            grep -A8 "What went wrong" build.log | tr '\n' ' '; echo             # le résumé de Gradle, sur une seule ligne
+          } | while IFS= read -r ligne; do
+            [ -n "$ligne" ] && echo "::error::${ligne}"
           done
 
       - name: Lire le numéro de version
