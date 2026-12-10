@@ -11,9 +11,41 @@
         <item name="colorSurfaceContainerHigh">@color/surface</item>
         <item name="colorSurfaceContainer">@color/surface</item>
         <item name="colorSurfaceContainerLow">@color/surface</item>
+        <!-- Interrupteurs, curseurs et contours : nos couleurs au lieu du violet et du gris d'Android -->
+        <item name="colorPrimaryContainer">@color/onAccent</item>
+        <item name="colorOnPrimaryContainer">@color/accent</item>
+        <item name="colorSecondaryContainer">@color/track</item>
+        <item name="colorOnSecondaryContainer">@color/text</item>
+        <item name="colorSurfaceContainerHighest">@color/track</item>
+        <item name="colorOnSurfaceVariant">@color/muted</item>
+        <item name="colorOutline">@color/muted</item>
+        <!-- Messages du bas de l'écran (« Sortie masquée ») -->
+        <item name="colorSurfaceInverse">@color/track</item>
+        <item name="colorOnSurfaceInverse">@color/text</item>
+        <item name="colorPrimaryInverse">@color/accent</item>
+        <!-- Petites fenêtres de confirmation : le titre dans la police de l'appli -->
+        <item name="materialAlertDialogTheme">@style/Fenetre</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+
+    <!-- Une page plein écran par-dessus la liste (les réglages) -->
+    <style name="Theme.VeilleGif.PleinEcran">
+        <item name="android:windowAnimationStyle">@style/GlisserPage</item>
+    </style>
+    <style name="GlisserPage" parent="">
+        <item name="android:windowEnterAnimation">@anim/page_entre</item>
+        <item name="android:windowExitAnimation">@anim/page_sort</item>
+    </style>
+
+    <style name="Fenetre" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/FenetreTitre</item>
+    </style>
+    <style name="FenetreTitre" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="fontFamily">@font/bricolage_extrabold</item>
+        <item name="android:fontFamily">@font/bricolage_extrabold</item>
+        <item name="android:textColor">@color/text</item>
     </style>
 
     <!-- Style commun des boutons ronds de la barre du haut (44 dp : facile à toucher) -->

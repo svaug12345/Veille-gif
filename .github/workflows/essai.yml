@@ -1,0 +1,47 @@
+name: Essai sur telephone virtuel
+on:
+  push:
+    branches: ["essai-v*"]
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Compiler
+        run: |
+          set -o pipefail
+          mkdir -p captures srv
+          gradle assembleRelease 2>&1 | tee captures/build.log
+          cp app/build/outputs/apk/release/app-release.apk srv/new.apk
+          sed -i 's/versionCode = 4/versionCode = 3/; s/"0.3.0"/"0.2.9"/' app/build.gradle.kts
+          sed -i 's#"https://api.github.com/repos/$DEPOT/releases/latest"#"http://10.0.2.2:8000/latest.json"#' app/src/main/java/com/svaug/veillegif/Reseau.kt
+          sed -i 's#<application#<application android:usesCleartextTraffic="true"#' app/src/main/AndroidManifest.xml
+          gradle assembleRelease 2>&1 | tail -5
+          cp app/build/outputs/apk/release/app-release.apk old.apk
+          echo "{\"tag_name\":\"v0.3.0\",\"assets\":[{\"name\":\"new.apk\",\"size\":$(stat -c%s srv/new.apk),\"digest\":\"sha256:$(sha256sum srv/new.apk | cut -d' ' -f1)\",\"browser_download_url\":\"http://10.0.2.2:8000/new.apk\"}]}" > srv/latest.json
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: (cd srv && nohup python3 -m http.server 8000 >/dev/null 2>&1 &) ; python3 essai/pilote.py 2>&1 | tee captures/pilote.txt
+      - name: Deposer les captures
+        if: always()
+        run: |
+          mkdir -p /tmp/c && cp -r captures/* /tmp/c/ && cd /tmp/c && git init -q -b essai-captures
+          git config user.name github-actions && git config user.email github-actions@github.com
+          git add . && git commit -qm "Captures d'essai"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" essai-captures

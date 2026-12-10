@@ -130,10 +130,21 @@ class Reglages(ctx: Context) {
 
     fun activer(fonction: String, oui: Boolean) = prefs.edit().putBoolean("fonction_$fonction", oui).apply()
 
+    /**
+     * true une seule fois, au premier lancement qui suit une mise à jour.
+     * (À la toute première installation, il n'y a pas de version d'avant : on ne dit rien.)
+     */
+    fun vientDEtreMiseAJour(): Boolean {
+        val avant = prefs.getString("versionVue", null)
+        if (avant == BuildConfig.VERSION_NAME) return false
+        prefs.edit().putString("versionVue", BuildConfig.VERSION_NAME).apply()
+        return avant != null
+    }
+
     companion object {
         const val MODELE_PAR_DEFAUT = "claude-sonnet-5-5"
 
-        // Les fonctions réglables dans « Administration » : identifiant → libellé affiché
+        // Les fonctions réglables dans « Administration » : voir la classe Fonction en bas du fichier
         const val F_IA = "ia"
         const val F_SIGNALER = "signaler"
         const val F_POUCES = "pouces"
@@ -144,17 +155,23 @@ class Reglages(ctx: Context) {
         const val F_CARTE = "carte"
         const val F_EN_COURS = "enCours"
         const val F_MAJ_AUTO = "majAuto"
+
+        private const val ACCUEIL = "Sur l'écran principal"
+        private const val FICHE = "Sur chaque sortie"
         val FONCTIONS = listOf(
-            F_IA to "Bouton ✨ : demander une idée à l'IA",
-            F_SIGNALER to "Bouton « J'ai vu passer quelque chose »",
-            F_POUCES to "Pouces : classer selon nos goûts",
-            F_AGENDA to "Bouton « Ajouter à l'agenda »",
-            F_PARTAGE to "Bouton « Partager » (WhatsApp, SMS…)",
-            F_AFFICHE to "Grande carte « À l'affiche » en haut de la liste",
-            F_PARIS to "Rubrique Paris",
-            F_CARTE to "Bouton « Voir sur la carte »",
-            F_EN_COURS to "Rubrique « Toujours en cours » (expos longues)",
-            F_MAJ_AUTO to "Prévenir quand une mise à jour existe",
+            Fonction(F_AFFICHE, ACCUEIL, "🌟", "À l'affiche", "Une sortie en grand, en haut de la liste"),
+            Fonction(F_PARIS, ACCUEIL, "🗼", "Paris", "Spectacles et découvertes pour enfants"),
+            Fonction(F_EN_COURS, ACCUEIL, "🖼️", "Toujours en cours", "Les expos et rendez-vous de longue durée"),
+            Fonction(F_CARTE, ACCUEIL, "🗺️", "Carte", "Voir où se passent les sorties"),
+            Fonction(F_IA, ACCUEIL, "✨", "Idées de l'IA", "Poser une question et recevoir 3 à 5 idées"),
+            Fonction(F_SIGNALER, ACCUEIL, "👀", "J'ai vu passer quelque chose", "Signaler un lieu que la veille a raté"),
+            Fonction(F_MAJ_AUTO, ACCUEIL, "🎁", "Nouvelles versions", "Prévenir dès qu'une mise à jour existe"),
+            Fonction(F_POUCES, FICHE, "♥️", "Ça nous tente", "Garder une sortie et classer selon nos goûts"),
+            Fonction(F_AGENDA, FICHE, "📅", "Agenda", "Ajouter la sortie à l'agenda du téléphone"),
+            Fonction(F_PARTAGE, FICHE, "💬", "Partage", "Envoyer la sortie par WhatsApp, SMS…"),
         )
     }
 }
+
+/** Une fonction qu'on peut couper dans les réglages. `groupe` : la rubrique où elle est rangée. */
+data class Fonction(val id: String, val groupe: String, val symbole: String, val nom: String, val detail: String)

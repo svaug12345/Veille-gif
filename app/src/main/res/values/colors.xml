@@ -17,4 +17,7 @@
     <color name="fanion2">#FFFF5C7A</color>
     <color name="fanion3">#FF4FD6C9</color>
     <color name="fanion4">#FF9B7BFF</color>
+    <color name="degrade1">#FFC42E63</color>    <!-- carte de mise à jour : du framboise… -->
+    <color name="degrade2">#FF5B3BD1</color>    <!-- … au violet -->
+    <color name="surDegrade">#FFF3E9FF</color>  <!-- texte secondaire posé sur ce dégradé -->
 </resources>

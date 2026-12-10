@@ -8,8 +8,8 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -108,7 +108,7 @@ object Carte {
             val jour = Dates.court(Dates.plusTardif(s.debut, aujourdhui))
             "$jour   ${s.titre}"
         }.toTypedArray()
-        AlertDialog.Builder(e)
+        MaterialAlertDialogBuilder(e)
             .setTitle(lieu)
             .setItems(libelles) { _, position -> Dialogues.fiche(e, triees[position]) }
             .setNegativeButton("Fermer", null)
