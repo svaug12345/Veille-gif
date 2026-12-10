@@ -74,17 +74,19 @@
   "id": "opera-massy",
   "nom": "Opéra de Massy",
   "type": "page",
-  "url": "https://www.opera-massy.com/fr/programme-2627/",
+  "url": "https://billetterie.opera-massy.com/list/events",
   "ville": "Massy",
-  "note": "Adresse liée à la saison 26/27 : à changer chaque été."
+  "note": "La billetterie liste toute la saison en texte simple (le site principal ne la montre qu'avec du JavaScript).",
+  "lieu": "Opéra de Massy"
  },
  {
   "id": "theatre-sqy",
   "nom": "Théâtre de Saint-Quentin-en-Yvelines",
   "type": "page",
-  "url": "https://www.theatresqy.org/saison/toute-la-saison.htm",
+  "url": "https://www.theatresqy.org/saison/calendrier.htm",
   "ville": "Montigny-le-Bretonneux",
-  "note": "La liste semble chargée par JavaScript : résultat à vérifier."
+  "note": "La liste semble chargée par JavaScript : résultat à vérifier.",
+  "lieu": "Théâtre de Saint-Quentin-en-Yvelines"
  },
  {
   "id": "chevreuse",
@@ -222,5 +224,38 @@
   "joursAVenir": 45,
   "maximum": 160,
   "note": "Base ouverte de la Ville de Paris, lue sans IA. On n'en garde que deux volets : les spectacles, et les activités pour enfants (ateliers, découvertes). Ces sorties vont dans la rubrique « Paris » de l'appli."
+ },
+ {
+  "id": "gemeaux-sceaux",
+  "nom": "Les Gémeaux (Sceaux)",
+  "type": "page",
+  "url": "https://www.offi.fr/theatre/les-gemeaux-2384.html",
+  "ville": "Sceaux",
+  "lieu": "Les Gémeaux",
+  "note": "Page de L'Officiel des spectacles : la liste y est en texte simple."
+ },
+ {
+  "id": "londe-velizy",
+  "nom": "L'Onde (Vélizy)",
+  "type": "page",
+  "url": "https://www.offi.fr/concerts/londe-2876.html",
+  "ville": "Vélizy-Villacoublay",
+  "lieu": "L'Onde"
+ },
+ {
+  "id": "bel-ebat",
+  "nom": "Ferme de Bel Ébat (Guyancourt)",
+  "type": "page",
+  "url": "https://www.scenes2guyancourt.fr/",
+  "ville": "Guyancourt",
+  "lieu": "La Ferme de Bel Ébat"
+ },
+ {
+  "id": "theatre-longjumeau",
+  "nom": "Théâtre de Longjumeau",
+  "type": "page",
+  "url": "https://www.billetreduc.com/theatre-de-longjumeau/s/149/salleliste.htm",
+  "ville": "Longjumeau",
+  "lieu": "Théâtre de Longjumeau"
  }
 ]

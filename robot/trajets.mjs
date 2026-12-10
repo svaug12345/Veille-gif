@@ -83,11 +83,12 @@ export function rerDepuisGif(point) {
  * Complète une sortie avec lat, lon, voitureMin et rerMin.
  * Deux cas :
  *   1. la sortie a des coordonnées précises (OpenAgenda) → on calcule à partir du point exact ;
- *   2. on ne connaît que la ville → on prend le centre de la commune.
+ *   2. on ne connaît que la ville → on prend le centre de la commune (table, ou base officielle des communes).
  * Si on ne sait rien du lieu, les temps restent à null (l'appli affiche « trajet inconnu »).
  */
-export function ajouterTrajets(sortie) {
-  const commune = trouverCommune(sortie.ville);
+export function ajouterTrajets(sortie, autres = {}) {
+  // `autres` : les communes absentes de communes.json, retrouvées par le robot (geo.api.gouv.fr)
+  const commune = trouverCommune(sortie.ville) ?? autres[normaliser(sortie.ville)] ?? null;
   const precis = Number.isFinite(sortie.lat) && Number.isFinite(sortie.lon);
   const point = precis ? { lat: sortie.lat, lon: sortie.lon } : commune;
 

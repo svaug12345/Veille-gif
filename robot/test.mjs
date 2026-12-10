@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { ajouterTrajets, normaliser, trouverCommune, rerDepuisGif, voitureEstimee } from "./trajets.mjs";
 import { htmlEnTexte, evenementsJsonLd, empreinte } from "./texte.mjs";
 import { extraireJson } from "./ia.mjs";
-import { depuisParis, prochaineSeance, titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
+import { depuisParis, prochaineSeance, titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, lieuEtAdresse, imageDeLaPage, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
 import { prochainWeekEnd, selection, composer, aPortee } from "./mail.mjs";
 
 let n = 0;
@@ -164,7 +164,11 @@ test("filtres : marchés de la semaine écartés, marchés de Noël gardés", ()
   assert.equal(titreEcarte("Match d'improvisation"), false);
   assert.equal(nettoyer({ titre: "Marché des Ulis", debut: "2026-12-12" }, SRC, JOUR), null);
   assert.equal(devinerPublic(normaliser("Atelier Veggie Burger Parent-Enfant (6-12 ans)")), "famille");
-  assert.equal(nettoyer({ titre: "Bourse aux jouets", debut: "2026-12-12" }, SRC, JOUR).categorie, "marche");
+  assert.equal(nettoyer({ titre: "Bourse aux jouets", debut: "2026-12-12" }, SRC, JOUR).categorie, "brocante");
+  assert.equal(devinerCategorie(normaliser("Vide-greniers du printemps")), "brocante");
+  assert.deepEqual(lieuEtAdresse("Rue de Limours", null), { lieu: null, adresse: "Rue de Limours" });
+  assert.deepEqual(lieuEtAdresse("Théâtre de la Chouette", "2 rue de Limours"), { lieu: "Théâtre de la Chouette", adresse: "2 rue de Limours" });
+  assert.equal(imageDeLaPage('<meta property="og:image" content="/img/affiche.jpg">', "https://ville.fr/agenda/x"), "https://ville.fr/img/affiche.jpg");
 });
 
 // ----- Mail du jeudi -----

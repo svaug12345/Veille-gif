@@ -17,7 +17,7 @@ const MODELE = process.env.MODELE_IA || "claude-haiku-5-5";
 export const iaDisponible = () => CLE !== "";
 
 /** Les catégories possibles d'une sortie (la même liste est connue de l'appli). */
-export const CATEGORIES = ["spectacle", "concert", "cinema", "expo", "fete", "marche", "atelier", "conference", "sport", "nature", "autre"];
+export const CATEGORIES = ["spectacle", "concert", "cinema", "expo", "fete", "marche", "brocante", "atelier", "conference", "sport", "nature", "autre"];
 
 // Pour qui cherche-t-on ? Le dépôt est public : la description précise de la famille n'est donc pas
 // écrite ici. Elle peut être donnée dans la variable de dépôt PROFIL_FAMILLE (Settings → Variables).
@@ -30,7 +30,9 @@ CE QU'ON GARDE : tout ce qui est une sortie possible, y compris les petits rende
 CE QU'ON NE GARDE PAS : conseils municipaux, réunions publiques, permanences, collectes de sang, démarches administratives, vœux du maire, inscriptions scolaires, travaux, événements réservés à un public fermé (seniors d'une résidence, adhérents uniquement), événements en ligne.
 
 CHAMPS :
-- "categorie" : une valeur parmi ${CATEGORIES.join(", ")}.
+- "categorie" : une valeur parmi ${CATEGORIES.join(", ")}. Théâtre, conte, comédie musicale, magie, cirque, danse, humour, impro → "spectacle". Vide-greniers, brocantes, foires à tout, bourses aux jouets ou aux vêtements → "brocante" (et non "marche", réservé aux marchés de Noël, de créateurs ou du terroir). "autre" seulement si rien ne convient.
+- "lieu" : le NOM de la salle ou du lieu (« Théâtre de la Chouette », « Espace Jean Racine », « Parc de la mairie »), jamais une adresse. null si aucun nom n'est donné.
+- "adresse" : la rue (« 12 rue de Limours »), sinon null.
 - "public" : "famille" si c'est bien avec des enfants (jeune public, tout public, fête, impro, atelier enfants…), "adultes" si c'est plutôt une sortie à deux (soirée tardive, sujet adulte, bar, conférence pointue), "tous" si les deux conviennent.
 - "ageMin" : âge minimum conseillé s'il est indiqué, sinon null.
 - "gratuit" : true, false, ou null si on ne sait pas. "prix" : texte court ("12 €", "de 8 à 20 €") ou null.
@@ -97,7 +99,7 @@ RÈGLES :
 - N'invente rien : si une information n'est pas dans le texte, mets null.
 
 Réponds UNIQUEMENT par un tableau JSON, sans texte autour :
-[{"titre":"","debut":"","fin":"","heure":null,"lieu":null,"ville":"","categorie":"","public":"","ageMin":null,"gratuit":null,"prix":null,"resume":"","url":null}]
+[{"titre":"","debut":"","fin":"","heure":null,"lieu":null,"adresse":null,"ville":"","categorie":"","public":"","ageMin":null,"gratuit":null,"prix":null,"resume":"","url":null}]
 
 TEXTE DE LA PAGE :
 ${textePage}`;

@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { ajouterTrajets, normaliser, GIF } from "./trajets.mjs";
+import { ajouterTrajets, normaliser, GIF, trouverCommune, distanceKm } from "./trajets.mjs";
 import { htmlEnTexte, empreinte, evenementsJsonLd } from "./texte.mjs";
 import { iaDisponible, extraireSorties, classer, comprendreSignalement, CATEGORIES } from "./ia.mjs";
 
@@ -26,8 +26,10 @@ const F_MANUELS = RACINE + "data/manuels.json";    // ce que Sébastien a signal
 
 // ----- Réglages -----
 const JOURS_A_VENIR = 120;       // on ne garde pas ce qui commence dans plus de 4 mois
+// Changer ce numéro force la relecture de toutes les pages (quand on demande de nouveaux champs à l'IA)
+const VERSION_LECTURE = 2;
 const TAILLE_MAX_PAGE = 60000;   // caractères de texte envoyés à l'IA par page (limite le coût)
-const VOITURE_MAX = 75;          // au-delà (et sans RER pratique), c'est trop loin : on ne garde pas
+const VOITURE_MAX = 50;          // au-delà (et sans RER pratique), c'est trop loin : on ne garde pas
 
 // Titres à écarter d'office (marchés alimentaires de chaque semaine, annonces commerciales en série…)
 const FILTRES = JSON.parse(readFileSync(RACINE + "robot/filtres.json", "utf8"));
@@ -93,7 +95,7 @@ export function nettoyer(brute, source, aujourdhui) {
   const sortie = {
     titre: titre.slice(0, 140),
     debut, fin, heure,
-    lieu: brute.lieu ? String(brute.lieu).trim().slice(0, 100) : null,
+    ...lieuEtAdresse(brute.lieu ?? source.lieu, brute.adresse),
     ville: String(brute.ville || source.ville || "").trim(),
     lat: Number.isFinite(brute.lat) ? brute.lat : null,
     lon: Number.isFinite(brute.lon) ? brute.lon : null,
@@ -232,12 +234,31 @@ export function devinerPublic(t) {
 }
 
 /** Catégorie devinée à partir des mots du titre et de la description (texte déjà normalisé). */
+/** Vide-greniers et compagnie : un genre à part, pour pouvoir les cacher d'un geste dans l'appli. */
+const BROCANTE = /\b(brocantes?|vide ?greniers?|vide dressing|vide local|foire a tout|bourses? aux|puces|objets? de brocante|salon .*collections?)\b/;
+
+/**
+ * Sépare le NOM d'un lieu de son adresse : les sources mettent souvent « Rue de Limours » dans le nom du lieu.
+ * Si le « lieu » commence par un mot de voirie (rue, avenue…) ou par un numéro, c'est en fait une adresse.
+ * (« Place du marché » reste un nom de lieu : on s'y donne rendez-vous.)
+ */
+export function lieuEtAdresse(lieu, adresse) {
+  const propre = (x) => (x ? String(x).replace(/\s+/g, " ").trim().slice(0, 100) || null : null);
+  let nom = propre(lieu), rue = propre(adresse);
+  if (nom && (/^(\d+\s*(bis|ter)?\s*,?\s*)?(rue|avenue|av\.?|boulevard|bd|chemin|allee|allée|impasse|route|quai)\b/i.test(nom) || /^\d+\s*(bis|ter)?\s*,?\s*(place|square|cours)\b/i.test(nom))) {
+    rue = rue ?? nom;
+    nom = null;
+  }
+  return { lieu: nom, adresse: rue };
+}
+
 export function devinerCategorie(t) {
   if (/\b(concert|musique|orchestre|chorale|jazz|recital|fanfare)\b/.test(t)) return "concert";
   if (/\b(theatre|spectacle|danse|cirque|impro|improvisation|humour|marionnettes?|contes?)\b/.test(t)) return "spectacle";
   if (/\b(cinema|projection|film|cine)\b/.test(t)) return "cinema";
   if (/\b(exposition|expo|vernissage|musee)\b/.test(t)) return "expo";
-  if (/\b(marche de noel|marche|brocante|vide grenier|vide greniers|braderie|bourse|puces)\b/.test(t)) return "marche";
+  if (BROCANTE.test(t)) return "brocante";
+  if (/\b(marche de noel|marche|braderie)\b/.test(t)) return "marche";
   if (/\b(fete|carnaval|feu d artifice|bal|kermesse|festival|loto|caisses a savon)\b/.test(t)) return "fete";
   if (/\b(atelier|stage|initiation)\b/.test(t)) return "atelier";
   if (/\b(conference|rencontre|debat|cafe)\b/.test(t)) return "conference";
@@ -360,7 +381,7 @@ async function lirePage(source, memoire, aujourdhui) {
   const jsonLd = evenementsJsonLd(html);
   const marque = empreinte(texte);
 
-  if (memoire.empreinte === marque && Array.isArray(memoire.sorties) && memoire.avecIa === iaDisponible()) {
+  if (memoire.empreinte === marque && Array.isArray(memoire.sorties) && memoire.avecIa === iaDisponible() && memoire.v === VERSION_LECTURE) {
     return { brutes: memoire.sorties, message: "page inchangée depuis la dernière lecture", memoire };
   }
   let brutes = jsonLd;
@@ -381,7 +402,69 @@ async function lirePage(source, memoire, aujourdhui) {
   } else {
     message += jsonLd.length ? `, ${jsonLd.length} sorties lues sans IA` : " — en attente de la clé IA pour en extraire les sorties";
   }
-  return { brutes, message, memoire: { empreinte: marque, sorties: brutes, avecIa: iaDisponible() } };
+  return { brutes, message, memoire: { empreinte: marque, sorties: brutes, avecIa: iaDisponible(), v: VERSION_LECTURE } };
+}
+
+// ============================================================================
+// Communes inconnues : retrouvées dans la base officielle des communes (geo.api.gouv.fr)
+// ============================================================================
+
+/**
+ * Pour chaque ville absente de communes.json, demande sa position à geo.api.gouv.fr (gratuit, sans clé)
+ * et la garde en mémoire. Plusieurs communes portent le même nom (Saint-Aubin…) : on prend la plus proche de Gif.
+ * Ainsi Noisy-le-Grand ou Savigny-le-Temple reçoivent un vrai temps de trajet… et disparaissent si c'est trop loin.
+ */
+async function retrouverCommunes(sorties, memoire) {
+  const inconnues = [...new Set(sorties.filter((s) => !Number.isFinite(s.lat) && s.ville && !trouverCommune(s.ville)).map((s) => normaliser(s.ville)))]
+    .filter((n) => n && !(n in memoire)).slice(0, 80);
+  for (const nom of inconnues) {
+    try {
+      const r = await fetch(`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(nom)}&fields=centre&limit=10`, { signal: AbortSignal.timeout(10000) });
+      const liste = r.ok ? await r.json() : [];
+      const points = liste.filter((c) => c.centre?.coordinates).map((c) => ({ lat: c.centre.coordinates[1], lon: c.centre.coordinates[0] }));
+      points.sort((a, b) => distanceKm(GIF, a) - distanceKm(GIF, b));
+      memoire[nom] = points[0] ?? null;
+    } catch { /* on réessaiera la nuit prochaine */ }
+  }
+  console.log(`  Communes retrouvées : ${inconnues.length} demandée(s)`);
+}
+
+// ============================================================================
+// Images : la plupart des pages d'événement annoncent leur visuel (balise og:image)
+// ============================================================================
+
+/** Lit le visuel annoncé par une page web (og:image ou twitter:image), ou null. */
+export function imageDeLaPage(html, adresse) {
+  const m = /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)(?::url)?["'][^>]*content=["']([^"']+)["']/i.exec(html)
+    ?? /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i.exec(html);
+  if (!m) return null;
+  try {
+    const url = new URL(m[1].replace(/&amp;/g, "&"), adresse).href;
+    // Les logos de site ne sont pas des visuels de sortie
+    return /logo|favicon|default|placeholder/i.test(url) ? null : url;
+  } catch { return null; }
+}
+
+/** Complète les sorties sans image en lisant leur page (au plus 150 nouvelles pages par nuit, gardées en mémoire). */
+async function chercherImages(sorties, memoire) {
+  const pagesSources = new Set(lireJson(F_SOURCES, []).map((x) => x.url));
+  const sansImage = sorties.filter((s) => !s.image && s.url && !pagesSources.has(s.url));
+  const aLire = [...new Set(sansImage.map((s) => s.url))].filter((u) => !(u in memoire)).slice(0, 150);
+  let suivante = 0;
+  await Promise.all([1, 2, 3, 4, 5, 6].map(async () => {
+    while (suivante < aLire.length) {
+      const url = aLire[suivante++];
+      try {
+        const r = await fetch(url, { signal: AbortSignal.timeout(12000), headers: { "user-agent": "Mozilla/5.0 (compatible; VeilleGif/1.0)" } });
+        memoire[url] = r.ok ? imageDeLaPage((await r.text()).slice(0, 300000), url) : null;
+      } catch { memoire[url] = null; }
+    }
+  }));
+  for (const s of sansImage) if (memoire[s.url]) s.image = memoire[s.url];
+  // On oublie les pages des sorties passées
+  const vivantes = new Set(sorties.map((s) => s.url));
+  for (const u of Object.keys(memoire)) if (!vivantes.has(u)) delete memoire[u];
+  console.log(`  Images : ${aLire.length} page(s) lue(s), ${sansImage.filter((s) => s.image).length} visuel(s) trouvé(s)`);
 }
 
 // ============================================================================
@@ -535,7 +618,7 @@ async function principal() {
     const classe = etat.classes[s.id];
     if (!classe) return true;
     if (["famille", "adultes", "tous"].includes(classe.p)) s.public = classe.p;
-    if (CATEGORIES.includes(classe.c)) s.categorie = classe.c;
+    if (CATEGORIES.includes(classe.c) && s.categorie !== "brocante") s.categorie = classe.c;
     return classe.g;
   });
   // On ne garde en mémoire que les classements des sorties encore d'actualité
@@ -543,9 +626,16 @@ async function principal() {
   for (const id of Object.keys(etat.classes)) if (!vivants.has(id)) delete etat.classes[id];
 
   // ----- 5. Doublons, trajets, tri -----
-  sorties = dedoublonner(sorties).map(ajouterTrajets)
-    .filter((s) => s.zone === "paris" || s.voitureMin === null || s.voitureMin <= VOITURE_MAX || (s.rerMin !== null && s.rerMin <= 60))
+  sorties = dedoublonner(sorties);
+  etat.communes ??= {};
+  await retrouverCommunes(sorties, etat.communes);
+  sorties = sorties.map((s) => ajouterTrajets(s, etat.communes))
+    // Sans aucune idée du lieu, on ne peut pas dire si c'est près : on ne garde pas (sauf Paris)
+    .filter((s) => s.zone === "paris" || (s.voitureMin !== null && s.voitureMin <= VOITURE_MAX) || (s.rerMin !== null && s.rerMin <= 60))
     .sort((a, b) => (a.debut + (a.heure ?? "99")).localeCompare(b.debut + (b.heure ?? "99")));
+
+  etat.images ??= {};
+  await chercherImages(sorties, etat.images);
 
   // ----- 6. Écriture -----
   ecrireJson(F_SORTIES, { maj: new Date().toISOString(), jour: aujourdhui, ia: iaDisponible(), nb: sorties.length, sources: bilan, sorties });
