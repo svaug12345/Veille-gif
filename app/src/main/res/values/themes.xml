@@ -16,13 +16,14 @@
         <item name="android:navigationBarColor">@color/bg</item>
     </style>
 
-    <!-- Style commun des boutons-icônes de la barre du haut -->
+    <!-- Style commun des boutons ronds de la barre du haut (44 dp : facile à toucher) -->
     <style name="TopIcon">
-        <item name="android:layout_width">46dp</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:padding">11dp</item>
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:padding">10dp</item>
         <item name="android:scaleType">fitCenter</item>
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:background">@drawable/rond_bg</item>
         <item name="tint">@color/text</item>
     </style>
 

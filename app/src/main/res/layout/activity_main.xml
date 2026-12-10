@@ -1,30 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Écran principal : barre du haut, onglets de période, onglets de public, résumé du filtre, liste -->
+<!-- Écran principal : titre, rubriques, public + filtre, puis la liste -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/racine"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
     android:orientation="vertical">
 
-    <!-- Barre du haut : titre + boutons -->
+    <!-- Barre du haut : le nom de l'appli en grand, puis trois boutons ronds -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
-        android:paddingEnd="4dp">
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="4dp">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:fontFamily="@font/bricolage_extrabold"
             android:text="On sort ?"
             android:textColor="@color/text"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:textSize="28sp" />
+
+        <ImageButton
+            android:id="@+id/btnCarte"
+            style="@style/TopIcon"
+            android:contentDescription="Voir ces sorties sur la carte"
+            android:src="@drawable/ic_map" />
 
         <ImageButton
             android:id="@+id/btnIa"
@@ -39,68 +46,67 @@
             android:src="@drawable/ic_add_place" />
 
         <ImageButton
-            android:id="@+id/btnActualiser"
-            style="@style/TopIcon"
-            android:contentDescription="Actualiser"
-            android:src="@drawable/ic_refresh" />
-
-        <ImageButton
             android:id="@+id/btnReglages"
             style="@style/TopIcon"
             android:contentDescription="Réglages"
             android:src="@drawable/ic_settings" />
     </LinearLayout>
 
-    <!-- Période : ce week-end / cette semaine / plus tard -->
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/ongletsPeriode"
+    <!-- La guirlande de fanions, étirée sur toute la largeur -->
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:background="@color/bg"
-        app:tabIndicatorColor="@color/accent"
-        app:tabMode="fixed"
-        app:tabSelectedTextColor="@color/accent"
-        app:tabTextColor="@color/muted" />
+        android:layout_height="16dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/guirlande" />
 
-    <!-- Public : tout / en famille / à deux -->
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/ongletsPublic"
+    <!-- Rubriques : des « pilules » qu'on fait glisser si elles ne tiennent pas toutes à l'écran -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:background="@color/bg"
-        app:tabIndicatorColor="@color/track"
-        app:tabIndicatorHeight="1dp"
-        app:tabMode="fixed"
-        app:tabSelectedTextColor="@color/text"
-        app:tabTextColor="@color/muted" />
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="10dp"
+        android:scrollbars="none">
 
-    <!-- Résumé du filtre de trajet : on touche pour le régler -->
+        <LinearLayout
+            android:id="@+id/rubriques"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- Public (tout / en famille / à deux) à gauche, bouton de filtre à droite -->
     <LinearLayout
-        android:id="@+id/zoneFiltre"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:background="?attr/selectableItemBackground"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
-        android:paddingEnd="12dp">
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="6dp">
 
-        <TextView
-            android:id="@+id/texteFiltre"
+        <LinearLayout
+            android:id="@+id/publics"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/muted"
-            android:textSize="13sp" />
+            android:orientation="horizontal" />
 
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:contentDescription="Régler le temps de trajet"
-            android:src="@drawable/ic_tune"
-            app:tint="@color/accent" />
+        <TextView
+            android:id="@+id/texteFiltre"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackground"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:textColor="@color/accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <!-- La liste des sorties (ou le message quand il n'y a rien) -->
@@ -114,19 +120,19 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="24dp" />
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="28dp" />
 
         <TextView
             android:id="@+id/vide"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="60dp"
+            android:layout_marginTop="70dp"
             android:gravity="center"
             android:lineSpacingExtra="4dp"
-            android:paddingStart="32dp"
-            android:paddingEnd="32dp"
+            android:paddingStart="36dp"
+            android:paddingEnd="36dp"
             android:textColor="@color/muted"
             android:textSize="15sp"
             android:visibility="gone" />

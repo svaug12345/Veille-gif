@@ -73,6 +73,9 @@ export function evenementsJsonLd(html) {
       const o = pile.pop();
       if (!o || typeof o !== "object") continue;
       if (Array.isArray(o["@graph"])) pile.push(...o["@graph"]);
+      // Les billetteries rangent souvent leurs événements dans une liste : { itemListElement: [{ item: {…} }] }
+      if (Array.isArray(o.itemListElement)) pile.push(...o.itemListElement);
+      if (o.item && typeof o.item === "object") pile.push(o.item);
       const type = [].concat(o["@type"] ?? []).join(" ");
       if (!/Event/i.test(type) || !o.name || !o.startDate) continue;
       const lieu = Array.isArray(o.location) ? o.location[0] : o.location;

@@ -31,6 +31,26 @@ class Reglages(ctx: Context) {
         get() = prefs.getBoolean("avecTrajetInconnu", true)
         set(v) = prefs.edit().putBoolean("avecTrajetInconnu", v).apply()
 
+    // ----- Autres filtres (fenêtre « Filtrer ») -----
+
+    /** Ne montrer que les sorties gratuites. */
+    var gratuitSeul: Boolean
+        get() = prefs.getBoolean("gratuitSeul", false)
+        set(v) = prefs.edit().putBoolean("gratuitSeul", v).apply()
+
+    /** Cacher les sorties annoncées complètes. */
+    var masquerComplets: Boolean
+        get() = prefs.getBoolean("masquerComplets", false)
+        set(v) = prefs.edit().putBoolean("masquerComplets", v).apply()
+
+    /** Les catégories décochées dans le filtre (vide = on montre tout). */
+    var categoriesMasquees: Set<String>
+        get() = prefs.getStringSet("categoriesMasquees", emptySet()) ?: emptySet()
+        set(v) = prefs.edit().putStringSet("categoriesMasquees", v).apply()
+
+    /** Nombre de filtres actifs en plus du trajet (pour l'afficher sur le bouton). */
+    fun filtresEnPlus(): Int = categoriesMasquees.size + (if (gratuitSeul) 1 else 0) + (if (masquerComplets) 1 else 0)
+
     // ----- IA -----
 
     var cleClaude: String
@@ -118,6 +138,10 @@ class Reglages(ctx: Context) {
         const val F_SIGNALER = "signaler"
         const val F_POUCES = "pouces"
         const val F_AGENDA = "agenda"
+        const val F_PARTAGE = "partage"
+        const val F_AFFICHE = "affiche"
+        const val F_PARIS = "paris"
+        const val F_CARTE = "carte"
         const val F_EN_COURS = "enCours"
         const val F_MAJ_AUTO = "majAuto"
         val FONCTIONS = listOf(
@@ -125,6 +149,10 @@ class Reglages(ctx: Context) {
             F_SIGNALER to "Bouton « J'ai vu passer quelque chose »",
             F_POUCES to "Pouces : classer selon nos goûts",
             F_AGENDA to "Bouton « Ajouter à l'agenda »",
+            F_PARTAGE to "Bouton « Partager » (WhatsApp, SMS…)",
+            F_AFFICHE to "Grande carte « À l'affiche » en haut de la liste",
+            F_PARIS to "Rubrique Paris",
+            F_CARTE to "Bouton « Voir sur la carte »",
             F_EN_COURS to "Rubrique « Toujours en cours » (expos longues)",
             F_MAJ_AUTO to "Prévenir quand une mise à jour existe",
         )

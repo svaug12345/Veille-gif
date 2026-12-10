@@ -1,12 +1,15 @@
 package com.svaug.veillegif
 
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
@@ -15,6 +18,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import java.time.LocalDate
 
 /**
@@ -143,6 +148,10 @@ object Dialogues {
         rafraichir()
 
         var avecInconnu = r.avecTrajetInconnu
+        var gratuitSeul = r.gratuitSeul
+        var masquerComplets = r.masquerComplets
+        val masquees = r.categoriesMasquees.toMutableSet()
+        boite.addView(rubrique(e, "TEMPS DE TRAJET"))
         boite.addView(texte(e, "Une sortie est gardée si elle est assez près en voiture OU assez près en RER, depuis Gif."))
         boite.addView(titreVoiture)
         boite.addView(curseurVoiture, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(e, 44)))
@@ -150,16 +159,32 @@ object Dialogues {
         boite.addView(curseurRer, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(e, 44)))
         boite.addView(texte(e, "Temps de train depuis la gare de Gif, marche comprise jusqu'au lieu (1,2 km au plus).", 12f))
         boite.addView(interrupteur(e, "Montrer aussi les sorties sans trajet connu", avecInconnu) { avecInconnu = it })
-        boite.addView(texte(e, "Les temps sont des estimations, pas un calcul d'itinéraire.", 12f))
+        boite.addView(texte(e, "Les temps sont des estimations, pas un calcul d'itinéraire. La rubrique Paris ne tient pas compte du trajet.", 12f))
+
+        // --- Prix et places
+        boite.addView(rubrique(e, "PRIX ET PLACES"))
+        boite.addView(interrupteur(e, "Seulement ce qui est gratuit", gratuitSeul) { gratuitSeul = it })
+        boite.addView(interrupteur(e, "Cacher ce qui est annoncé complet", masquerComplets) { masquerComplets = it })
+
+        // --- Genres : on décoche ce qu'on ne veut plus voir
+        boite.addView(rubrique(e, "GENRES DE SORTIE"))
+        Visuels.CATEGORIES.forEach { (identifiant, nom) ->
+            boite.addView(interrupteur(e, nom, identifiant !in masquees) { coche ->
+                if (coche) masquees.remove(identifiant) else masquees.add(identifiant)
+            })
+        }
 
         AlertDialog.Builder(e)
-            .setTitle("Jusqu'où aller ?")
-            .setView(boite)
+            .setTitle("Filtrer")
+            .setView(ScrollView(e).apply { addView(boite) })
             .setNegativeButton("Annuler", null)
             .setPositiveButton("Appliquer") { _, _ ->
                 r.voitureMax = (curseurVoiture.progress + 1) * 5
                 r.rerMax = curseurRer.progress * 5
                 r.avecTrajetInconnu = avecInconnu
+                r.gratuitSeul = gratuitSeul
+                r.masquerComplets = masquerComplets
+                r.categoriesMasquees = masquees.toSet()
                 e.afficher()
             }
             .show()
@@ -279,6 +304,7 @@ $lignes"""
             val signe = when (s.etat) { "ok" -> "✔"; "attente" -> "⏳"; else -> "✘" }
             boite.addView(texte(e, "$signe  ${s.nom} : ${s.nb}", 13f, margeHaut = 4))
         }
+        boite.addView(lien(e, "Actualiser maintenant") { e.actualiser(bavard = true) })
         if (veille?.sources?.any { it.etat == "attente" } == true) {
             boite.addView(texte(e, "⏳ = page bien reçue, mais le robot attend sa clé IA pour la lire.", 12f, margeHaut = 6))
         }
@@ -326,6 +352,111 @@ $lignes"""
                 e.afficher()
             }
             .show()
+    }
+
+    // =====================================================================================
+    // La fiche d'une sortie : elle monte du bas de l'écran quand on touche une carte
+    // =====================================================================================
+
+    /** Un gros bouton arrondi. `plein` : rempli en jaune (action principale) ; sinon simplement entouré. */
+    private fun bouton(e: MainActivity, libelle: String, plein: Boolean, action: () -> Unit) = TextView(e).apply {
+        text = libelle
+        textSize = 15f
+        gravity = Gravity.CENTER
+        setTypeface(typeface, android.graphics.Typeface.BOLD)
+        setTextColor(ContextCompat.getColor(e, if (plein) R.color.onAccent else R.color.text))
+        minHeight = dp(e, 48)
+        setPadding(dp(e, 10), dp(e, 8), dp(e, 10), dp(e, 8))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(e, 24).toFloat()
+            if (plein) setColor(ContextCompat.getColor(e, R.color.accent))
+            else setStroke(dp(e, 1), ContextCompat.getColor(e, R.color.muted))
+        }
+        setOnClickListener { action() }
+    }
+
+    /** Deux boutons côte à côte, de même largeur. */
+    private fun rangee(e: MainActivity, gauche: View, droite: View) = LinearLayout(e).apply {
+        orientation = LinearLayout.HORIZONTAL
+        val moitie = { LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f) }
+        addView(gauche, moitie().apply { marginEnd = dp(e, 5) })
+        addView(droite, moitie().apply { marginStart = dp(e, 5) })
+        setPadding(0, dp(e, 10), 0, 0)
+    }
+
+    fun fiche(e: MainActivity, s: Sortie) {
+        val r = e.reglages
+        val aujourdhui = LocalDate.now(MainActivity.PARIS)
+        val feuille = BottomSheetDialog(e)
+
+        // --- Le visuel en grand : photo de la sortie par-dessus le visuel maison de sa catégorie
+        val fond = TextView(e).apply { gravity = Gravity.CENTER; textSize = 84f }
+        val photo = ImageView(e).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+        Visuels.remplir(s, fond, photo)
+        val visuel = FrameLayout(e).apply {
+            addView(fond, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            addView(photo, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+
+        // --- Le texte
+        val jour = Dates.titreJour(Dates.plusTardif(s.debut, aujourdhui), aujourdhui)
+        val quand = when {
+            s.fin != s.debut -> "$jour, ${momentCourt(s, aujourdhui)}"
+            s.heure != null -> "$jour à ${Dates.heure(s.heure)}"
+            else -> jour
+        }
+        val corps = LinearLayout(e).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(e, 20), dp(e, 16), dp(e, 20), dp(e, 28))
+            addView(texte(e, quand, 14f, R.color.accent).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) })
+            addView(TextView(e).apply {
+                text = s.titre
+                textSize = 24f
+                typeface = ResourcesCompat.getFont(e, R.font.bricolage_extrabold)
+                setTextColor(ContextCompat.getColor(e, R.color.text))
+                setPadding(0, dp(e, 4), 0, 0)
+            })
+            val lieu = listOfNotNull(s.lieu, s.ville.ifBlank { null }).distinct().joinToString(", ")
+            if (lieu.isNotEmpty()) addView(texte(e, lieu, 15f, R.color.muted, margeHaut = 6))
+            val infos = infosPratiques(e, s)
+            if (infos.isNotEmpty()) addView(TextView(e).apply {
+                text = infos
+                textSize = 14f
+                setTextColor(ContextCompat.getColor(e, R.color.muted))
+                setPadding(0, dp(e, 10), 0, 0)
+            })
+            if (s.resume != null) addView(texte(e, s.resume, 15f, R.color.text, margeHaut = 14))
+            if (s.sourceNom.isNotEmpty()) addView(texte(e, "Repéré sur : ${s.sourceNom}", 12f, R.color.muted, margeHaut = 12))
+
+            // --- Les actions, de la plus utile à la moins utile
+            if (!s.url.isNullOrBlank()) {
+                addView(View(e), LinearLayout.LayoutParams(1, dp(e, 16)))   // un peu d'air avant les boutons
+                addView(bouton(e, if (s.complet) "Voir la page (annoncé complet)" else "Voir la page et réserver", plein = true) { e.ouvrir(s.url) })
+            }
+            if (r.actif(Reglages.F_POUCES)) {
+                val tente = r.avis(s) == 1
+                addView(rangee(e,
+                    bouton(e, if (tente) "♥ Ça nous tente (retirer)" else "♥ Ça nous tente", plein = false) { feuille.dismiss(); e.pouceLeve(s) },
+                    bouton(e, "Pas pour nous", plein = false) { feuille.dismiss(); e.pouceBaisse(s) },
+                ))
+            }
+            val agenda = if (r.actif(Reglages.F_AGENDA)) bouton(e, "Mettre à l'agenda", plein = false) { e.ajouterAgenda(s) } else null
+            val partage = if (r.actif(Reglages.F_PARTAGE)) bouton(e, "Partager", plein = false) { e.partager(s) } else null
+            if (agenda != null && partage != null) addView(rangee(e, agenda, partage))
+            else (agenda ?: partage)?.let { seul ->
+                addView(View(e), LinearLayout.LayoutParams(1, dp(e, 10)))
+                addView(seul)
+            }
+        }
+
+        val page = LinearLayout(e).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(ContextCompat.getColor(e, R.color.surface))
+            addView(visuel, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(e, 210)))
+            addView(corps)
+        }
+        feuille.setContentView(ScrollView(e).apply { addView(page) })
+        feuille.show()
     }
 
     /** Une ligne de texte teal sur laquelle on peut appuyer. */

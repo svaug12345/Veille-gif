@@ -31,6 +31,11 @@ data class Sortie(
     val voitureMin: Int?,      // temps de voiture estimé depuis Gif (null = inconnu)
     val rerMin: Int?,          // temps de RER estimé depuis la gare de Gif (null = pas de gare proche)
     val autresDates: Int?,     // nombre d'autres jours prévus plus tard (atelier qui revient chaque mois…)
+    val image: String?,        // adresse de l'image de la sortie (affiche, photo), si la source en donne une
+    val paris: Boolean,        // true = sortie de la rubrique « Paris »
+    val complet: Boolean,      // true = la source annonce que c'est complet
+    val lat: Double?,          // position du lieu, pour la carte (null = inconnue)
+    val lon: Double?,
 ) {
     /** Durée en jours (0 = sur une seule journée). */
     val dureeJours: Long get() = ChronoUnit.DAYS.between(debut, fin)
@@ -62,6 +67,11 @@ data class Sortie(
                 voitureMin = o.entier("voitureMin"),
                 rerMin = o.entier("rerMin"),
                 autresDates = o.entier("autresDates"),
+                image = o.texte("image"),
+                paris = o.texte("zone") == "paris",
+                complet = o.optBoolean("complet", false),
+                lat = if (o.isNull("lat")) null else o.optDouble("lat"),
+                lon = if (o.isNull("lon")) null else o.optDouble("lon"),
             )
         } catch (e: Exception) {
             null   // une ligne abîmée ne doit pas empêcher d'afficher les autres
@@ -92,11 +102,13 @@ data class Veille(
     val sources: List<EtatSource>,
 )
 
-/** Les trois périodes proposées en haut de l'écran. */
+/** Les rubriques proposées en haut de l'écran. */
 enum class Periode(val titre: String) {
     WEEKEND("Ce week-end"),
     SEMAINE("7 jours"),
     PLUS_TARD("À réserver"),
+    PARIS("Paris"),           // spectacles et sorties enfants à Paris, sans filtre de trajet
+    ENVIES("♥ Ça nous tente"), // les sorties qui ont reçu un pouce levé
 }
 
 /** Les trois choix de public. */
@@ -129,6 +141,19 @@ object Dates {
      */
     fun plusTardif(a: LocalDate, b: LocalDate): LocalDate = if (a.isAfter(b)) a else b
 
+    private val SEMAINE = DateTimeFormatter.ofPattern("EEEE", FR)
+    private val MOIS = DateTimeFormatter.ofPattern("MMMM", FR)
+
+    /** « samedi » (ou « Aujourd'hui », « Demain »). */
+    fun jourSemaine(jour: LocalDate, aujourdhui: LocalDate): String = when (jour) {
+        aujourdhui -> "Aujourd'hui"
+        aujourdhui.plusDays(1) -> "Demain"
+        else -> SEMAINE.format(jour).replaceFirstChar { it.uppercase(FR) }
+    }
+
+    /** « décembre » */
+    fun mois(jour: LocalDate): String = MOIS.format(jour)
+
     /** « 13 déc. » */
     fun court(jour: LocalDate): String = JOUR_COURT.format(jour)
 
@@ -153,5 +178,7 @@ object Dates {
         }
         Periode.SEMAINE -> aujourdhui to aujourdhui.plusDays(6)
         Periode.PLUS_TARD -> aujourdhui.plusDays(7) to aujourdhui.plusDays(120)
+        // Paris et « Ça nous tente » : tout ce qui est à venir
+        Periode.PARIS, Periode.ENVIES -> aujourdhui to aujourdhui.plusDays(120)
     }
 }

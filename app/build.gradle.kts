@@ -12,8 +12,8 @@ android {
         minSdk = 26          // Android 8 minimum
         targetSdk = 36
         // ⚠️ À augmenter à CHAQUE mise à jour (versionCode +1, versionName au choix)
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.2.0"
     }
 
     // Clé de signature fixe : indispensable pour installer une mise à jour
@@ -52,4 +52,8 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     // OkHttp : requêtes web (fichier des sorties sur GitHub, API Claude, vérification des mises à jour)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // Coil : télécharge et affiche les images des sorties (avec mise en mémoire automatique)
+    implementation("io.coil-kt:coil:2.7.0")
+    // osmdroid : la carte (fonds OpenStreetMap, gratuits et sans clé à demander)
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
 }

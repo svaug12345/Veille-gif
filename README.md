@@ -11,7 +11,7 @@ vie associative, plateau de Moulon… pour ne plus passer à côté.
 |---|---|
 | Robot de collecte (`robot/`) | écrit et vérifié par `node robot/test.mjs` ; première vraie lecture des sites à contrôler |
 | Mail du jeudi soir (`robot/mail.mjs`) | écrit ; attend le secret `RESEND_API_KEY` et le destinataire `MAIL_DEST` |
-| Appli Android (`app/`) | première version 0.1.0 : liste par jour, filtres de trajet, pouces, agenda, IA, signalement, mises à jour |
+| Appli Android (`app/`) | version 0.2.0 : nouveau design « soir de fête » avec images, carte « À l'affiche », fiche détaillée, rubriques Paris et « Ça nous tente », carte OpenStreetMap, filtres (trajet, genres, gratuit, complet), partage, IA, signalement |
 | Interface tablette / ordinateur | reportée : pour l'instant, uniquement l'appli téléphone |
 
 ## Comment ça marche

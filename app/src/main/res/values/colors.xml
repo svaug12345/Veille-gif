@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Couleurs de la charte SV (thème sombre), les mêmes que dans Livres audio -->
+<!-- Palette « soir de fête » : une nuit bleu profond, éclairée par des lampions jaunes -->
 <resources>
-    <color name="bg">#FF0E1A1C</color>          <!-- fond de l'écran -->
-    <color name="surface">#FF152427</color>     <!-- cartes -->
-    <color name="track">#FF26393C</color>       <!-- filets, fond des barres -->
-    <color name="text">#FFE6F1F1</color>        <!-- texte principal -->
-    <color name="muted">#FF9DB3B5</color>       <!-- texte secondaire -->
-    <color name="accent">#FF3CC2B8</color>      <!-- teal (marque) -->
-    <color name="onAccent">#FF062022</color>    <!-- texte posé sur le teal -->
-    <color name="tealSoft">#FF1C4245</color>    <!-- badges, sélection -->
-    <color name="tealIcon">#FF0F7C7B</color>    <!-- fond de l'icône d'appli -->
-    <color name="famille">#FFF2B84B</color>     <!-- badge « En famille » (ambre) -->
-    <color name="aDeux">#FFE58FB0</color>       <!-- badge « À deux » (rose) -->
+    <color name="bg">#FF14103A</color>          <!-- fond de l'écran : bleu nuit -->
+    <color name="surface">#FF231C58</color>     <!-- cartes -->
+    <color name="track">#FF3A3080</color>       <!-- filets, contours -->
+    <color name="text">#FFFFFFFF</color>        <!-- texte principal -->
+    <color name="muted">#FFBDB7E6</color>       <!-- texte secondaire (lavande claire) -->
+    <color name="accent">#FFFFC93C</color>      <!-- jaune lampion : repères et boutons -->
+    <color name="onAccent">#FF2A1B00</color>    <!-- texte posé sur le jaune -->
+    <color name="tealSoft">#FF3A3080</color>    <!-- fond des étiquettes (nom gardé de l'ancienne palette) -->
+    <color name="tealIcon">#FF2B1F7A</color>    <!-- fond de l'icône d'appli -->
+    <color name="famille">#FF7CE8B5</color>     <!-- « En famille » (menthe) -->
+    <color name="aDeux">#FFFF8FB1</color>       <!-- « À deux » (rose) -->
+    <color name="alerte">#FFFF6B5E</color>      <!-- « Complet » (corail) -->
+    <color name="fanion1">#FFFFC93C</color>     <!-- les couleurs de la guirlande -->
+    <color name="fanion2">#FFFF5C7A</color>
+    <color name="fanion3">#FF4FD6C9</color>
+    <color name="fanion4">#FF9B7BFF</color>
 </resources>

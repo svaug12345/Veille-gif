@@ -60,6 +60,13 @@ test("JSON-LD : événement lu sans IA", () => {
   assert.equal(e.heure, "20:30");
   assert.equal(e.ville, "Gif-sur-Yvette");
 });
+test("JSON-LD : liste d'événements d'une billetterie", () => {
+  const page = `<script type="application/ld+json">{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Event","name":"Soirée jeux","startDate":"2026-12-18","endDate":"2026-12-18","location":{"name":"Bar à jeux","address":{"addressLocality":"Orsay"}},"image":"https://img.exemple.fr/a.jpg","url":"https://www.eventbrite.fr/e/1"}}]}</script>`;
+  const [e] = evenementsJsonLd(page);
+  assert.equal(e.titre, "Soirée jeux");
+  assert.equal(e.ville, "Orsay");
+  assert.equal(e.image, "https://img.exemple.fr/a.jpg");
+});
 test("réponse de l'IA : JSON retrouvé même entouré de texte", () => {
   assert.deepEqual(extraireJson('Voici :\n```json\n[{"titre":"a"}]\n```\nBonne soirée'), [{ titre: "a" }]);
   assert.throws(() => extraireJson("désolé"));
