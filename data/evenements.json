@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T18:12:44.652Z",
+ "maj": "2026-12-10T18:20:57.982Z",
  "jour": "2026-12-10",
  "ia": false,
  "nb": 560,
@@ -44,7 +44,7 @@
    "nom": "Ville de Saint-Rémy-lès-Chevreuse",
    "etat": "attente",
    "nb": 0,
-   "message": "12597 caractères lus — en attente de la clé IA pour en extraire les sorties"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "villebon",
@@ -220,41 +220,6 @@
    "etat": "ok",
    "nb": 160,
    "message": ""
-  },
-  {
-   "id": "eventbrite-gif-sur-yvette",
-   "nom": "Eventbrite (billetterie, Gif-sur-Yvette)",
-   "etat": "erreur",
-   "nb": 0,
-   "message": "HTTP 405"
-  },
-  {
-   "id": "eventbrite-orsay",
-   "nom": "Eventbrite (billetterie, Orsay)",
-   "etat": "erreur",
-   "nb": 0,
-   "message": "HTTP 405"
-  },
-  {
-   "id": "eventbrite-massy",
-   "nom": "Eventbrite (billetterie, Massy)",
-   "etat": "erreur",
-   "nb": 0,
-   "message": "HTTP 405"
-  },
-  {
-   "id": "eventbrite-palaiseau",
-   "nom": "Eventbrite (billetterie, Palaiseau)",
-   "etat": "erreur",
-   "nb": 0,
-   "message": "HTTP 405"
-  },
-  {
-   "id": "eventbrite-versailles",
-   "nom": "Eventbrite (billetterie, Versailles)",
-   "etat": "erreur",
-   "nb": 0,
-   "message": "HTTP 405"
   }
  ],
  "sorties": [
@@ -6315,31 +6280,6 @@
    "rerMin": null
   },
   {
-   "titre": "En pente - Marie-Louise Bischofberger",
-   "debut": "2026-12-16",
-   "fin": "2026-12-16",
-   "heure": "19:00",
-   "lieu": "Centre culturel suisse Paris",
-   "ville": "Paris",
-   "lat": 48.85827,
-   "lon": 2.3597,
-   "categorie": "spectacle",
-   "public": "tous",
-   "ageMin": null,
-   "gratuit": true,
-   "prix": null,
-   "resume": "Avec En pente, l’autrice et metteuse en scène construit une vaste fresque inspirée de l’histoire d’une famille bernoise à l’origine d’une importante entreprise de machines agricoles.",
-   "url": "https://www.paris.fr/evenements/en-pente-marie-louise-bischofberger-125905",
-   "image": "https://cdn.paris.fr/qfapv4/2026/10/12/huge-288b588661099701278615b9dc56428f.jpeg",
-   "autresDates": null,
-   "source": "paris",
-   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
-   "zone": "paris",
-   "id": "eb19a126170d",
-   "voitureMin": 50,
-   "rerMin": null
-  },
-  {
    "titre": "Au Moulin Comedy Club !",
    "debut": "2026-12-16",
    "fin": "2026-12-16",
@@ -6363,6 +6303,31 @@
    "id": "3641e122cdf4",
    "voitureMin": 50,
    "rerMin": 56
+  },
+  {
+   "titre": "En pente - Marie-Louise Bischofberger",
+   "debut": "2026-12-16",
+   "fin": "2026-12-16",
+   "heure": "19:00",
+   "lieu": "Centre culturel suisse Paris",
+   "ville": "Paris",
+   "lat": 48.85827,
+   "lon": 2.3597,
+   "categorie": "spectacle",
+   "public": "tous",
+   "ageMin": null,
+   "gratuit": true,
+   "prix": null,
+   "resume": "Avec En pente, l’autrice et metteuse en scène construit une vaste fresque inspirée de l’histoire d’une famille bernoise à l’origine d’une importante entreprise de machines agricoles.",
+   "url": "https://www.paris.fr/evenements/en-pente-marie-louise-bischofberger-125905",
+   "image": "https://cdn.paris.fr/qfapv4/2026/10/12/huge-288b588661099701278615b9dc56428f.jpeg",
+   "autresDates": null,
+   "source": "paris",
+   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
+   "zone": "paris",
+   "id": "eb19a126170d",
+   "voitureMin": 50,
+   "rerMin": null
   },
   {
    "titre": "Jerome Sabbagh Quartet - Stand Up!",
@@ -6836,31 +6801,6 @@
    "rerMin": null
   },
   {
-   "titre": "Tickles • Antimoine",
-   "debut": "2026-12-17",
-   "fin": "2026-12-17",
-   "heure": "18:00",
-   "lieu": "SUPERSONIC",
-   "ville": "Paris",
-   "lat": 48.85025,
-   "lon": 2.36971,
-   "categorie": "concert",
-   "public": "tous",
-   "ageMin": null,
-   "gratuit": true,
-   "prix": null,
-   "resume": "Cette soirée plaira aux fans de… DITZ, Idles & chest.",
-   "url": "https://www.paris.fr/evenements/tickles-antimoine-129001",
-   "image": "https://cdn.paris.fr/qfapv4/2022/05/25/huge-47c01a1ea0198e7df8b1255b04eebf5d.jpg",
-   "autresDates": null,
-   "source": "paris",
-   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
-   "zone": "paris",
-   "id": "75607ca608c3",
-   "voitureMin": 50,
-   "rerMin": null
-  },
-  {
    "titre": "Concert de Noël",
    "debut": "2026-12-17",
    "fin": "2026-12-17",
@@ -6884,6 +6824,31 @@
    "id": "46c7542d0db6",
    "voitureMin": 50,
    "rerMin": 49
+  },
+  {
+   "titre": "Tickles • Antimoine",
+   "debut": "2026-12-17",
+   "fin": "2026-12-17",
+   "heure": "18:00",
+   "lieu": "SUPERSONIC",
+   "ville": "Paris",
+   "lat": 48.85025,
+   "lon": 2.36971,
+   "categorie": "concert",
+   "public": "tous",
+   "ageMin": null,
+   "gratuit": true,
+   "prix": null,
+   "resume": "Cette soirée plaira aux fans de… DITZ, Idles & chest.",
+   "url": "https://www.paris.fr/evenements/tickles-antimoine-129001",
+   "image": "https://cdn.paris.fr/qfapv4/2022/05/25/huge-47c01a1ea0198e7df8b1255b04eebf5d.jpg",
+   "autresDates": null,
+   "source": "paris",
+   "sourceNom": "Que faire à Paris (spectacles et sorties enfants)",
+   "zone": "paris",
+   "id": "75607ca608c3",
+   "voitureMin": 50,
+   "rerMin": null
   },
   {
    "titre": "QUATRE JOURS À PARIS",
