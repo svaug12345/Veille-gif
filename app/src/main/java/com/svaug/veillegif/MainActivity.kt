@@ -8,12 +8,14 @@ import android.provider.CalendarContract
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -33,7 +35,7 @@ import java.time.ZoneId
  *   - la liste : une grande carte « À l'affiche », puis les sorties rangées par jour.
  *
  * Un appui sur une carte ouvre sa fiche (grande image, résumé, pouces, agenda, partage).
- * Les fenêtres sont dans Dialogues.kt, l'habillage des catégories dans Visuels.kt.
+ * Les feuilles sont dans Dialogues.kt, les réglages dans PageReglages.kt, l'habillage des catégories dans Visuels.kt.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -98,18 +100,25 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnCarte).setOnClickListener { Carte.ouvrir(this) }
         findViewById<View>(R.id.btnIa).setOnClickListener { Dialogues.demanderIa(this) }
         findViewById<View>(R.id.btnSignaler).setOnClickListener { Dialogues.signaler(this) }
-        findViewById<View>(R.id.btnReglages).setOnClickListener { Dialogues.reglages(this) }
+        findViewById<View>(R.id.btnReglages).setOnClickListener { PageReglages.ouvrir(this) }
         vide.setOnClickListener { Dialogues.filtre(this) }
 
         // ----- Données : d'abord ce qu'on a en mémoire (affichage immédiat), puis la version à jour -----
         veille = Reseau.enMemoire(this)
         afficher()
-        if (reglages.actif(Reglages.F_MAJ_AUTO)) verifierMiseAJour(bavard = false)
+
+        // ----- Mise à jour de l'appli : la carte n'apparaît que s'il y a une nouvelle version -----
+        findViewById<FrameLayout>(R.id.zoneMiseAJour).addView(CarteMiseAJour(this, permanente = false))
+        if (reglages.actif(Reglages.F_MAJ_AUTO)) MiseAJour.verifier()
+        if (reglages.vientDEtreMiseAJour()) {
+            Snackbar.make(racine, "C'est à jour : version ${BuildConfig.VERSION_NAME}", Snackbar.LENGTH_LONG).show()
+        }
     }
 
     /** À chaque retour dans l'appli : on retélécharge la liste si elle date de plus d'une demi-heure. */
     override fun onResume() {
         super.onResume()
+        MiseAJour.reprendre(this)
         if (System.currentTimeMillis() - dernierChargement > 30 * 60 * 1000L) actualiser(bavard = false)
     }
 
@@ -139,23 +148,6 @@ class MainActivity : AppCompatActivity() {
                 // Sans réseau, on garde simplement la dernière liste connue
                 if (bavard || veille == null) Toast.makeText(this, "Pas de mise à jour possible : ${it.message}", Toast.LENGTH_LONG).show()
                 afficher()
-            }
-        }
-    }
-
-    /** Compare la version installée à la dernière publiée sur GitHub. */
-    fun verifierMiseAJour(bavard: Boolean) {
-        Reseau.enArrierePlan(this, { Reseau.derniereVersion() }) { resultat ->
-            resultat.onSuccess { derniere ->
-                if (Reseau.comparerVersions(derniere, BuildConfig.VERSION_NAME) > 0) {
-                    Snackbar.make(racine, "Version $derniere disponible", Snackbar.LENGTH_INDEFINITE)
-                        .setAction("Télécharger") { ouvrir(Reseau.URL_RELEASES) }
-                        .show()
-                } else if (bavard) {
-                    Toast.makeText(this, "L'appli est à jour (version ${BuildConfig.VERSION_NAME})", Toast.LENGTH_LONG).show()
-                }
-            }.onFailure {
-                if (bavard) Toast.makeText(this, "Vérification impossible : ${it.message}", Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -547,7 +539,8 @@ class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<Recycle
         v.quand.text = moment
         v.quand.visibility = if (moment.isEmpty()) View.GONE else View.VISIBLE
         v.categorie.text = habillage.nom
-        v.categorie.setTextColor(habillage.clair)
+        // Couleur éclaircie : certaines (cinéma, conférence…) seraient illisibles sur le fond bleu nuit
+        v.categorie.setTextColor(ColorUtils.blendARGB(habillage.clair, android.graphics.Color.WHITE, 0.4f))
         v.coeur.visibility = if (ecran.reglages.avis(s) == 1) View.VISIBLE else View.GONE
 
         v.titre.text = s.titre

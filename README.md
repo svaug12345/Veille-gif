@@ -11,7 +11,7 @@ vie associative, plateau de Moulon… pour ne plus passer à côté.
 |---|---|
 | Robot de collecte (`robot/`) | écrit et vérifié par `node robot/test.mjs` ; première vraie lecture des sites à contrôler |
 | Mail du jeudi soir (`robot/mail.mjs`) | écrit ; attend le secret `RESEND_API_KEY` et le destinataire `MAIL_DEST` |
-| Appli Android (`app/`) | version 0.2.0 : nouveau design « soir de fête » avec images, carte « À l'affiche », fiche détaillée, rubriques Paris et « Ça nous tente », carte OpenStreetMap, filtres (trajet, genres, gratuit, complet), partage, IA, signalement |
+| Appli Android (`app/`) | version 0.3.0 : mise à jour en un clic depuis l'appli, réglages en plein écran et feuilles redessinées ; design « soir de fête » avec images, carte « À l'affiche », fiche détaillée, rubriques Paris et « Ça nous tente », carte OpenStreetMap, filtres (trajet, genres, gratuit, complet), partage, IA, signalement |
 | Interface tablette / ordinateur | reportée : pour l'instant, uniquement l'appli téléphone |
 
 ## Comment ça marche
@@ -22,6 +22,13 @@ vie associative, plateau de Moulon… pour ne plus passer à côté.
 3. Il retire les doublons, calcule un temps de trajet **estimé** depuis Gif en voiture
    (`robot/communes.json`) et en RER B (`robot/gares-rer.json`), puis écrit `data/evenements.json`.
 4. L'appli télécharge ce fichier. Le jeudi soir, `robot/mail.mjs` envoie les idées du week-end.
+
+## Mise à jour de l'appli
+
+Chaque changement dans `app/` poussé sur `main` (avec `versionCode` et `versionName` augmentés) publie
+un APK dans « Releases ». L'appli le repère à l'ouverture ; le bouton « Mettre à jour » le télécharge,
+contrôle son empreinte SHA-256 et l'installe par-dessus l'ancienne version (`MiseAJour.kt`).
+Android demande une autorisation la première fois, et l'appli est à rouvrir après l'installation.
 
 ## Signaler un oubli
 

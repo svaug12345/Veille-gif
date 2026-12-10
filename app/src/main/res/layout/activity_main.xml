@@ -109,6 +109,14 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- La carte « nouvelle version », ajoutée par le code et visible seulement quand il y en a une -->
+    <FrameLayout
+        android:id="@+id/zoneMiseAJour"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp" />
+
     <!-- La liste des sorties (ou le message quand il n'y a rien) -->
     <FrameLayout
         android:layout_width="match_parent"
