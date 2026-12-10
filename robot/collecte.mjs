@@ -111,6 +111,10 @@ export function nettoyer(brute, source, aujourdhui) {
     source: source.id,
     sourceNom: source.nom,
   };
+  if (brute.zone === "paris") sortie.zone = "paris"; // rubrique à part dans l'appli
+  // « Complet » : on ne regarde que le titre et les conditions de billetterie
+  // (dans une description, « programme complet » ne voudrait rien dire).
+  if (/\b(complet|complete|sold out|guichets fermes)\b/.test(normaliser(`${titre} ${brute.prix ?? ""} ${brute.conditions ?? ""}`))) sortie.complet = true;
   if (brute.classeParIa) sortie.classeParIa = true; // déjà classée par l'IA : inutile de la reclasser
   sortie.id = identifiant(sortie);
   return sortie;
@@ -214,6 +218,7 @@ export function depuisOpenAgenda(r, aujourdhui = aujourdhuiParis()) {
     ageMin: ageMin > 0 ? ageMin : null,
     gratuit: /gratuit|entree libre|libre acces/.test(normaliser(conditions)) ? true : null,
     prix: conditions && conditions.length <= 40 ? conditions : null,
+    conditions,
     resume: description.replace(/\s+/g, " ").trim().slice(0, 220) || null,
     url: premier(r, "canonicalurl", "link"),
     image: premier(r, "image", "thumbnail"),
@@ -259,6 +264,79 @@ async function lireOpenAgenda(source, aujourdhui) {
     if (results.length < 100) break;
   }
   return brutes;
+}
+
+// ============================================================================
+// Source « paris » : la base ouverte « Que faire à Paris » de la Ville de Paris
+// ============================================================================
+// Paris produit des milliers d'événements : sans tri, ils noieraient le local.
+// On ne garde donc que deux volets, et ces sorties vont dans une rubrique à part de l'appli :
+//   1. les spectacles (théâtre, cirque, danse, humour, concerts) ;
+//   2. les activités pour enfants (ateliers, découvertes, contes, jeux).
+
+const MOTS_SPECTACLE = /\b(theatre|spectacles?|cirque|danse|humour|concerts?|comedie musicale|marionnettes?|magie|opera|stand up)\b/;
+const MOTS_ENFANTS = /\b(enfants?|famille|familles|jeune public|kids|ados?|adolescents?|tout petits?|bebes?|ludique|jeux)\b/;
+
+/** Convertit une ligne de « Que faire à Paris » vers notre format (ou null si elle n'entre dans aucun volet). */
+export function depuisParis(r, aujourdhui = aujourdhuiParis()) {
+  const tags = [].concat(premier(r, "qfap_tags", "tags") ?? []).join(" ");
+  const chapo = String(premier(r, "lead_text", "description") ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const publicDecrit = String(premier(r, "audience") ?? "");
+  const titre = String(premier(r, "title") ?? "");
+  const etiquettes = normaliser(`${tags} ${publicDecrit}`);
+  const tout = normaliser(`${titre} ${chapo} ${tags}`);
+
+  const pourEnfants = MOTS_ENFANTS.test(etiquettes) || MOTS_ENFANTS.test(normaliser(titre));
+  const spectacle = MOTS_SPECTACLE.test(normaliser(`${tags} ${titre}`));
+  if (!pourEnfants && !spectacle) return null;
+
+  // Les séances sont écrites « début_fin;début_fin;… » : on les remet au format de prochaineSeance()
+  const seances = String(premier(r, "occurrences") ?? "").split(";").map((o) => o.split("_")).filter((o) => o.length === 2).map(([begin, end]) => ({ begin, end }));
+  const debutBrut = String(premier(r, "date_start") ?? ""), finBrut = String(premier(r, "date_end") ?? "");
+  const seance = prochaineSeance(seances, aujourdhui) ?? {
+    debut: isNaN(new Date(debutBrut)) ? debutBrut.slice(0, 10) : aujourdhuiParis(new Date(debutBrut)),
+    fin: isNaN(new Date(finBrut)) ? finBrut.slice(0, 10) : aujourdhuiParis(new Date(finBrut)),
+    heure: null, autresDates: 0,
+  };
+  const coord = premier(r, "lat_lon", "geo_point_2d") ?? {};
+  const prixDetail = String(premier(r, "price_detail") ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const age = /(?:des|a partir de)\s+(\d{1,2})\s+ans/.exec(normaliser(publicDecrit));
+
+  return {
+    titre,
+    ...seance,
+    lieu: premier(r, "address_name"),
+    ville: "Paris",
+    lat: Number(coord.lat), lon: Number(coord.lon),
+    categorie: devinerCategorie(tout),
+    public: pourEnfants ? "famille" : "tous",
+    ageMin: age ? Number(age[1]) : null,
+    gratuit: /gratuit/.test(normaliser(String(premier(r, "price_type") ?? ""))) ? true : null,
+    prix: prixDetail && prixDetail.length <= 40 ? prixDetail : null,
+    conditions: prixDetail,
+    resume: chapo.slice(0, 220) || null,
+    url: premier(r, "url"),
+    image: premier(r, "cover_url"),
+    zone: "paris",
+  };
+}
+
+async function lireParis(source, aujourdhui) {
+  const base = source.url ?? "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records";
+  const filtre = `date_end >= date'${aujourdhui}' AND date_start <= date'${plusJours(aujourdhui, source.joursAVenir ?? 45)}'`;
+  const gardees = [];
+  for (let debut = 0; debut < 3000 && gardees.length < 600; debut += 100) {
+    const url = `${base}?where=${encodeURIComponent(filtre)}&order_by=date_start%20desc&limit=100&offset=${debut}`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(40000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status} : ${(await r.text()).slice(0, 200)}`);
+    const { results = [] } = await r.json();
+    if (!lireParis.exemple) lireParis.exemple = results[0]; // un exemple brut, pour la mise au point
+    gardees.push(...results.map((ligne) => depuisParis(ligne, aujourdhui)).filter(Boolean));
+    if (results.length < 100) break;
+  }
+  // On garde les plus proches dans le temps, jusqu'au maximum demandé
+  const limite = plusJours(aujourdhui, source.joursAVenir ?? 45);
+  return gardees.filter((s) => s.debut <= limite).sort((a, b) => a.debut.localeCompare(b.debut)).slice(0, source.maximum ?? 160);
 }
 
 // ============================================================================
@@ -401,6 +479,8 @@ async function principal() {
       let brutes, message = "";
       if (source.type === "openagenda") {
         brutes = await lireOpenAgenda(source, aujourdhui);
+      } else if (source.type === "paris") {
+        brutes = await lireParis(source, aujourdhui);
       } else {
         const lu = await lirePage(source, etat.pages[source.id] ?? {}, aujourdhui);
         ({ brutes, message } = lu);
@@ -451,12 +531,13 @@ async function principal() {
 
   // ----- 5. Doublons, trajets, tri -----
   sorties = dedoublonner(sorties).map(ajouterTrajets)
-    .filter((s) => s.voitureMin === null || s.voitureMin <= VOITURE_MAX || (s.rerMin !== null && s.rerMin <= 60))
+    .filter((s) => s.zone === "paris" || s.voitureMin === null || s.voitureMin <= VOITURE_MAX || (s.rerMin !== null && s.rerMin <= 60))
     .sort((a, b) => (a.debut + (a.heure ?? "99")).localeCompare(b.debut + (b.heure ?? "99")));
 
   // ----- 6. Écriture -----
   ecrireJson(F_SORTIES, { maj: new Date().toISOString(), jour: aujourdhui, ia: iaDisponible(), nb: sorties.length, sources: bilan, sorties });
   delete etat.exempleOpenAgenda;
+  if (lireParis.exemple) etat.exempleParis = lireParis.exemple;
   ecrireJson(F_ETAT, etat);
 
   const resume = [

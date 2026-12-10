@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { ajouterTrajets, normaliser, trouverCommune, rerDepuisGif, voitureEstimee } from "./trajets.mjs";
 import { htmlEnTexte, evenementsJsonLd, empreinte } from "./texte.mjs";
 import { extraireJson } from "./ia.mjs";
-import { prochaineSeance, titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
+import { depuisParis, prochaineSeance, titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
 import { prochainWeekEnd, selection, composer, aPortee } from "./mail.mjs";
 
 let n = 0;
@@ -80,6 +80,11 @@ test("nettoyer : dates, valeurs par défaut, sorties passées écartées", () =>
   assert.equal(nettoyer({ titre: "Trop loin", debut: "2027-09-01" }, SRC, JOUR), null);
   assert.equal(nettoyer({ titre: "Expo en cours", debut: "2026-10-16", fin: "2027-01-31" }, SRC, JOUR).categorie, "expo", "catégorie devinée d'après le titre");
 });
+test("complet : repéré dans le titre ou les conditions, pas dans la description", () => {
+  assert.equal(nettoyer({ titre: "BÉNABAR - COMPLET", debut: "2026-12-11" }, SRC, JOUR).complet, true);
+  assert.equal(nettoyer({ titre: "Bénabar", debut: "2026-12-11", conditions: "Complet, liste d'attente sur place" }, SRC, JOUR).complet, true);
+  assert.equal(nettoyer({ titre: "Bénabar", debut: "2026-12-11", resume: "Le programme complet est en ligne" }, SRC, JOUR).complet, undefined);
+});
 test("doublons : même titre et même jour fusionnés, fiche la plus complète gardée", () => {
   const a = nettoyer({ titre: "Marché de Noël", debut: "2026-12-11" }, SRC, JOUR);
   const b = nettoyer({ titre: "MARCHE DE NOEL", debut: "2026-12-11", lieu: "Place du marché", resume: "Chalets et vin chaud", image: "https://x.fr/i.jpg" }, { ...SRC, id: "openagenda" }, JOUR);
@@ -108,6 +113,21 @@ test("OpenAgenda : prochaine séance d'un événement à plusieurs dates", () =>
   const ligne = depuisOpenAgenda({ title_fr: "Dimanches au vert", firstdate_begin: "2024-02-04T10:00:00+00:00", lastdate_end: "2027-06-27T12:00:00+00:00", timings: JSON.stringify([t("2024-02-04"), t("2026-12-13")]), location_city: "Meudon" }, JOUR);
   assert.equal(ligne.debut, "2026-12-13");
   assert.equal(nettoyer(ligne, SRC, JOUR).fin, "2026-12-13");
+});
+test("Paris : seuls les spectacles et les sorties enfants sont gardés", () => {
+  const base = { date_start: "2026-12-01T10:00:00+01:00", date_end: "2027-01-10T18:00:00+01:00", address_name: "Cité des sciences", lat_lon: { lat: 48.8956, lon: 2.3879 }, url: "https://www.paris.fr/evenements/x", cover_url: "https://cdn.paris.fr/x.jpg" };
+  const atelier = depuisParis({ ...base, title: "Atelier petits chimistes", qfap_tags: ["Atelier", "Enfants"], audience: "Jeune public. À partir de 6 ans.", price_type: "gratuit", occurrences: "2026-12-12T14:00:00+01:00_2026-12-12T15:30:00+01:00;2026-12-19T14:00:00+01:00_2026-12-19T15:30:00+01:00" }, JOUR);
+  assert.equal(atelier.public, "famille");
+  assert.equal(atelier.debut, "2026-12-12");
+  assert.equal(atelier.heure, "14:00");
+  assert.equal(atelier.autresDates, 1);
+  assert.equal(atelier.ageMin, 6);
+  assert.equal(atelier.gratuit, true);
+  const propre = nettoyer(atelier, { id: "paris", nom: "Que faire à Paris" }, JOUR);
+  assert.equal(propre.zone, "paris");
+  assert.equal(propre.image, "https://cdn.paris.fr/x.jpg");
+  assert.equal(depuisParis({ ...base, title: "Cirque d'hiver", qfap_tags: ["Cirque"] }, JOUR).public, "tous");
+  assert.equal(depuisParis({ ...base, title: "Conférence sur l'urbanisme", qfap_tags: ["Conférence"] }, JOUR), null);
 });
 test("catégories devinées", () => {
   assert.equal(devinerCategorie(normaliser("Concours de caisses à savon")), "fete");

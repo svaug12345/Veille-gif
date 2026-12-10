@@ -44,7 +44,7 @@ const ecartJours = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a
 export function selection(sorties, aujourdhui) {
   const { vendredi, dimanche } = prochainWeekEnd(aujourdhui);
   // Une sortie concerne le week-end si sa période [debut, fin] croise [vendredi, dimanche]
-  const duWeekEnd = sorties.filter((s) => s.debut <= dimanche && s.fin >= vendredi && aPortee(s))
+  const duWeekEnd = sorties.filter((s) => s.zone !== "paris" && s.debut <= dimanche && s.fin >= vendredi && aPortee(s))
     // Le vendredi, on ne garde que ce qui est en soirée (ou sans heure connue)
     .filter((s) => !(s.debut === vendredi && s.fin === vendredi && s.heure && s.heure < "17:00"));
   const longues = (s) => ecartJours(s.debut, s.fin) > DUREE_LONGUE;
