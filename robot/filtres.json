@@ -1,0 +1,24 @@
+{
+ "_lisezmoi": "Titres à écarter d'office, même sans IA. Chaque ligne est une « expression régulière » testée sur le titre mis à plat (sans accents, en minuscules). Exemple : ^marche d = tous les titres qui commencent par « Marché d… ». La ligne « sauf » protège ce qu'on veut garder malgré tout.",
+ "ecarter": [
+  "^marche (de|d|des|du) (?!noel)",
+  "^rando celibataires",
+  "^rando resto",
+  "^apero des randonneurs",
+  "\\bconseil municipal\\b",
+  "\\bcollecte de sang\\b|\\bdon du sang\\b",
+  "\\breunion publique\\b",
+  "\\bpermanence\\b",
+  "\\bvoeux du maire\\b"
+ ],
+ "sauf": [
+  "noel",
+  "artisan",
+  "createurs",
+  "gourmand",
+  "producteurs",
+  "fermier",
+  "aux puces",
+  "de nuit"
+ ]
+}

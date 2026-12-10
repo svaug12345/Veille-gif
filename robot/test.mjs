@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { ajouterTrajets, normaliser, trouverCommune, rerDepuisGif, voitureEstimee } from "./trajets.mjs";
 import { htmlEnTexte, evenementsJsonLd, empreinte } from "./texte.mjs";
 import { extraireJson } from "./ia.mjs";
-import { nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
+import { titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
 import { prochainWeekEnd, selection, composer, aPortee } from "./mail.mjs";
 
 let n = 0;
@@ -78,7 +78,7 @@ test("nettoyer : dates, valeurs par défaut, sorties passées écartées", () =>
   assert.equal(nettoyer({ titre: "Vieux", debut: "2026-12-01" }, SRC, JOUR), null);
   assert.equal(nettoyer({ titre: "Sans date", debut: "bientôt" }, SRC, JOUR), null);
   assert.equal(nettoyer({ titre: "Trop loin", debut: "2027-09-01" }, SRC, JOUR), null);
-  assert.equal(nettoyer({ titre: "Expo en cours", debut: "2026-10-16", fin: "2027-01-31" }, SRC, JOUR).categorie, "autre");
+  assert.equal(nettoyer({ titre: "Expo en cours", debut: "2026-10-16", fin: "2027-01-31" }, SRC, JOUR).categorie, "expo", "catégorie devinée d'après le titre");
 });
 test("doublons : même titre et même jour fusionnés, fiche la plus complète gardée", () => {
   const a = nettoyer({ titre: "Marché de Noël", debut: "2026-12-11" }, SRC, JOUR);
@@ -111,6 +111,19 @@ test("dates", () => {
   assert.equal(jourSemaine("2026-12-13"), 7);
   assert.equal(aujourdhuiParis(new Date("2026-12-10T23:30:00Z")), "2026-12-11", "23h30 UTC = déjà demain à Paris");
   assert.equal(enIdentifiant("Le Pub d'Orsay"), "le-pub-d-orsay");
+});
+
+test("filtres : marchés de la semaine écartés, marchés de Noël gardés", () => {
+  assert.equal(titreEcarte("Marché de Gif-Sur-Yvette - Parc"), true);
+  assert.equal(titreEcarte("Marché d'Orsay - Centre-ville"), true);
+  assert.equal(titreEcarte("Marché de Noël de Marcoussis"), false);
+  assert.equal(titreEcarte("Marche de Noel"), false);
+  assert.equal(titreEcarte("Marché des créateurs"), false);
+  assert.equal(titreEcarte("Rando célibataires — De Massy à Palaiseau"), true);
+  assert.equal(titreEcarte("Match d'improvisation"), false);
+  assert.equal(nettoyer({ titre: "Marché des Ulis", debut: "2026-12-12" }, SRC, JOUR), null);
+  assert.equal(devinerPublic(normaliser("Atelier Veggie Burger Parent-Enfant (6-12 ans)")), "famille");
+  assert.equal(nettoyer({ titre: "Bourse aux jouets", debut: "2026-12-12" }, SRC, JOUR).categorie, "marche");
 });
 
 // ----- Mail du jeudi -----

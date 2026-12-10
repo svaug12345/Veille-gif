@@ -59,7 +59,7 @@ export function trouverCommune(nom) {
  */
 export function voitureEstimee(point) {
   const route = distanceKm(GIF, point) * 1.35;
-  const vitesse = route < 8 ? 32 : route < 20 ? 42 : 50; // km/h
+  const vitesse = route < 8 ? 30 : route < 20 ? 38 : 42; // km/h (bouchons de banlieue compris)
   return Math.round(3 + (route / vitesse) * 60);
 }
 
@@ -96,7 +96,8 @@ export function ajouterTrajets(sortie) {
   // Temps de voiture : la valeur de la table si on la connaît, sinon l'estimation par la distance.
   // Avec un point précis loin du centre de la commune (> 3 km), l'estimation est plus juste.
   let voitureMin = commune?.voitureMin ?? voitureEstimee(point);
-  if (precis && commune && distanceKm(commune, point) > 3) voitureMin = voitureEstimee(point);
+  // … sans jamais descendre trop en dessous du temps connu pour la commune (Paris reste loin !)
+  if (precis && commune && distanceKm(commune, point) > 3) voitureMin = Math.max(voitureEstimee(point), Math.round(commune.voitureMin * 0.8));
 
   return {
     ...sortie,

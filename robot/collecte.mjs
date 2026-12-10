@@ -29,6 +29,17 @@ const JOURS_A_VENIR = 120;       // on ne garde pas ce qui commence dans plus de
 const TAILLE_MAX_PAGE = 60000;   // caractères de texte envoyés à l'IA par page (limite le coût)
 const VOITURE_MAX = 75;          // au-delà (et sans RER pratique), c'est trop loin : on ne garde pas
 
+// Titres à écarter d'office (marchés alimentaires de chaque semaine, annonces commerciales en série…)
+const FILTRES = JSON.parse(readFileSync(RACINE + "robot/filtres.json", "utf8"));
+const A_ECARTER = FILTRES.ecarter.map((r) => new RegExp(r));
+const SAUF = FILTRES.sauf.map((r) => new RegExp(r));
+
+/** true si le titre correspond à une ligne « ecarter » de filtres.json sans être protégé par « sauf ». */
+export function titreEcarte(titre) {
+  const t = normaliser(titre);
+  return A_ECARTER.some((r) => r.test(t)) && !SAUF.some((r) => r.test(t));
+}
+
 const lireJson = (fichier, defaut) => (existsSync(fichier) ? JSON.parse(readFileSync(fichier, "utf8")) : defaut);
 const ecrireJson = (fichier, objet) => writeFileSync(fichier, JSON.stringify(objet, null, 1) + "\n");
 
@@ -73,7 +84,7 @@ export function nettoyer(brute, source, aujourdhui) {
   const titre = String(brute.titre ?? "").replace(/\s+/g, " ").trim();
   const debut = String(brute.debut ?? "").slice(0, 10);
   let fin = String(brute.fin ?? "").slice(0, 10);
-  if (!titre || !DATE_OK.test(debut)) return null;
+  if (!titre || !DATE_OK.test(debut) || titreEcarte(titre)) return null;
   if (!DATE_OK.test(fin) || fin < debut) fin = debut;
   if (fin < aujourdhui) return null;                                // déjà passée
   if (debut > plusJours(aujourdhui, JOURS_A_VENIR)) return null;    // trop loin dans le temps
@@ -86,8 +97,9 @@ export function nettoyer(brute, source, aujourdhui) {
     ville: String(brute.ville || source.ville || "").trim(),
     lat: Number.isFinite(brute.lat) ? brute.lat : null,
     lon: Number.isFinite(brute.lon) ? brute.lon : null,
-    categorie: CATEGORIES.includes(brute.categorie) ? brute.categorie : "autre",
-    public: ["famille", "adultes", "tous"].includes(brute.public) ? brute.public : "tous",
+    // Quand la source ne dit rien (pages lues sans IA), on devine avec les mots du titre et du résumé
+    categorie: CATEGORIES.includes(brute.categorie) ? brute.categorie : devinerCategorie(normaliser(`${titre} ${brute.resume ?? ""}`)),
+    public: ["famille", "adultes", "tous"].includes(brute.public) ? brute.public : devinerPublic(normaliser(`${titre} ${brute.resume ?? ""}`)),
     ageMin: Number.isInteger(brute.ageMin) ? brute.ageMin : null,
     gratuit: typeof brute.gratuit === "boolean" ? brute.gratuit : null,
     prix: brute.prix ? String(brute.prix).slice(0, 40) : null,
@@ -98,6 +110,7 @@ export function nettoyer(brute, source, aujourdhui) {
     source: source.id,
     sourceNom: source.nom,
   };
+  if (brute.classeParIa) sortie.classeParIa = true; // déjà classée par l'IA : inutile de la reclasser
   sortie.id = identifiant(sortie);
   return sortie;
 }
@@ -139,9 +152,9 @@ export function depuisOpenAgenda(r) {
   const conditions = String(premier(r, "conditions_fr", "pricing_info") ?? "");
   const tout = normaliser(`${premier(r, "title_fr", "title")} ${description} ${motsCles}`);
 
-  // Sans IA, on devine le public avec quelques mots-clés (l'IA affinera ensuite si elle est disponible)
-  let publicVise = "tous";
-  if ((ageMax && ageMax <= 14) || /\b(enfant|enfants|jeune public|famille|familial|familles|conte|contes|marionnette|marionnettes|gouter)\b/.test(tout)) publicVise = "famille";
+  // Sans IA, on devine le public avec l'âge indiqué et quelques mots-clés (l'IA affinera ensuite)
+  let publicVise = devinerPublic(tout);
+  if (ageMax && ageMax <= 14) publicVise = "famille";
   else if (ageMin >= 16) publicVise = "adultes";
 
   // Dans l'heure de début, on convertit vers l'heure de Paris
@@ -167,13 +180,19 @@ export function depuisOpenAgenda(r) {
   };
 }
 
+/** Public deviné à partir des mots du titre et de la description (texte déjà normalisé). */
+export function devinerPublic(t) {
+  if (/\b(enfants?|jeune public|familles?|familial|familiale|contes?|marionnettes?|gouter|parent enfant|des \d+ ans|a partir de \d+ ans|jouets?|kids|bebes?)\b/.test(t)) return "famille";
+  return "tous";
+}
+
 /** Catégorie devinée à partir des mots du titre et de la description (texte déjà normalisé). */
 export function devinerCategorie(t) {
   if (/\b(concert|musique|orchestre|chorale|jazz|recital|fanfare)\b/.test(t)) return "concert";
   if (/\b(theatre|spectacle|danse|cirque|impro|improvisation|humour|marionnettes?|contes?)\b/.test(t)) return "spectacle";
   if (/\b(cinema|projection|film|cine)\b/.test(t)) return "cinema";
   if (/\b(exposition|expo|vernissage|musee)\b/.test(t)) return "expo";
-  if (/\b(marche de noel|marche|brocante|vide grenier|vide greniers|braderie|bourse)\b/.test(t)) return "marche";
+  if (/\b(marche de noel|marche|brocante|vide grenier|vide greniers|braderie|bourse|puces)\b/.test(t)) return "marche";
   if (/\b(fete|carnaval|feu d artifice|bal|kermesse|festival|loto|caisses a savon)\b/.test(t)) return "fete";
   if (/\b(atelier|stage|initiation)\b/.test(t)) return "atelier";
   if (/\b(conference|rencontre|debat|cafe)\b/.test(t)) return "conference";
@@ -196,6 +215,8 @@ async function lireOpenAgenda(source, aujourdhui) {
     const r = await fetch(url, { signal: AbortSignal.timeout(40000) });
     if (!r.ok) throw new Error(`HTTP ${r.status} : ${(await r.text()).slice(0, 200)}`);
     const { results = [] } = await r.json();
+    // Pour la mise au point : on garde un exemple brut (le premier qui a plusieurs dates)
+    if (!lireOpenAgenda.exemple) lireOpenAgenda.exemple = results.find((x) => String(x.timings ?? "").length > 150) ?? results[0];
     brutes.push(...results.map(depuisOpenAgenda));
     if (results.length < 100) break;
   }
@@ -231,7 +252,7 @@ async function lirePage(source, memoire, aujourdhui) {
   if (iaDisponible()) {
     const parIa = await extraireSorties(texte, source, aujourdhui);
     // Si la page fournit aussi du JSON-LD, on le garde : dedoublonner() fusionnera les deux
-    brutes = [...parIa, ...jsonLd];
+    brutes = [...parIa.map((s) => ({ ...s, classeParIa: true })), ...jsonLd];
     message += `, ${parIa.length} sorties trouvées par l'IA`;
   } else {
     message += jsonLd.length ? `, ${jsonLd.length} sorties lues sans IA` : " — en attente de la clé IA pour en extraire les sorties";
@@ -366,10 +387,11 @@ async function principal() {
   toutes.push(...signalees);
   ecrireJson(F_MANUELS, manuels);
 
-  // ----- 4. Classement par l'IA des sorties d'OpenAgenda (famille / à deux, vraie sortie ou non) -----
+  // ----- 4. Classement par l'IA des sorties lues sans elle (famille / à deux, vraie sortie ou non) -----
   // Le résultat est mémorisé par identifiant : chaque sortie n'est classée qu'une seule fois.
   if (iaDisponible()) {
-    const aClasser = toutes.filter((s) => s.source === "openagenda" && !etat.classes[s.id]);
+    // Les pages lues par l'IA sont déjà classées ; restent OpenAgenda et les pages lues sans IA (JSON-LD)
+    const aClasser = toutes.filter((s) => !s.classeParIa && !etat.classes[s.id]);
     for (let i = 0; i < aClasser.length; i += 50) {
       const lot = aClasser.slice(i, i + 50);
       try {
@@ -396,6 +418,7 @@ async function principal() {
 
   // ----- 6. Écriture -----
   ecrireJson(F_SORTIES, { maj: new Date().toISOString(), jour: aujourdhui, ia: iaDisponible(), nb: sorties.length, sources: bilan, sorties });
+  if (lireOpenAgenda.exemple) etat.exempleOpenAgenda = lireOpenAgenda.exemple;
   ecrireJson(F_ETAT, etat);
 
   const resume = [
