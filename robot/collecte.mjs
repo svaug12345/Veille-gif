@@ -249,6 +249,8 @@ export function lieuEtAdresse(lieu, adresse) {
     rue = rue ?? nom;
     nom = null;
   }
+  // « place Georges Pompidou » en lieu ET en adresse : ce n'est pas un nom de salle
+  if (nom && rue && nom.toLowerCase() === rue.toLowerCase()) nom = null;
   return { lieu: nom, adresse: rue };
 }
 
