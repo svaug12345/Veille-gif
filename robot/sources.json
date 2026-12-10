@@ -1,141 +1,141 @@
 [
-  {
-    "id": "openagenda",
-    "nom": "OpenAgenda (agendas publics d'Île-de-France)",
-    "type": "openagenda",
-    "rayonKm": 17,
-    "note": "Base ouverte : données déjà structurées, lues sans IA. Rayon de 17 km : Versailles et Massy sont dedans, Paris non (il aura sa propre rubrique)."
-  },
-  {
-    "id": "gif",
-    "nom": "Ville de Gif-sur-Yvette",
-    "type": "page",
-    "url": "https://www.ville-gif.fr/8/agenda.htm",
-    "ville": "Gif-sur-Yvette"
-  },
-  {
-    "id": "mjc-cyrano",
-    "nom": "MJC Cyrano (Gif)",
-    "type": "page",
-    "url": "https://www.mjc-cyrano.fr/programmation",
-    "ville": "Gif-sur-Yvette"
-  },
-  {
-    "id": "orsay",
-    "nom": "Ville d'Orsay",
-    "type": "page",
-    "url": "https://www.mairie-orsay.fr/accueil/agenda/",
-    "ville": "Orsay"
-  },
-  {
-    "id": "bures",
-    "nom": "Ville de Bures-sur-Yvette",
-    "type": "page",
-    "url": "https://www.bures-sur-yvette.fr/agenda_bleu/tout-lagenda-bleu/",
-    "ville": "Bures-sur-Yvette"
-  },
-  {
-    "id": "saint-remy",
-    "nom": "Ville de Saint-Rémy-lès-Chevreuse",
-    "type": "page",
-    "url": "https://www.ville-st-remy-chevreuse.fr/sortir/",
-    "ville": "Saint-Rémy-lès-Chevreuse"
-  },
-  {
-    "id": "villebon",
-    "nom": "Ville de Villebon-sur-Yvette",
-    "type": "page",
-    "url": "https://www.villebon-sur-yvette.fr/evenements/",
-    "ville": "Villebon-sur-Yvette"
-  },
-  {
-    "id": "les-ulis",
-    "nom": "Ville des Ulis (dont l'espace Boris Vian)",
-    "type": "page",
-    "url": "https://www.lesulis.fr/14/sortir/agenda.htm",
-    "ville": "Les Ulis"
-  },
-  {
-    "id": "alentoor-palaiseau",
-    "nom": "Alentoor (agenda local, Palaiseau)",
-    "type": "page",
-    "url": "https://www.alentoor.fr/palaiseau/agenda",
-    "ville": "Palaiseau",
-    "note": "Le site de la ville de Palaiseau refuse les robots (erreur 418) : on passe par cet agenda local."
-  },
-  {
-    "id": "universite-paris-saclay",
-    "nom": "Université Paris-Saclay (plateau de Moulon : Lumen, Scène de recherche…)",
-    "type": "page",
-    "url": "https://www.universite-paris-saclay.fr/evenements",
-    "ville": "Gif-sur-Yvette"
-  },
-  {
-    "id": "opera-massy",
-    "nom": "Opéra de Massy",
-    "type": "page",
-    "url": "https://www.opera-massy.com/fr/programme-2627/",
-    "ville": "Massy",
-    "note": "Adresse liée à la saison 26/27 : à changer chaque été."
-  },
-  {
-    "id": "theatre-sqy",
-    "nom": "Théâtre de Saint-Quentin-en-Yvelines",
-    "type": "page",
-    "url": "https://www.theatresqy.org/saison/toute-la-saison.htm",
-    "ville": "Montigny-le-Bretonneux",
-    "note": "La liste semble chargée par JavaScript : résultat à vérifier."
-  },
-  {
-    "id": "chevreuse",
-    "nom": "Ville de Chevreuse",
-    "type": "page",
-    "url": "https://www.chevreuse.fr/agenda",
-    "ville": "Chevreuse"
-  },
-  {
-    "id": "saclay",
-    "nom": "Ville de Saclay",
-    "type": "page",
-    "url": "https://www.saclay.fr/systeme/agenda/",
-    "ville": "Saclay"
-  },
-  {
-    "id": "gometz-le-chatel",
-    "nom": "Gometz-le-Châtel",
-    "type": "page",
-    "url": "https://www.gometzlechatel.fr/fr/rb/1712076/sortir",
-    "ville": "Gometz-le-Châtel",
-    "note": "Page « Sortir », pas un vrai agenda : résultat à vérifier."
-  },
-  {
-    "id": "alentoor-gif",
-    "nom": "Alentoor (agenda local, Gif)",
-    "type": "page",
-    "url": "https://www.alentoor.fr/gif-sur-yvette/agenda",
-    "ville": "Gif-sur-Yvette",
-    "note": "Agrégateur local : utile pour l'associatif."
-  },
-  {
-    "id": "alentoor-orsay",
-    "nom": "Alentoor (agenda local, Orsay)",
-    "type": "page",
-    "url": "https://www.alentoor.fr/orsay/agenda",
-    "ville": "Orsay"
-  },
-  {
-    "id": "vide-greniers",
-    "nom": "Vide-greniers et brocantes autour de Gif",
-    "type": "page",
-    "url": "https://vide-greniers.org/evenements/Gif-sur-Yvette-91",
-    "ville": "Gif-sur-Yvette",
-    "note": "Brocantes, marchés de Noël, bourses aux jouets."
-  },
-  {
-    "id": "alentoor-saint-remy",
-    "nom": "Alentoor (agenda local, Saint-Rémy)",
-    "type": "page",
-    "url": "https://www.alentoor.fr/saint-remy-les-chevreuse/agenda",
-    "ville": "Saint-Rémy-lès-Chevreuse"
-  }
+ {
+  "id": "openagenda",
+  "nom": "OpenAgenda (agendas publics d'Île-de-France)",
+  "type": "openagenda",
+  "rayonKm": 17,
+  "note": "Base ouverte : données déjà structurées, lues sans IA. Rayon de 17 km : Versailles et Massy sont dedans, Paris non (il aura sa propre rubrique)."
+ },
+ {
+  "id": "gif",
+  "nom": "Ville de Gif-sur-Yvette",
+  "type": "page",
+  "url": "https://www.ville-gif.fr/8/agenda.htm",
+  "ville": "Gif-sur-Yvette"
+ },
+ {
+  "id": "mjc-cyrano",
+  "nom": "MJC Cyrano (Gif)",
+  "type": "page",
+  "url": "https://www.mjc-cyrano.fr/programmation",
+  "ville": "Gif-sur-Yvette"
+ },
+ {
+  "id": "orsay",
+  "nom": "Ville d'Orsay",
+  "type": "page",
+  "url": "https://www.mairie-orsay.fr/accueil/agenda/",
+  "ville": "Orsay"
+ },
+ {
+  "id": "bures",
+  "nom": "Ville de Bures-sur-Yvette",
+  "type": "page",
+  "url": "https://www.bures-sur-yvette.fr/agenda_bleu/tout-lagenda-bleu/",
+  "ville": "Bures-sur-Yvette"
+ },
+ {
+  "id": "saint-remy",
+  "nom": "Ville de Saint-Rémy-lès-Chevreuse",
+  "type": "page",
+  "url": "https://www.ville-st-remy-chevreuse.fr/sortir/",
+  "ville": "Saint-Rémy-lès-Chevreuse"
+ },
+ {
+  "id": "villebon",
+  "nom": "Ville de Villebon-sur-Yvette",
+  "type": "page",
+  "url": "https://www.villebon-sur-yvette.fr/evenements/",
+  "ville": "Villebon-sur-Yvette"
+ },
+ {
+  "id": "les-ulis",
+  "nom": "Ville des Ulis (dont l'espace Boris Vian)",
+  "type": "page",
+  "url": "https://www.lesulis.fr/14/sortir/agenda.htm",
+  "ville": "Les Ulis"
+ },
+ {
+  "id": "alentoor-palaiseau",
+  "nom": "Alentoor (agenda local, Palaiseau)",
+  "type": "page",
+  "url": "https://www.alentoor.fr/palaiseau/agenda",
+  "ville": "Palaiseau",
+  "note": "Le site de la ville de Palaiseau refuse les robots (erreur 418) : on passe par cet agenda local."
+ },
+ {
+  "id": "universite-paris-saclay",
+  "nom": "Université Paris-Saclay (plateau de Moulon : Lumen, Scène de recherche…)",
+  "type": "page",
+  "url": "https://www.universite-paris-saclay.fr/evenements",
+  "ville": "Gif-sur-Yvette"
+ },
+ {
+  "id": "opera-massy",
+  "nom": "Opéra de Massy",
+  "type": "page",
+  "url": "https://www.opera-massy.com/fr/programme-2627/",
+  "ville": "Massy",
+  "note": "Adresse liée à la saison 26/27 : à changer chaque été."
+ },
+ {
+  "id": "theatre-sqy",
+  "nom": "Théâtre de Saint-Quentin-en-Yvelines",
+  "type": "page",
+  "url": "https://www.theatresqy.org/saison/toute-la-saison.htm",
+  "ville": "Montigny-le-Bretonneux",
+  "note": "La liste semble chargée par JavaScript : résultat à vérifier."
+ },
+ {
+  "id": "chevreuse",
+  "nom": "Ville de Chevreuse",
+  "type": "page",
+  "url": "https://www.chevreuse.fr/agenda",
+  "ville": "Chevreuse"
+ },
+ {
+  "id": "saclay",
+  "nom": "Ville de Saclay",
+  "type": "page",
+  "url": "https://www.saclay.fr/systeme/agenda/",
+  "ville": "Saclay"
+ },
+ {
+  "id": "gometz-le-chatel",
+  "nom": "Gometz-le-Châtel",
+  "type": "page",
+  "url": "https://www.gometzlechatel.fr/fr/rb/1712076/sortir",
+  "ville": "Gometz-le-Châtel",
+  "note": "Page « Sortir », pas un vrai agenda : résultat à vérifier."
+ },
+ {
+  "id": "alentoor-gif",
+  "nom": "Alentoor (agenda local, Gif)",
+  "type": "page",
+  "url": "https://www.alentoor.fr/gif-sur-yvette/agenda",
+  "ville": "Gif-sur-Yvette",
+  "note": "Agrégateur local : utile pour l'associatif."
+ },
+ {
+  "id": "alentoor-orsay",
+  "nom": "Alentoor (agenda local, Orsay)",
+  "type": "page",
+  "url": "https://www.alentoor.fr/orsay/agenda",
+  "ville": "Orsay"
+ },
+ {
+  "id": "vide-greniers",
+  "nom": "Vide-greniers et brocantes autour de Gif",
+  "type": "page",
+  "url": "https://vide-greniers.org/evenements/Gif-sur-Yvette-91",
+  "ville": "Gif-sur-Yvette",
+  "note": "Brocantes, marchés de Noël, bourses aux jouets."
+ },
+ {
+  "id": "alentoor-saint-remy",
+  "nom": "Alentoor (agenda local, Saint-Rémy)",
+  "type": "page",
+  "url": "https://www.alentoor.fr/saint-remy-les-chevreuse/agenda",
+  "ville": "Saint-Rémy-lès-Chevreuse"
+ }
 ]
