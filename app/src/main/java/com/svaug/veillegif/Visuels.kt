@@ -63,3 +63,45 @@ object Visuels {
     fun voile(): GradientDrawable =
         GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(Color.TRANSPARENT, Color.parseColor("#330B0826"), Color.parseColor("#F00B0826")))
 }
+
+/**
+ * La ligne d'infos pratiques d'une sortie : « En famille   🚗 20 min   🚆 32 min   Gratuit ».
+ * C'est un seul texte, dont certains morceaux sont colorés (un « Spannable ») : il passe
+ * tout seul à la ligne quand il est trop long, ce qu'une rangée de petites étiquettes ne ferait pas.
+ */
+fun infosPratiques(ctx: android.content.Context, s: Sortie): CharSequence {
+    val texte = android.text.SpannableStringBuilder()
+
+    /** Ajoute un morceau, éventuellement en couleur et en gras. */
+    fun ajouter(morceau: String, couleur: Int? = null) {
+        if (texte.isNotEmpty()) texte.append("    ")
+        val debut = texte.length
+        texte.append(morceau)
+        if (couleur != null) {
+            val drapeau = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            texte.setSpan(android.text.style.ForegroundColorSpan(androidx.core.content.ContextCompat.getColor(ctx, couleur)), debut, texte.length, drapeau)
+            texte.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), debut, texte.length, drapeau)
+        }
+    }
+
+    if (s.complet) ajouter("Complet", R.color.alerte)
+    when (s.publicVise) {
+        "famille" -> ajouter("En famille", R.color.famille)
+        "adultes" -> ajouter("À deux", R.color.aDeux)
+    }
+    s.voitureMin?.let { ajouter("🚗 $it min") }
+    s.rerMin?.let { ajouter("🚆 $it min") }
+    if (s.gratuit == true) ajouter("Gratuit", R.color.accent) else s.prix?.let { ajouter(it) }
+    s.ageMin?.let { ajouter("dès $it ans") }
+    s.autresDates?.let { ajouter(if (it > 20) "régulier" else if (it > 1) "+ $it dates" else "+ 1 date") }
+    return texte
+}
+
+/** « 20 h 30 », « jusqu'au 13 déc. », « du 11 au 13 déc. » — ou une chaîne vide. */
+fun momentCourt(s: Sortie, aujourdhui: java.time.LocalDate): String = when {
+    s.estLongue -> "jusqu'au ${Dates.court(s.fin)}"
+    s.fin != s.debut && s.debut <= aujourdhui -> "jusqu'au ${Dates.court(s.fin)}"
+    s.fin != s.debut -> "du ${s.debut.dayOfMonth} au ${Dates.court(s.fin)}"
+    s.heure != null -> Dates.heure(s.heure)
+    else -> ""
+}
