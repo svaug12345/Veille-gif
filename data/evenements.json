@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T07:51:00.832Z",
+ "maj": "2026-12-10T07:52:09.255Z",
  "jour": "2026-12-10",
  "ia": false,
  "nb": 331,
@@ -44,7 +44,7 @@
    "nom": "Ville de Saint-Rémy-lès-Chevreuse",
    "etat": "attente",
    "nb": 0,
-   "message": "12597 caractères lus — en attente de la clé IA pour en extraire les sorties"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "villebon",
