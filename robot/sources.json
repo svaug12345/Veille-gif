@@ -276,5 +276,14 @@
   "ville": "Magny-les-Hameaux",
   "ajoutePar": "demande",
   "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "ville-de-janvry",
+  "nom": "Ville de Janvry",
+  "type": "page",
+  "url": "https://janvry.fr/animations/",
+  "ville": "Janvry (Essonne, 91640)",
+  "ajoutePar": "signalement",
+  "ajouteLe": "2026-12-11"
  }
 ]
