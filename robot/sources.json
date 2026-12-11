@@ -295,5 +295,35 @@
   "ajouteLe": "2026-12-11",
   "ville": "Gif-sur-Yvette",
   "note": "Remplace 91.agendaculturel.fr/salle-de-la-terrasse, qui bloque les robots (protection Cloudflare)."
+ },
+ {
+  "id": "paul-b-massy",
+  "nom": "Paul B (Massy, concerts)",
+  "type": "page",
+  "url": "https://paul-b.fr/agenda-concert/",
+  "ville": "Massy",
+  "lieu": "Paul B",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "mjc-tati-orsay",
+  "nom": "MJC et Espace Jacques Tati (Orsay)",
+  "type": "page",
+  "url": "https://www.mjctati.fr/",
+  "ville": "Orsay",
+  "lieu": "Espace Jacques Tati",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "theatre-sqy-spectacles",
+  "nom": "Théâtre de Saint-Quentin-en-Yvelines (liste des spectacles)",
+  "type": "page",
+  "url": "https://www.theatresqy.org/saison/spectacles.htm",
+  "ville": "Montigny-le-Bretonneux",
+  "lieu": "Théâtre de Saint-Quentin-en-Yvelines",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
  }
 ]
