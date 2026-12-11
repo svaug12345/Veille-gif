@@ -565,6 +565,11 @@ async function ajouterSourcesDemandees(ticket, sources, aujourdhui) {
       const r = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0 (compatible; VeilleGif/1.0)" } });
       const titre = /<title[^>]*>([^<]{3,120})<\/title>/i.exec(await r.text())?.[1];
       // « Espace culture - Ville de Magny-les-Hameaux » → on garde le titre entier, nettoyé
+      // Certains sites (protection Cloudflare) renvoient une page « Just a moment… » aux robots : inutile de l'ajouter
+      if (r.status === 403 || r.status === 503 || /just a moment|attention required|un instant/i.test(titre ?? "")) {
+        lignes.push(`🚫 ${url} bloque les robots (protection anti-robots) : je ne peux pas la lire. Envoie plutôt la page d'agenda de la salle ou de la mairie.`);
+        continue;
+      }
       if (titre) nom = titre.replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;/g, "'").replace(/\s+/g, " ").trim();
       if (!r.ok) lignes.push(`⚠️ La page répond ${r.status} : je l'ajoute quand même, à vérifier.`);
     } catch { lignes.push(`⚠️ Page injoignable pour l'instant (${url}) : je l'ajoute quand même.`); }

@@ -287,11 +287,13 @@
   "ajouteLe": "2026-12-11"
  },
  {
-  "id": "just-a-moment",
-  "nom": "Just a moment...",
+  "id": "jds-gif-spectacles",
+  "nom": "Spectacles à Gif (JDS, dont la salle de la Terrasse)",
   "type": "page",
-  "url": "https://91.agendaculturel.fr/salle-de-la-terrasse",
+  "url": "https://www.jds.fr/paris/gif-sur-yvette-35723_V/agenda/sorties-culturelles-spectacles-expositions-cinema-470_B",
   "ajoutePar": "demande",
-  "ajouteLe": "2026-12-11"
+  "ajouteLe": "2026-12-11",
+  "ville": "Gif-sur-Yvette",
+  "note": "Remplace 91.agendaculturel.fr/salle-de-la-terrasse, qui bloque les robots (protection Cloudflare)."
  }
 ]
