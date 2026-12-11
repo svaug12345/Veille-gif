@@ -325,5 +325,43 @@
   "lieu": "Théâtre de Saint-Quentin-en-Yvelines",
   "ajoutePar": "demande",
   "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "essonne-tourisme-marches",
+  "nom": "Essonne Tourisme – marchés, foires et salons",
+  "type": "page",
+  "url": "https://www.essonnetourisme.com/agenda/marches-foires-salons/",
+  "ville": "Essonne",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11",
+  "note": "Agenda départemental : les communes trop loin sont écartées par le filtre de trajet."
+ },
+ {
+  "id": "essonne-tourisme-concerts",
+  "nom": "Essonne Tourisme – festivals et concerts",
+  "type": "page",
+  "url": "https://www.essonnetourisme.com/agenda/festivals-concerts/",
+  "ville": "Essonne",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "essonne-tourisme-spectacles",
+  "nom": "Essonne Tourisme – arts et spectacles",
+  "type": "page",
+  "url": "https://www.essonnetourisme.com/agenda/arts-spectacles/",
+  "ville": "Essonne",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "destination-yvelines",
+  "nom": "Destination Yvelines – tous les événements",
+  "type": "page",
+  "url": "https://www.destination-yvelines.fr/tous-les-evenements-dans-les-yvelines/",
+  "ville": "Yvelines",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11",
+  "note": "Agenda départemental (dont la vallée de Chevreuse)."
  }
 ]

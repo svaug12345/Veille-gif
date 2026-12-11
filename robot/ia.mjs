@@ -93,7 +93,8 @@ Voici le texte de la page d'agenda « ${source.nom} » (${source.url}). Nous som
 Liste toutes les sorties à venir (ou en cours) qu'elle annonce.
 
 RÈGLES :
-- Dates au format AAAA-MM-JJ. Si l'année manque, prends la prochaine date possible à partir d'aujourd'hui. Pour un événement sur plusieurs jours, "debut" et "fin" encadrent la période ; sinon "fin" = "debut".
+- Dates au format AAAA-MM-JJ. Si l'année manque, prends la prochaine date possible à partir d'aujourd'hui. Pour un événement qui dure sans interruption (exposition, festival, marché de Noël sur un week-end), "debut" et "fin" encadrent la période ; sinon "fin" = "debut".
+- Un spectacle joué à plusieurs dates séparées (ex. « 25 novembre et 12 décembre ») n'est PAS une période : fais une entrée par date, avec "fin" = "debut".
 - "heure" : "HH:MM" de début si elle est indiquée, sinon null.
 - "ville" : la commune où ça se passe. Si la page ne la précise pas, mets "${source.ville ?? ""}".
 - "url" : l'adresse de la fiche de l'événement telle qu'elle apparaît entre parenthèses dans le texte, sinon null. N'invente jamais d'adresse.

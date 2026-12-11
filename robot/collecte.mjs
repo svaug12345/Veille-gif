@@ -27,7 +27,7 @@ const F_MANUELS = RACINE + "data/manuels.json";    // ce que Sébastien a signal
 // ----- Réglages -----
 const JOURS_A_VENIR = 120;       // on ne garde pas ce qui commence dans plus de 4 mois
 // Changer ce numéro force la relecture de toutes les pages (quand on demande de nouveaux champs à l'IA)
-const VERSION_LECTURE = 3;   // 3 : l'IA rend aussi l'image de chaque sortie
+const VERSION_LECTURE = 4;   // 4 : un spectacle à dates séparées = une entrée par date (plus de fausse période)
 const TAILLE_MAX_PAGE = 60000;   // caractères de texte envoyés à l'IA par page (limite le coût)
 const VOITURE_MAX = 50;          // au-delà (et sans RER pratique), c'est trop loin : on ne garde pas
 
