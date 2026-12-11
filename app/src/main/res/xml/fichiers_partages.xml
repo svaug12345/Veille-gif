@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dossiers que l'appli a le droit de montrer à une autre appli : ici seulement « maj/ » du cache,
+     où est rangé le fichier de mise à jour, pour que l'installateur d'Android puisse le lire. -->
+<paths>
+    <cache-path name="maj" path="maj/" />
+</paths>

@@ -116,6 +116,26 @@ object Reseau {
         )
     }
 
+    /** Télécharge un fichier dans `cible` en annonçant le pourcentage reçu. */
+    fun telechargerFichier(url: String, taille: Long, cible: File, avancement: (Int) -> Unit) {
+        client.newCall(Request.Builder().url(url).build()).execute().use { r ->
+            if (!r.isSuccessful) throw Erreur("Le serveur répond ${r.code}")
+            val total = r.body?.contentLength()?.takeIf { it > 0 } ?: taille
+            val arrivee = r.body?.byteStream() ?: throw Erreur("Réponse vide")
+            cible.outputStream().use { sortie ->
+                val morceau = ByteArray(64 * 1024)
+                var recu = 0L
+                while (true) {
+                    val n = arrivee.read(morceau)
+                    if (n < 0) break
+                    sortie.write(morceau, 0, n)
+                    recu += n
+                    if (total > 0) avancement((recu * 100 / total).toInt().coerceAtMost(100))
+                }
+            }
+        }
+    }
+
     /**
      * Compare deux versions nombre par nombre ("1.10.0" est plus récente que "1.9.0",
      * alors qu'en comparant du texte ce serait l'inverse). Renvoie > 0 si a est plus récente que b.

@@ -3,6 +3,8 @@
 
     <!-- Télécharger la liste des sorties, interroger l'IA, vérifier les mises à jour -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Ouvrir l'installateur d'Android avec la nouvelle version (Android demande confirmation) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"
@@ -21,5 +23,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Montre le fichier de mise à jour à l'installateur d'Android (voir res/xml/fichiers_partages.xml) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fichiers"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/fichiers_partages" />
+        </provider>
     </application>
 </manifest>

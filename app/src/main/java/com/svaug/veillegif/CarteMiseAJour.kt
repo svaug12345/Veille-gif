@@ -66,7 +66,8 @@ class CarteMiseAJour(private val e: MainActivity, private val permanente: Boolea
     /** Ce que fait le bouton dépend de l'état : télécharger s'il y a une version, sinon vérifier. */
     private fun agir() {
         when (val etat = MiseAJour.etat) {
-            is MiseAJour.Etat.Disponible -> e.ouvrir(etat.p.url)
+            is MiseAJour.Etat.Disponible -> MiseAJour.installer(e, etat.p)
+            is MiseAJour.Etat.Echec -> if (etat.p != null) MiseAJour.installer(e, etat.p) else MiseAJour.verifier()
             else -> MiseAJour.verifier()
         }
     }
@@ -82,10 +83,11 @@ class CarteMiseAJour(private val e: MainActivity, private val permanente: Boolea
             is MiseAJour.Etat.AJour -> { titre.text = "L'appli est à jour"; detail.text = installee; action = "Vérifier à nouveau"; concerneAccueil = false }
             is MiseAJour.Etat.Disponible -> {
                 titre.text = "La version ${etat.p.version} est là"
-                detail.text = "%.1f Mo. Ouvre le fichier une fois téléchargé : tu gardes tes réglages.".format(java.util.Locale.FRANCE, etat.p.taille / 1_000_000.0)
+                detail.text = "%.1f Mo. Tu gardes tes réglages et tes pouces.".format(java.util.Locale.FRANCE, etat.p.taille / 1_000_000.0)
                 action = "Mettre à jour"
             }
-            is MiseAJour.Etat.Echec -> { titre.text = "Vérification impossible"; detail.text = etat.message; action = "Réessayer"; concerneAccueil = false }
+            is MiseAJour.Etat.Telechargement -> { titre.text = "Téléchargement ${etat.pourcent} %"; detail.text = "Android va ensuite te demander de confirmer."; enCours = true; concerneAccueil = true }
+            is MiseAJour.Etat.Echec -> { titre.text = if (etat.p != null) "Mise à jour interrompue" else "Vérification impossible"; detail.text = etat.message; action = "Réessayer"; concerneAccueil = etat.p != null }
         }
 
         barre.visibility = if (enCours) View.VISIBLE else View.GONE
