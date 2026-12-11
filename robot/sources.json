@@ -429,5 +429,50 @@
   "ville": "Juvisy-sur-Orge",
   "ajoutePar": "demande",
   "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "magny-agenda",
+  "nom": "Ville de Magny-les-Hameaux (agenda)",
+  "type": "page",
+  "url": "https://magny-les-hameaux.fr/agenda",
+  "ville": "Magny-les-Hameaux",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "jds-palaiseau",
+  "nom": "Sorties à Palaiseau (JDS)",
+  "type": "page",
+  "url": "https://www.jds.fr/paris/palaiseau-35698_V/agenda/",
+  "ville": "Palaiseau",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "jds-jouy",
+  "nom": "Sorties à Jouy-en-Josas (JDS)",
+  "type": "page",
+  "url": "https://www.jds.fr/paris/jouy-en-josas-32405_V/agenda/",
+  "ville": "Jouy-en-Josas",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "fest-gif",
+  "nom": "Agenda Fest autour de Gif",
+  "type": "page",
+  "url": "https://www.fest.fr/agenda/essonne/gif-sur-yvette",
+  "ville": "Gif-sur-Yvette",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "fest-bures",
+  "nom": "Agenda Fest autour de Bures-sur-Yvette",
+  "type": "page",
+  "url": "https://www.fest.fr/agenda/essonne/bures-sur-yvette",
+  "ville": "Bures-sur-Yvette",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
  }
 ]

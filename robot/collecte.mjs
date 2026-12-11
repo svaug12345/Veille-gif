@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { ajouterTrajets, normaliser, GIF, trouverCommune, distanceKm } from "./trajets.mjs";
 import { htmlEnTexte, empreinte, evenementsJsonLd } from "./texte.mjs";
-import { iaDisponible, extraireSorties, classer, comprendreSignalement, CATEGORIES } from "./ia.mjs";
+import { iaDisponible, extraireSorties, classer, comprendreSignalement, CATEGORIES, extraireTempsForts } from "./ia.mjs";
 
 // ----- Emplacement des fichiers (calculé à partir de ce script, pas du dossier courant) -----
 const RACINE = fileURLToPath(new URL("..", import.meta.url));
@@ -530,6 +530,58 @@ async function chercherImages(sorties, memoire) {
 }
 
 // ============================================================================
+// Temps forts : ce que cachent les fiches des fêtes et marchés proches
+// ============================================================================
+
+const PROCHE_MIN = 20;               // minutes de voiture : au-delà, on ne fouille pas la fiche
+const TEMPS_FORTS_PAR_NUIT = 30;     // pages lues au plus par nuit (limite le coût de l'IA)
+const A_TIROIRS = /\b(marche de noel|village de noel|noel|fete|festival|feeries?|carnaval|illuminations?|telethon)\b/;
+
+/**
+ * Pour les fêtes, marchés de Noël et festivals à moins de 20 min qui commencent dans le mois,
+ * on lit la fiche de l'événement et on demande à l'IA ses temps forts (feu d'artifice, concert…).
+ * Chaque fiche n'est lue qu'une fois tant qu'elle ne change pas (empreinte gardée en mémoire).
+ * Renvoie les nouvelles sorties à ajouter.
+ */
+async function chercherTempsForts(sorties, memoire, aujourdhui) {
+  if (!iaDisponible()) return [];
+  const dans30j = plusJours(aujourdhui, 30);
+  const candidates = sorties.filter((s) => s.url && s.voitureMin !== null && s.voitureMin <= PROCHE_MIN
+    && s.debut <= dans30j && s.fin >= aujourdhui
+    && (["fete", "marche"].includes(s.categorie) || A_TIROIRS.test(normaliser(s.titre))));
+  const parUrl = new Map(candidates.map((s) => [s.url, s]));
+  const resultat = [];
+  let lues = 0;
+  for (const [url, parent] of parUrl) {
+    const deja = memoire[url];
+    if (deja && deja.v === VERSION_LECTURE && lues >= TEMPS_FORTS_PAR_NUIT) { resultat.push(...deja.sorties); continue; }
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { "user-agent": "Mozilla/5.0 (compatible; VeilleGif/1.0)" } });
+      if (!r.ok) { if (deja) resultat.push(...deja.sorties); continue; }
+      const texte = htmlEnTexte(await r.text(), url).slice(0, 30000);
+      const marque = empreinte(texte);
+      if (deja && deja.empreinte === marque && deja.v === VERSION_LECTURE) { resultat.push(...deja.sorties); continue; }
+      if (lues >= TEMPS_FORTS_PAR_NUIT) continue;
+      lues++;
+      const source = { id: parent.source, nom: `Programme de « ${parent.titre} »`, ville: parent.ville };
+      const brutes = await extraireTempsForts(texte, parent, aujourdhui);
+      const propres = brutes
+        .map((b) => nettoyer({ ...b, url, image: parent.image, classeParIa: true }, source, aujourdhui))
+        .filter((s) => s && s.debut >= parent.debut && s.debut <= parent.fin && !titresProches(s.titre, parent.titre, s.ville));
+      memoire[url] = { empreinte: marque, v: VERSION_LECTURE, sorties: propres };
+      resultat.push(...propres);
+    } catch (e) {
+      if (deja) resultat.push(...deja.sorties);
+      console.log(`  Temps forts illisibles pour ${url} : ${String(e.message).slice(0, 80)}`);
+    }
+  }
+  // On oublie les fiches des événements passés
+  for (const u of Object.keys(memoire)) if (!parUrl.has(u)) delete memoire[u];
+  console.log(`  Temps forts : ${lues} fiche(s) lue(s), ${resultat.length} moment(s) ajouté(s)`);
+  return resultat;
+}
+
+// ============================================================================
 // Signalements : « tu es passé à côté de quelque chose »
 // ============================================================================
 // L'appli ouvre un ticket (« issue ») GitHub dont le titre commence par [Oubli].
@@ -737,6 +789,14 @@ async function principal() {
     // Sans aucune idée du lieu, on ne peut pas dire si c'est près : on ne garde pas (sauf Paris)
     .filter((s) => s.zone === "paris" || (s.voitureMin !== null && s.voitureMin <= VOITURE_MAX) || (s.rerMin !== null && s.rerMin <= 60))
     .sort((a, b) => (a.debut + (a.heure ?? "99")).localeCompare(b.debut + (b.heure ?? "99")));
+
+  // ----- 5 bis. Temps forts cachés dans les fiches des fêtes proches (feu d'artifice du marché de Noël…) -----
+  etat.tempsForts ??= {};
+  const enPlus = await chercherTempsForts(sorties, etat.tempsForts, aujourdhui);
+  if (enPlus.length) {
+    sorties = dedoublonner([...sorties, ...enPlus.map((s) => ajouterTrajets(s, etat.communes))])
+      .sort((a, b) => (a.debut + (a.heure ?? "99")).localeCompare(b.debut + (b.heure ?? "99")));
+  }
 
   etat.images ??= {};
   await chercherImages(sorties, etat.images);

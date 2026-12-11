@@ -110,6 +110,36 @@ ${textePage}`;
 }
 
 /**
+ * « Temps forts » : la page d'un événement à tiroirs (marché de Noël, fête de ville, festival)
+ * cache souvent des moments à part — un feu d'artifice, un concert, une parade — avec leur propre heure.
+ * La page d'agenda n'en parle pas : on lit donc la fiche de l'événement et on en sort ces moments.
+ * Renvoie une liste (souvent vide) au même format que extraireSorties.
+ */
+export async function extraireTempsForts(textePage, parent, aujourdhui) {
+  const question = `${CONSIGNES}
+
+Voici la page de l'événement « ${parent.titre} » à ${parent.ville} (du ${parent.debut} au ${parent.fin}). Nous sommes le ${aujourdhui}.
+Repère les TEMPS FORTS qui méritent d'être signalés à part, avec leur propre date et heure :
+feu d'artifice, spectacle, concert, parade, défilé, illuminations, arrivée du Père Noël, show son et lumière…
+Ne liste PAS les simples horaires d'ouverture, les stands, les ateliers permanents ni l'événement lui-même.
+S'il n'y a aucun temps fort, réponds [].
+
+RÈGLES :
+- Dates AAAA-MM-JJ ; "fin" = "debut". "heure" : "HH:MM" si indiquée, sinon null.
+- "titre" : court et clair, avec le nom de l'événement (ex. « Feu d'artifice du marché de Noël »).
+- "lieu" : l'endroit précis si indiqué, sinon "${parent.lieu ?? ""}". "ville" : "${parent.ville}".
+- N'invente rien. Au plus 6 temps forts.
+
+Réponds UNIQUEMENT par un tableau JSON :
+[{"titre":"","debut":"","fin":"","heure":null,"lieu":null,"ville":"","categorie":"","public":"","gratuit":null,"resume":""}]
+
+TEXTE DE LA PAGE :
+${textePage}`;
+  const liste = extraireJson(await demander(question, { maxTokens: 8000 }));
+  return Array.isArray(liste) ? liste : [];
+}
+
+/**
  * Classe des sorties déjà structurées (OpenAgenda) : famille / adultes / tous + catégorie.
  * On envoie seulement un numéro, le titre et un bout de description pour limiter le coût.
  * Renvoie un dictionnaire { numéro: { public, categorie } }.
