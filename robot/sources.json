@@ -391,5 +391,43 @@
   "ville": "Chevreuse",
   "ajoutePar": "demande",
   "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "azimut",
+  "nom": "L'Azimut (Théâtre Firmin Gémier, La Piscine, Espace Cirque)",
+  "type": "page",
+  "url": "https://l-azimut.fr/",
+  "ville": "Antony",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "theatre-montansier",
+  "nom": "Théâtre Montansier",
+  "type": "page",
+  "url": "https://www.theatremontansier.com/",
+  "ville": "Versailles",
+  "lieu": "Théâtre Montansier",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "le-prisme",
+  "nom": "Le Prisme (Élancourt)",
+  "type": "page",
+  "url": "https://leprisme.elancourt.fr/",
+  "ville": "Élancourt",
+  "lieu": "Le Prisme",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "bords-de-scenes",
+  "nom": "Les Bords de Scènes (Juvisy, Athis-Mons…)",
+  "type": "page",
+  "url": "https://www.lesbordsdescenes.fr/",
+  "ville": "Juvisy-sur-Orge",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
  }
 ]

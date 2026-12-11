@@ -113,6 +113,7 @@ enum class Periode(val titre: String) {
     PLUS_TARD("À réserver"),
     PARIS("Paris"),           // spectacles et sorties enfants à Paris, sans filtre de trajet
     ENVIES("♥ Ça nous tente"), // les sorties qui ont reçu un pouce levé
+    LIEUX("Par lieu"),         // les salles et lieux, avec leur nombre de sorties, à déplier
 }
 
 /** Outils de dates, en français. */
@@ -154,6 +155,13 @@ object Dates {
     /** « 13 déc. » */
     fun court(jour: LocalDate): String = JOUR_COURT.format(jour)
 
+    /** « Aujourd'hui », « Demain », sinon « Sam. 12 déc. » — pour les cartes qui portent leur date. */
+    fun titreJourCourt(jour: LocalDate, aujourdhui: LocalDate): String = when (jour) {
+        aujourdhui -> "Aujourd'hui"
+        aujourdhui.plusDays(1) -> "Demain"
+        else -> DateTimeFormatter.ofPattern("EEE d MMM", FR).format(jour).replaceFirstChar { it.uppercase() }
+    }
+
     /** « 20:30 » → « 20 h 30 », « 14:00 » → « 14 h » */
     fun heure(h: String): String {
         val (hh, mm) = h.split(":").let { it[0].toIntOrNull() to it.getOrNull(1) }
@@ -176,7 +184,7 @@ object Dates {
         Periode.SEMAINE -> aujourdhui to aujourdhui.plusDays(6)
         Periode.PLUS_TARD -> aujourdhui.plusDays(7) to aujourdhui.plusDays(120)
         // Paris et « Ça nous tente » : tout ce qui est à venir
-        Periode.PARIS, Periode.ENVIES -> aujourdhui to aujourdhui.plusDays(120)
+        Periode.PARIS, Periode.ENVIES, Periode.LIEUX -> aujourdhui to aujourdhui.plusDays(120)
     }
 }
 

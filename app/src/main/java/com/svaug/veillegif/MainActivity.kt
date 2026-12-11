@@ -43,6 +43,8 @@ class MainActivity : AppCompatActivity() {
     var veille: Veille? = null                // les données du robot (null tant qu'on n'a rien)
 
     private var periode = Periode.WEEKEND
+    /** Les lieux dépliés dans la vue « Par lieu » (on s'en souvient tant que l'appli reste ouverte). */
+    private val lieuxOuverts = mutableSetOf<String>()
     private var dernierChargement = 0L        // heure du dernier téléchargement réussi (en millisecondes)
 
     /** Les sorties actuellement listées à l'écran : c'est ce que montre la carte. */
@@ -198,6 +200,7 @@ class MainActivity : AppCompatActivity() {
         pilulesRubriques.remplir(rubriques.map { it.titre }, rubriques.indexOf(periode))
 
         val aujourdhui = LocalDate.now(PARIS)
+        if (periode == Periode.LIEUX) { afficherParLieu(aujourdhui); return }
         val (du, au) = Dates.bornes(periode, aujourdhui)
         val avecGouts = reglages.actif(Reglages.F_POUCES)
 
@@ -255,6 +258,48 @@ class MainActivity : AppCompatActivity() {
             lignes += Ligne.Jour(numero = "", jour = "Toujours en cours", mois = "expositions et rendez-vous de longue durée", compte = pluriel(longues.size))
             longues.sortedBy { it.fin }.forEach { lignes += Ligne.Carte(it) }
         }
+        terminerAffichage(lignes)
+    }
+
+    /**
+     * Vue « Par lieu » : au lieu de ranger par date, on regroupe les sorties à venir par salle
+     * (ou par ville quand le lieu n'est pas connu). Les lieux les plus actifs sont en haut ;
+     * on touche un lieu pour voir ses sorties, dans l'ordre des dates.
+     */
+    private fun afficherParLieu(aujourdhui: LocalDate) {
+        val au = aujourdhui.plusDays(120)
+        val retenues = (veille?.sorties ?: emptyList()).filter { s ->
+            !s.paris && trajetOk(s) && filtresOk(s) && s.fin >= aujourdhui && s.debut <= au
+                && reglages.avis(s) != -1 && !dejaFinie(s, aujourdhui)
+        }
+        // La clé de regroupement : lieu + ville, en minuscules, pour que « MJC Cyrano » et « mjc cyrano » ne fassent qu'un
+        fun nomDuLieu(s: Sortie) = s.lieu?.takeIf { it.isNotBlank() } ?: "Ailleurs à ${s.ville}"
+        val groupes = retenues.groupBy { "${nomDuLieu(it)}|${it.ville}".lowercase() }
+
+        val lignes = mutableListOf<Ligne>()
+        groupes.entries
+            .sortedWith(compareByDescending<Map.Entry<String, List<Sortie>>> { it.value.size }.thenBy { it.key })
+            .forEach { (cle, sorties) ->
+                val premiere = sorties.first()
+                val nom = nomDuLieu(premiere)
+                val trajet = premiere.voitureMin?.let { " · 🚗 $it min" } ?: ""
+                val ville = if (nom.contains(premiere.ville, ignoreCase = true)) "" else premiere.ville
+                val ouvert = cle in lieuxOuverts
+                lignes += Ligne.Lieu(cle, nom, (ville + trajet).trim(' ', '·'), sorties.size, ouvert)
+                if (ouvert) sorties.sortedWith(compareBy<Sortie> { Dates.plusTardif(it.debut, aujourdhui) }.thenBy { it.heure ?: "99" })
+                    .forEach { lignes += Ligne.Carte(it, avecDate = true) }
+            }
+        terminerAffichage(lignes)
+    }
+
+    /** Déplie ou replie un lieu (appelé quand on touche son en-tête). */
+    fun basculerLieu(cle: String) {
+        if (!lieuxOuverts.remove(cle)) lieuxOuverts += cle
+        afficher()
+    }
+
+    /** La fin commune aux deux façons d'afficher : la liste, le bouton de filtre, le message « rien ici ». */
+    private fun terminerAffichage(lignes: List<Ligne>) {
         adaptateur.remplacer(lignes)
         sortiesAffichees = lignes.filterIsInstance<Ligne.Carte>().map { it.sortie }
 
@@ -264,7 +309,7 @@ class MainActivity : AppCompatActivity() {
         texteFiltre.text = "🚗${reglages.voitureMax}′$rer" + (if (enPlus > 0) " +$enPlus" else "") + " ▾"   // ′ = minutes, version courte
 
         // 5. Le message quand il n'y a rien : il dit toujours quoi faire
-        val nombre = lignes.count { it is Ligne.Carte }
+        val nombre = lignes.count { it is Ligne.Carte || it is Ligne.Lieu }
         vide.visibility = if (nombre == 0) View.VISIBLE else View.GONE
         vide.text = when {
             veille == null -> "Chargement des sorties…\n\nSi rien ne vient, vérifie la connexion."
@@ -425,8 +470,10 @@ sealed class Ligne {
     data class Affiche(val sortie: Sortie) : Ligne()
     /** L'en-tête d'une journée (numéro vide = rubrique sans date, « Toujours en cours »). */
     data class Jour(val numero: String, val jour: String, val mois: String, val compte: String) : Ligne()
-    /** Une sortie. */
-    data class Carte(val sortie: Sortie) : Ligne()
+    /** Une sortie. `avecDate` : dans la vue « Par lieu », il n'y a pas d'en-tête de jour, la carte porte donc sa date. */
+    data class Carte(val sortie: Sortie, val avecDate: Boolean = false) : Ligne()
+    /** L'en-tête d'un lieu dans la vue « Par lieu » : on le touche pour le déplier ou le replier. */
+    data class Lieu(val cle: String, val nom: String, val detail: String, val nombre: Int, val ouvert: Boolean) : Ligne()
 }
 
 /**
@@ -484,6 +531,7 @@ class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<Recycle
         is Ligne.Affiche -> TYPE_AFFICHE
         is Ligne.Jour -> TYPE_JOUR
         is Ligne.Carte -> TYPE_CARTE
+        is Ligne.Lieu -> TYPE_JOUR      // même dessin qu'un en-tête de jour
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -499,7 +547,8 @@ class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<Recycle
         when (val ligne = lignes[position]) {
             is Ligne.Affiche -> remplirAffiche(holder as VueAffiche, ligne.sortie)
             is Ligne.Jour -> remplirJour(holder as VueJour, ligne)
-            is Ligne.Carte -> remplirCarte(holder as VueCarte, ligne.sortie)
+            is Ligne.Carte -> remplirCarte(holder as VueCarte, ligne.sortie, ligne.avecDate)
+            is Ligne.Lieu -> remplirLieu(holder as VueJour, ligne)
         }
     }
 
@@ -521,16 +570,33 @@ class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<Recycle
         v.numero.visibility = if (l.numero.isEmpty()) View.GONE else View.VISIBLE
         v.jour.text = l.jour
         v.mois.text = l.mois
+        v.mois.visibility = View.VISIBLE             // (la ligne a pu servir avant à un lieu sans détail)
         v.compte.text = l.compte
+        v.itemView.setOnClickListener(null)          // un en-tête de jour ne réagit pas au toucher
+        v.itemView.isClickable = false
     }
 
-    private fun remplirCarte(v: VueCarte, s: Sortie) {
+    /** L'en-tête d'un lieu : son nom, sa ville et le trajet, le nombre de sorties et une flèche ▸ / ▾. */
+    private fun remplirLieu(v: VueJour, l: Ligne.Lieu) {
+        v.numero.visibility = View.GONE
+        v.jour.text = l.nom
+        v.mois.text = l.detail
+        v.mois.visibility = if (l.detail.isEmpty()) View.GONE else View.VISIBLE
+        v.compte.text = "${l.nombre}  " + if (l.ouvert) "▾" else "▸"
+        v.itemView.setOnClickListener { ecran.basculerLieu(l.cle) }
+    }
+
+    private fun remplirCarte(v: VueCarte, s: Sortie, avecDate: Boolean = false) {
         val ctx = v.itemView.context
         val habillage = Visuels.de(s.categorie)
         Visuels.remplir(s, v.fond, v.photo)
 
         // Ligne 1 : l'heure (ou la période), la catégorie dans sa couleur, le cœur
-        val moment = momentCourt(s, LocalDate.now(MainActivity.PARIS))
+        val aujourdhui = LocalDate.now(MainActivity.PARIS)
+        val moment = if (avecDate && s.debut == s.fin)
+            // Vue « Par lieu » : « Sam. 12 déc. · 20 h 30 »
+            listOfNotNull(Dates.titreJourCourt(s.debut, aujourdhui), s.heure?.let { Dates.heure(it) }).joinToString(" · ")
+        else momentCourt(s, aujourdhui)
         v.quand.text = moment
         v.quand.visibility = if (moment.isEmpty()) View.GONE else View.VISIBLE
         v.categorie.text = habillage.nom
