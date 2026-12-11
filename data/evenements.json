@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-11T02:55:12.126Z",
+ "maj": "2026-12-11T02:56:26.425Z",
  "jour": "2026-12-11",
  "ia": true,
- "nb": 679,
+ "nb": 680,
  "sources": [
   {
    "id": "openagenda",
@@ -240,7 +240,7 @@
    "nom": "Ferme de Bel Ébat (Guyancourt)",
    "etat": "ok",
    "nb": 6,
-   "message": "3924 caractères lus, 6 sorties trouvées par l'IA"
+   "message": "page inchangée depuis la dernière lecture"
   },
   {
    "id": "theatre-longjumeau",
@@ -271,11 +271,11 @@
    "message": "page inchangée depuis la dernière lecture"
   },
   {
-   "id": "just-a-moment",
-   "nom": "Just a moment...",
-   "etat": "erreur",
-   "nb": 0,
-   "message": "HTTP 403"
+   "id": "jds-gif-spectacles",
+   "nom": "Spectacles à Gif (JDS, dont la salle de la Terrasse)",
+   "etat": "ok",
+   "nb": 1,
+   "message": "9439 caractères lus, 1 sorties trouvées par l'IA"
   }
  ],
  "sorties": [
@@ -3707,6 +3707,33 @@
    "classeParIa": true,
    "id": "8d0089ac4504",
    "voitureMin": 20,
+   "rerMin": null
+  },
+  {
+   "titre": "D'Jal - en Pleine Conscience - Tournée",
+   "debut": "2026-12-12",
+   "fin": "2026-12-12",
+   "heure": null,
+   "lieu": "Les Arènes",
+   "adresse": null,
+   "ville": "Évry",
+   "lat": 48.6287,
+   "lon": 2.4313,
+   "categorie": "spectacle",
+   "public": "adultes",
+   "ageMin": null,
+   "gratuit": null,
+   "prix": null,
+   "resume": "Spectacle d'humour de D'Jal, « en Pleine Conscience », en tournée aux Arènes d'Évry le 12 décembre 2026. Hors Gif, à voir en sortie à deux.",
+   "url": "https://www.jds.fr/paris/spectacles/humour/d-jal-en-pleine-conscience-tournee-1232086_A",
+   "pageAgenda": false,
+   "image": "https://www.fnacspectacles.com/obj/mam/france/46/85/d-jal-tickets_313373_2619330_222x222.jpg",
+   "autresDates": null,
+   "source": "jds-gif-spectacles",
+   "sourceNom": "Spectacles à Gif (JDS, dont la salle de la Terrasse)",
+   "classeParIa": true,
+   "id": "1ed89befd875",
+   "voitureMin": 48,
    "rerMin": null
   },
   {

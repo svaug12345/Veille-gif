@@ -19802,6 +19802,31 @@
    ],
    "avecIa": true,
    "v": 3
+  },
+  "jds-gif-spectacles": {
+   "empreinte": "777439761727c6a9",
+   "sorties": [
+    {
+     "titre": "D'Jal - en Pleine Conscience - Tournée",
+     "debut": "2026-12-12",
+     "fin": "2026-12-12",
+     "heure": null,
+     "lieu": "Les Arènes",
+     "adresse": null,
+     "ville": "Évry",
+     "categorie": "spectacle",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Spectacle d'humour de D'Jal, « en Pleine Conscience », en tournée aux Arènes d'Évry le 12 décembre 2026. Hors Gif, à voir en sortie à deux.",
+     "url": "https://www.jds.fr/paris/spectacles/humour/d-jal-en-pleine-conscience-tournee-1232086_A",
+     "image": null,
+     "classeParIa": true
+    }
+   ],
+   "avecIa": true,
+   "v": 3
   }
  },
  "classes": {
@@ -22866,6 +22891,10 @@
   "chelles": {
    "lat": 48.8845,
    "lon": 2.5954
+  },
+  "evry": {
+   "lat": 48.6287,
+   "lon": 2.4313
   }
  },
  "images": {
@@ -23083,6 +23112,7 @@
   "https://magny-les-hameaux.fr/agenda/juste-une-illusion": "https://magny-les-hameaux.fr/sites/default/files/image/2026-08/juste_une_illusion.jpg",
   "https://www.ville-st-remy-chevreuse.fr/evenement/les-aventuriers-de-minuit/": "https://www.ville-st-remy-chevreuse.fr/wp-content/uploads/2026/09/Aventuriers_cStephane-Audran-752x497.jpg",
   "https://openagenda.com/scare/events/don-giovanni-opera-de-paris": null,
-  "https://billetterie.opera-massy.com/selection/event/date?productId=10229870630453": "https://grs.assets.secutix.com/images/catalog/product/med/b3a0301e-9acc-4754-a260-aed9c8c04006.jpg"
+  "https://billetterie.opera-massy.com/selection/event/date?productId=10229870630453": "https://grs.assets.secutix.com/images/catalog/product/med/b3a0301e-9acc-4754-a260-aed9c8c04006.jpg",
+  "https://www.jds.fr/paris/spectacles/humour/d-jal-en-pleine-conscience-tournee-1232086_A": "https://www.fnacspectacles.com/obj/mam/france/46/85/d-jal-tickets_313373_2619330_222x222.jpg"
  }
 }
