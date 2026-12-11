@@ -1,0 +1,6 @@
+Performing Streamed Install
+Success
+
+fenetre systeme ecartee
+donnees 3 s
+capture captures/01-accueil.png
