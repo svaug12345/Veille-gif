@@ -257,5 +257,24 @@
   "url": "https://www.billetreduc.com/theatre-de-longjumeau/s/149/salleliste.htm",
   "ville": "Longjumeau",
   "lieu": "Théâtre de Longjumeau"
+ },
+ {
+  "id": "scene-recherche-ens",
+  "nom": "La Scène de recherche (ENS Paris-Saclay)",
+  "type": "page",
+  "url": "https://scenederecherche.ens-paris-saclay.fr/",
+  "ville": "Gif-sur-Yvette",
+  "lieu": "La Scène de recherche",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "magny-espace-culture",
+  "nom": "Espace culture de Magny-les-Hameaux",
+  "type": "page",
+  "url": "https://magny-les-hameaux.fr/espace-culture",
+  "ville": "Magny-les-Hameaux",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
  }
 ]

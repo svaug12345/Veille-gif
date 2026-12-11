@@ -186,6 +186,7 @@ object PageReglages {
             lien.text = if (ouvrir) "Cacher les sources" else "Voir les sources"
         })
         carte.addView(detail)
+        carte.addView(Briques.lien(e, "Ajouter une source (un site à surveiller)") { Dialogues.signaler(e, source = true) })
         carte.addView(Briques.lien(e, "Actualiser les sorties") { e.actualiser(bavard = true) })
     }
 }

@@ -79,6 +79,8 @@ class MainActivity : AppCompatActivity() {
 
         liste.layoutManager = LinearLayoutManager(this)
         liste.adapter = adaptateur
+        // Balayer une carte vers la gauche ou la droite la masque (voir Balayage.kt)
+        Balayage.brancher(this, liste, adaptateur)
 
         // ----- Rubriques et public : des pilules cliquables -----
         pilulesRubriques = Pilules(findViewById(R.id.rubriques), plein = true) { position ->
@@ -359,6 +361,15 @@ class MainActivity : AppCompatActivity() {
         afficher()
     }
 
+    /** Masquée d'un balayage : pas de feuille de questions, juste un message avec « Annuler ». */
+    fun masquerParBalayage(s: Sortie) {
+        if (reglages.avis(s) != -1) reglages.donnerAvis(s, -1)
+        afficher()
+        Snackbar.make(racine, "« ${s.titre.take(40)} » masquée", Snackbar.LENGTH_LONG)
+            .setAction("Annuler") { annulerPouceBaisse(s) }
+            .show()
+    }
+
     /** Un petit message en bas de l'écran. */
     fun message(texte: String) = Snackbar.make(racine, texte, Snackbar.LENGTH_LONG).show()
 
@@ -439,6 +450,9 @@ sealed class Ligne {
 class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private var lignes: List<Ligne> = emptyList()
+
+    /** La sortie de la ligne n° `position`, si c'est une carte de sortie (pas un en-tête de jour). */
+    fun sortieA(position: Int): Sortie? = (lignes.getOrNull(position) as? Ligne.Carte)?.sortie
 
     fun remplacer(nouvelles: List<Ligne>) {
         lignes = nouvelles

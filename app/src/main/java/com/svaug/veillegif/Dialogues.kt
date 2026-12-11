@@ -230,19 +230,52 @@ $lignes"""
     // Signaler une sortie ou un lieu que la veille a raté
     // =====================================================================================
 
-    fun signaler(e: MainActivity) {
-        val zone = Briques.champ(e, "", "Ex. : le bar à jeux d'Orsay fait une soirée jeux tous les vendredis", lignes = 4)
+    /**
+     * Deux façons d'aider la veille, dans la même feuille :
+     *   - « Une sortie ou un lieu » : on décrit en mots, le robot cherche le lieu et son site ([Oubli]) ;
+     *   - « Un site à surveiller » : on colle l'adresse d'une page d'agenda, le robot l'ajoute telle quelle ([Source]).
+     * `source` = true ouvre directement le second onglet (depuis les réglages).
+     */
+    fun signaler(e: MainActivity, source: Boolean = false) {
+        var modeSource = source
+        val zone = Briques.champ(e, "", "", lignes = 4)
+        val explication = Briques.texte(e, "", 15f)
+        fun peindre() {
+            zone.hint = if (modeSource) "Ex. : https://magny-les-hameaux.fr/espace-culture\n(une adresse par ligne)"
+                        else "Ex. : le bar à jeux d'Orsay fait une soirée jeux tous les vendredis"
+            explication.text = if (modeSource) "Colle l'adresse de la page où un lieu annonce ses spectacles ou son agenda. Dès la nuit suivante, le robot la lira chaque jour."
+                               else "Décris ce que tu as vu passer : le lieu, la ville, et si possible le jour. La nuit suivante, le robot l'ajoute et surveille ce lieu."
+        }
+        // Deux pastilles pour choisir
+        val choix = ChipGroup(e).apply { isSingleSelection = true; isSelectionRequired = true }
+        listOf("Une sortie ou un lieu" to false, "Un site à surveiller" to true).forEach { (nom, estSource) ->
+            choix.addView(Chip(e).apply {
+                text = nom
+                isCheckable = true
+                isCheckedIconVisible = false
+                isChecked = estSource == modeSource
+                chipBackgroundColor = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                    intArrayOf(Briques.couleur(e, R.color.accent), Briques.couleur(e, R.color.track)))
+                setTextColor(ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                    intArrayOf(Briques.couleur(e, R.color.onAccent), Briques.couleur(e, R.color.text))))
+                setOnCheckedChangeListener { _, coche -> if (coche) { modeSource = estSource; peindre() } }
+            })
+        }
+        peindre()
         val boite = Briques.colonne(e).apply {
-            addView(Briques.texte(e, "Décris ce que tu as vu passer : le lieu, la ville, et si possible le jour. La nuit suivante, le robot l'ajoute et surveille ce lieu.", 15f))
+            addView(choix)
+            addView(explication.apply { setPadding(0, Briques.dp(e, 8), 0, 0) })
             addView(Briques.champAvecMicro(e, zone, "Qu'est-ce que la veille a raté ?"))
             addView(Briques.texte(e, "L'envoi passe par GitHub : la page s'ouvre déjà remplie, il reste à toucher le bouton vert d'envoi.", 13f, margeHaut = 10))
         }
-        Briques.feuille(e, "J'ai vu passer quelque chose", boite, "Envoyer") {
+        Briques.feuille(e, "Aider la veille", boite, "Envoyer") {
             val message = zone.text.toString().trim()
+            // Une adresse collée dans le mauvais onglet part quand même comme source
+            val estSource = modeSource || Regex("^https?://\\S+$").matches(message)
             if (message.isNotEmpty()) {
-                // Le robot reconnaît les signalements à leur titre qui commence par [Oubli]
+                // Le robot reconnaît les demandes à leur titre : [Oubli] ou [Source]
                 val adresse = Uri.parse("https://github.com/${Reseau.DEPOT}/issues/new").buildUpon()
-                    .appendQueryParameter("title", "[Oubli] " + message.take(70))
+                    .appendQueryParameter("title", (if (estSource) "[Source] " else "[Oubli] ") + message.lines().first().take(70))
                     .appendQueryParameter("body", message)
                     .build()
                 e.ouvrir(adresse.toString())

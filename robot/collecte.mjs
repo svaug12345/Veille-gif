@@ -491,17 +491,53 @@ async function github(chemin, options = {}) {
 /** Transforme un nom en identifiant simple : "Le Pub d'Orsay" → "le-pub-d-orsay". */
 export const enIdentifiant = (nom) => normaliser(nom).replace(/ /g, "-").slice(0, 40) || "lieu";
 
+/**
+ * [Source] : Sébastien colle l'adresse d'une page d'agenda. Pas besoin de l'IA : on lit la page pour
+ * trouver son nom (balise <title>) et on l'ajoute aux sources lues chaque nuit.
+ */
+async function ajouterSourcesDemandees(ticket, sources, aujourdhui) {
+  const adresses = [...new Set(`${ticket.title}\n${ticket.body ?? ""}`.match(/https?:\/\/[^\s<>"')]+/g) ?? [])];
+  const lignes = [];
+  for (const url of adresses) {
+    if (sources.some((s) => s.url === url)) { lignes.push(`✔ Déjà surveillée : ${url}`); continue; }
+    let nom = new URL(url).hostname.replace(/^www\./, "");
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0 (compatible; VeilleGif/1.0)" } });
+      const titre = /<title[^>]*>([^<]{3,120})<\/title>/i.exec(await r.text())?.[1];
+      // « Espace culture - Ville de Magny-les-Hameaux » → on garde le titre entier, nettoyé
+      if (titre) nom = titre.replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;/g, "'").replace(/\s+/g, " ").trim();
+      if (!r.ok) lignes.push(`⚠️ La page répond ${r.status} : je l'ajoute quand même, à vérifier.`);
+    } catch { lignes.push(`⚠️ Page injoignable pour l'instant (${url}) : je l'ajoute quand même.`); }
+    let id = enIdentifiant(nom);
+    while (sources.some((s) => s.id === id)) id += "-2";
+    sources.push({ id, nom, type: "page", url, ajoutePar: "demande", ajouteLe: aujourdhui });
+    lignes.push(`➕ Nouvelle source lue chaque nuit : **${nom}** (${url})`);
+  }
+  if (!adresses.length) lignes.push("⚠️ Je n'ai trouvé aucune adresse web (https://…) dans la demande.");
+  return lignes;
+}
+
 async function traiterSignalements(sources, manuels, aujourdhui) {
-  if (!JETON || !iaDisponible()) return "en attente (il faut la clé IA)";
+  if (!JETON) return "en attente (pas de jeton GitHub)";
   const proprietaire = DEPOT.split("/")[0].toLowerCase();
   const tickets = (await github("/issues?state=open&per_page=50")).filter((t) =>
-    !t.pull_request && /^\[oubli\]/i.test(t.title)
+    !t.pull_request && /^\[(oubli|source)\]/i.test(t.title)
     // SÉCURITÉ : le dépôt est public, n'importe qui peut y ouvrir un ticket.
     // On n'écoute que les signalements du propriétaire du dépôt.
     && t.user?.login?.toLowerCase() === proprietaire);
 
   let traites = 0;
   for (const ticket of tickets) {
+    if (/^\[source\]/i.test(ticket.title)) {
+      try {
+        const lignes = await ajouterSourcesDemandees(ticket, sources, aujourdhui);
+        await github(`/issues/${ticket.number}/comments`, { method: "POST", body: JSON.stringify({ body: lignes.join("\n\n") }) });
+        await github(`/issues/${ticket.number}`, { method: "PATCH", body: JSON.stringify({ state: "closed" }) });
+        traites++;
+      } catch (e) { console.log(`  Demande de source #${ticket.number} non traitée : ${e.message}`); }
+      continue;
+    }
+    if (!iaDisponible()) continue;   // les [Oubli] ont besoin de l'IA pour être compris
     const texte = `${ticket.title.replace(/^\[oubli\]\s*/i, "")}\n${ticket.body ?? ""}`.trim().slice(0, 2000);
     try {
       const compris = await comprendreSignalement(texte, aujourdhui);
