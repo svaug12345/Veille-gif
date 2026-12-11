@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-11T02:49:20.287Z",
+ "maj": "2026-12-11T02:55:12.126Z",
  "jour": "2026-12-11",
  "ia": true,
  "nb": 679,
@@ -240,7 +240,7 @@
    "nom": "Ferme de Bel Ébat (Guyancourt)",
    "etat": "ok",
    "nb": 6,
-   "message": "page inchangée depuis la dernière lecture"
+   "message": "3924 caractères lus, 6 sorties trouvées par l'IA"
   },
   {
    "id": "theatre-longjumeau",
@@ -268,7 +268,14 @@
    "nom": "Ville de Janvry",
    "etat": "ok",
    "nb": 0,
-   "message": "6671 caractères lus, 11 sorties trouvées par l'IA"
+   "message": "page inchangée depuis la dernière lecture"
+  },
+  {
+   "id": "just-a-moment",
+   "nom": "Just a moment...",
+   "etat": "erreur",
+   "nb": 0,
+   "message": "HTTP 403"
   }
  ],
  "sorties": [
@@ -3690,7 +3697,7 @@
    "ageMin": null,
    "gratuit": null,
    "prix": null,
-   "resume": "Soirée jazz au restaurant La Batterie, le 12 décembre. Une ambiance musicale conviviale pour une sortie en fin de semaine.",
+   "resume": "Une soirée jazz à découvrir au restaurant de La Batterie, pour une ambiance musicale conviviale.",
    "url": "https://www.scenes2guyancourt.fr/agenda/jazzclub-au-restaurant-5/",
    "pageAgenda": false,
    "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2024/09/SITES-WEB-24251-480x252.png",
@@ -11260,6 +11267,33 @@
    "rerMin": 6
   },
   {
+   "titre": "Trajectoire(s)",
+   "debut": "2027-01-08",
+   "fin": "2027-01-08",
+   "heure": null,
+   "lieu": "Ferme de Bel Ébat",
+   "adresse": null,
+   "ville": "Guyancourt",
+   "lat": 48.771,
+   "lon": 2.073,
+   "categorie": "autre",
+   "public": "tous",
+   "ageMin": null,
+   "gratuit": null,
+   "prix": null,
+   "resume": "Une proposition à la Ferme de Bel Ébat, à découvrir à partir du 8 janvier 2027.",
+   "url": "https://www.scenes2guyancourt.fr/agenda/trajectoires/",
+   "pageAgenda": false,
+   "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/Copie-de-PAGES-AGENDA1-480x252.jpg",
+   "autresDates": null,
+   "source": "bel-ebat",
+   "sourceNom": "Ferme de Bel Ébat (Guyancourt)",
+   "classeParIa": true,
+   "id": "d81dbb9164a3",
+   "voitureMin": 20,
+   "rerMin": null
+  },
+  {
    "titre": "L'écho du local",
    "debut": "2027-01-08",
    "fin": "2027-01-08",
@@ -11274,7 +11308,7 @@
    "ageMin": null,
    "gratuit": null,
    "prix": null,
-   "resume": "Concert tous styles à la salle de concerts de La Batterie, le 8 janvier 2027. Une soirée de musiques locales à découvrir.",
+   "resume": "Un concert tous styles mettant en avant la scène locale, à la salle de concerts de La Batterie.",
    "url": "https://www.scenes2guyancourt.fr/agenda/lecho-du-local/",
    "pageAgenda": false,
    "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/05/PAGES-AGENDA-12-480x252.png",
@@ -11283,33 +11317,6 @@
    "sourceNom": "Ferme de Bel Ébat (Guyancourt)",
    "classeParIa": true,
    "id": "7222568e0cd7",
-   "voitureMin": 20,
-   "rerMin": null
-  },
-  {
-   "titre": "Trajectoire(s)",
-   "debut": "2027-01-08",
-   "fin": "2027-01-08",
-   "heure": null,
-   "lieu": "La Ferme de Bel Ébat",
-   "adresse": null,
-   "ville": "Guyancourt",
-   "lat": 48.771,
-   "lon": 2.073,
-   "categorie": "autre",
-   "public": "tous",
-   "ageMin": null,
-   "gratuit": null,
-   "prix": null,
-   "resume": "Événement programmé à la Ferme de Bel Ébat le 8 janvier 2027. L'agenda n'en précise pas davantage, consultez la fiche pour les détails.",
-   "url": "https://www.scenes2guyancourt.fr/agenda/trajectoires/",
-   "pageAgenda": false,
-   "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/Copie-de-PAGES-AGENDA1-480x252.jpg",
-   "autresDates": null,
-   "source": "bel-ebat",
-   "sourceNom": "Ferme de Bel Ébat (Guyancourt)",
-   "classeParIa": true,
-   "id": "d81dbb9164a3",
    "voitureMin": 20,
    "rerMin": null
   },

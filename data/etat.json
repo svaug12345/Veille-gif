@@ -18187,14 +18187,14 @@
    "v": 3
   },
   "bel-ebat": {
-   "empreinte": "410fee4cc7cbb83f",
+   "empreinte": "f013acc784c7e682",
    "sorties": [
     {
      "titre": "Les Coquettes",
      "debut": "2026-12-11",
      "fin": "2026-12-11",
      "heure": null,
-     "lieu": "La Ferme de Bel Ébat",
+     "lieu": "Ferme de Bel Ébat",
      "adresse": null,
      "ville": "Guyancourt",
      "categorie": "spectacle",
@@ -18202,7 +18202,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Spectacle d'humour à la Ferme de Bel Ébat, le 11 décembre. Une soirée de rires à partager en sortie à deux.",
+     "resume": "Un spectacle d'humour à la Ferme de Bel Ébat pour rire en bonne compagnie.",
      "url": "https://www.scenes2guyancourt.fr/agenda/les-coquettes-2/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/20261211_-LES-COQUETTES-%C2%A9-PaulPascot-480x252.jpg",
      "classeParIa": true
@@ -18220,7 +18220,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Soirée jazz au restaurant La Batterie, le 12 décembre. Une ambiance musicale conviviale pour une sortie en fin de semaine.",
+     "resume": "Une soirée jazz à découvrir au restaurant de La Batterie, pour une ambiance musicale conviviale.",
      "url": "https://www.scenes2guyancourt.fr/agenda/jazzclub-au-restaurant-5/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2024/09/SITES-WEB-24251-480x252.png",
      "classeParIa": true
@@ -18230,7 +18230,7 @@
      "debut": "2026-12-15",
      "fin": "2026-12-15",
      "heure": null,
-     "lieu": "La Ferme de Bel Ébat",
+     "lieu": "Ferme de Bel Ébat",
      "adresse": null,
      "ville": "Guyancourt",
      "categorie": "spectacle",
@@ -18238,7 +18238,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Humour musical à la Ferme de Bel Ébat, le 15 décembre. Un spectacle drôle et musical qui peut plaire aux grands comme aux petits.",
+     "resume": "Un spectacle d'humour musical à la Ferme de Bel Ébat, à partager en famille ou entre adultes.",
      "url": "https://www.scenes2guyancourt.fr/agenda/oum-pa-pa-opus-2/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/20261215_OUMPAPA-cFranck_HARSCOUET-480x252.jpg",
      "classeParIa": true
@@ -18256,9 +18256,27 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Concert reggae du groupe Danakil à la salle de concerts de La Batterie, le 17 décembre. Une soirée aux rythmes reggae à partager.",
+     "resume": "Le groupe de reggae Danakil en concert à la salle de concerts de La Batterie.",
      "url": "https://www.scenes2guyancourt.fr/agenda/danakil/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/05/PAGES-AGENDA-11-480x252.png",
+     "classeParIa": true
+    },
+    {
+     "titre": "Trajectoire(s)",
+     "debut": "2027-01-08",
+     "fin": "2027-01-08",
+     "heure": null,
+     "lieu": "Ferme de Bel Ébat",
+     "adresse": null,
+     "ville": "Guyancourt",
+     "categorie": "autre",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Une proposition à la Ferme de Bel Ébat, à découvrir à partir du 8 janvier 2027.",
+     "url": "https://www.scenes2guyancourt.fr/agenda/trajectoires/",
+     "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/Copie-de-PAGES-AGENDA1-480x252.jpg",
      "classeParIa": true
     },
     {
@@ -18274,27 +18292,9 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Concert tous styles à la salle de concerts de La Batterie, le 8 janvier 2027. Une soirée de musiques locales à découvrir.",
+     "resume": "Un concert tous styles mettant en avant la scène locale, à la salle de concerts de La Batterie.",
      "url": "https://www.scenes2guyancourt.fr/agenda/lecho-du-local/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/05/PAGES-AGENDA-12-480x252.png",
-     "classeParIa": true
-    },
-    {
-     "titre": "Trajectoire(s)",
-     "debut": "2027-01-08",
-     "fin": "2027-01-08",
-     "heure": null,
-     "lieu": "La Ferme de Bel Ébat",
-     "adresse": null,
-     "ville": "Guyancourt",
-     "categorie": "autre",
-     "public": "tous",
-     "ageMin": null,
-     "gratuit": null,
-     "prix": null,
-     "resume": "Événement programmé à la Ferme de Bel Ébat le 8 janvier 2027. L'agenda n'en précise pas davantage, consultez la fiche pour les détails.",
-     "url": "https://www.scenes2guyancourt.fr/agenda/trajectoires/",
-     "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/Copie-de-PAGES-AGENDA1-480x252.jpg",
      "classeParIa": true
     }
    ],
