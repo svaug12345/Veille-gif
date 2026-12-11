@@ -363,5 +363,33 @@
   "ajoutePar": "demande",
   "ajouteLe": "2026-12-11",
   "note": "Agenda départemental (dont la vallée de Chevreuse)."
+ },
+ {
+  "id": "ot-paris-saclay",
+  "nom": "Office de tourisme Destination Paris-Saclay (agenda)",
+  "type": "page",
+  "url": "https://www.destination-paris-saclay.com/fr/agenda/",
+  "ville": "Orsay",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11",
+  "note": "Office de tourisme local (27 communes dont Gif)."
+ },
+ {
+  "id": "parc-naturel-chevreuse",
+  "nom": "Parc naturel de la Haute Vallée de Chevreuse (agenda)",
+  "type": "page",
+  "url": "https://www.parc-naturel-chevreuse.fr/agenda",
+  "ville": "Chevreuse",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "ot-chevreuse",
+  "nom": "Office de tourisme de Chevreuse",
+  "type": "page",
+  "url": "https://www.chevreuse-tourisme.com/",
+  "ville": "Chevreuse",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-11"
  }
 ]
