@@ -115,13 +115,6 @@ enum class Periode(val titre: String) {
     ENVIES("♥ Ça nous tente"), // les sorties qui ont reçu un pouce levé
 }
 
-/** Les trois choix de public. */
-enum class Public(val titre: String) {
-    TOUS("Tout"),
-    FAMILLE("En famille"),
-    A_DEUX("À deux"),
-}
-
 /** Outils de dates, en français. */
 object Dates {
     private val FR = Locale.FRENCH

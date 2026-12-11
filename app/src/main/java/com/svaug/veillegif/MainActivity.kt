@@ -30,7 +30,7 @@ import java.time.ZoneId
  * De haut en bas :
  *   - le nom de l'appli et trois boutons ronds (✨ IA, signaler un oubli, réglages) ;
  *   - les rubriques en « pilules » (ce week-end / 7 jours / à réserver / Paris / ♥ ça nous tente) ;
- *   - le public (tout / en famille / à deux) et le bouton de filtre ;
+ *   - le bouton de filtre (sur la même ligne que les rubriques) ;
  *   - la liste : une grande carte « À l'affiche », puis les sorties rangées par jour.
  *
  * Un appui sur une carte ouvre sa fiche (grande image, résumé, pouces, agenda, partage).
@@ -43,7 +43,6 @@ class MainActivity : AppCompatActivity() {
     var veille: Veille? = null                // les données du robot (null tant qu'on n'a rien)
 
     private var periode = Periode.WEEKEND
-    private var publicChoisi = Public.TOUS
     private var dernierChargement = 0L        // heure du dernier téléchargement réussi (en millisecondes)
 
     /** Les sorties actuellement listées à l'écran : c'est ce que montre la carte. */
@@ -57,7 +56,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var vide: TextView
     private lateinit var liste: RecyclerView
     private lateinit var pilulesRubriques: Pilules
-    private lateinit var pilulesPublic: Pilules
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,19 +80,13 @@ class MainActivity : AppCompatActivity() {
         // Balayer une carte vers la gauche ou la droite la masque (voir Balayage.kt)
         Balayage.brancher(this, liste, adaptateur)
 
-        // ----- Rubriques et public : des pilules cliquables -----
+        // ----- Rubriques : des pilules cliquables -----
         pilulesRubriques = Pilules(findViewById(R.id.rubriques), plein = true) { position ->
             periode = rubriquesVisibles()[position]
             afficher()
             liste.scrollToPosition(0)
         }
-        pilulesPublic = Pilules(findViewById(R.id.publics), plein = false) { position ->
-            publicChoisi = Public.values()[position]
-            pilulesPublic.remplir(Public.values().map { it.titre }, position)   // repeint la pilule choisie
-            afficher()
-            liste.scrollToPosition(0)
-        }
-        pilulesPublic.remplir(Public.values().map { it.titre }, 0)
+        // (Le choix « Tout / En famille / À deux » a été retiré : la liste montre tout)
 
         // ----- Boutons -----
         texteFiltre.setOnClickListener { Dialogues.filtre(this) }
@@ -170,11 +162,6 @@ class MainActivity : AppCompatActivity() {
         return enVoiture || enRer
     }
 
-    private fun publicOk(s: Sortie) = when (publicChoisi) {
-        Public.TOUS -> true
-        Public.FAMILLE -> s.publicVise != "adultes"
-        Public.A_DEUX -> s.publicVise != "famille"
-    }
 
     /** Les filtres de la fenêtre « Filtrer », hors trajet : genres décochés, gratuit, complet. */
     private fun filtresOk(s: Sortie): Boolean {
@@ -225,7 +212,7 @@ class MainActivity : AppCompatActivity() {
                 Periode.PLUS_TARD -> !s.paris && trajetOk(s) && s.debut >= du
                 else -> !s.paris && trajetOk(s)
             }
-            dansLaRubrique && s.debut <= au && s.fin >= du && publicOk(s) && filtresOk(s)
+            dansLaRubrique && s.debut <= au && s.fin >= du && filtresOk(s)
                 && reglages.avis(s) != -1 && !dejaFinie(s, aujourdhui)
         }
 
@@ -273,8 +260,8 @@ class MainActivity : AppCompatActivity() {
 
         // 4. Le bouton de filtre : il rappelle les limites de trajet et le nombre d'autres filtres actifs
         val enPlus = reglages.filtresEnPlus()
-        val rer = if (reglages.rerMax > 0) "  🚆 ${reglages.rerMax}" else ""
-        texteFiltre.text = "🚗 ${reglages.voitureMax}$rer min" + (if (enPlus > 0) "  +$enPlus" else "") + "  ▾"
+        val rer = if (reglages.rerMax > 0) " 🚆${reglages.rerMax}′" else ""
+        texteFiltre.text = "🚗${reglages.voitureMax}′$rer" + (if (enPlus > 0) " +$enPlus" else "") + " ▾"   // ′ = minutes, version courte
 
         // 5. Le message quand il n'y a rien : il dit toujours quoi faire
         val nombre = lignes.count { it is Ligne.Carte }

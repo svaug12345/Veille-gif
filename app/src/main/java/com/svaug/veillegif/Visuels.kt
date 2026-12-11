@@ -66,7 +66,7 @@ object Visuels {
 }
 
 /**
- * La ligne d'infos pratiques d'une sortie : « En famille   🚗 20 min   🚆 32 min   Gratuit ».
+ * La ligne d'infos pratiques d'une sortie : « 🚗 20 min   🚆 32 min   Gratuit ».
  * C'est un seul texte, dont certains morceaux sont colorés (un « Spannable ») : il passe
  * tout seul à la ligne quand il est trop long, ce qu'une rangée de petites étiquettes ne ferait pas.
  */
@@ -86,10 +86,6 @@ fun infosPratiques(ctx: android.content.Context, s: Sortie): CharSequence {
     }
 
     if (s.complet) ajouter("Complet", R.color.alerte)
-    when (s.publicVise) {
-        "famille" -> ajouter("En famille", R.color.famille)
-        "adultes" -> ajouter("À deux", R.color.aDeux)
-    }
     s.voitureMin?.let { ajouter("🚗 $it min") }
     s.rerMin?.let { ajouter("🚆 $it min") }
     if (s.gratuit == true) ajouter("Gratuit", R.color.accent) else s.prix?.let { ajouter(it) }
