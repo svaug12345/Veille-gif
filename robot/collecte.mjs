@@ -607,7 +607,8 @@ async function traiterSignalements(sources, manuels, aujourdhui) {
       if (/^https?:\/\//.test(compris.url ?? "") && !sources.some((s) => s.url === compris.url)) {
         let id = enIdentifiant(compris.lieu);
         while (sources.some((s) => s.id === id)) id += "-2";
-        sources.push({ id, nom: compris.lieu, type: "page", url: compris.url, ville: (compris.ville ?? "").replace(/\s*\(.*\)\s*$/, "").trim() || null,   // « Janvry (Essonne, 91640) » → « Janvry » ajoutePar: "signalement", ajouteLe: aujourdhui });
+        // « Janvry (Essonne, 91640) » → « Janvry » : la ville doit être reconnue pour calculer le trajet
+        sources.push({ id, nom: compris.lieu, type: "page", url: compris.url, ville: (compris.ville ?? "").replace(/\s*\(.*\)\s*$/, "").trim() || null, ajoutePar: "signalement", ajouteLe: aujourdhui });
         lignes.push(`➕ Nouveau lieu surveillé chaque nuit : **${compris.lieu}** (${compris.url})`);
       } else if (!compris.url) {
         lignes.push("⚠️ Je n'ai pas trouvé de page web à surveiller pour ce lieu : je ne pourrai pas le relire tout seul.");
