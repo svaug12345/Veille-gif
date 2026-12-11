@@ -1048,8 +1048,26 @@
    "v": 3
   },
   "saint-remy": {
-   "empreinte": "997a5bda1ab2f2a0",
+   "empreinte": "341d5b14eae09b03",
    "sorties": [
+    {
+     "titre": "Expo de l’Atelier photo de l’ARC 26",
+     "debut": "2026-12-12",
+     "fin": "2026-12-13",
+     "heure": "10:00",
+     "lieu": "Espace Jean Racine",
+     "adresse": "Rue Ditte",
+     "ville": "Saint-Rémy-lès-Chevreuse",
+     "categorie": "expo",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Les clichés de l’atelier photo de l’ARC Saint-Rémy-lès-Chevreuse sont exposés à l’Espace Jean Racine. Venez découvrir les talents locaux et les regards capturés.",
+     "url": "https://www.ville-st-remy-chevreuse.fr/evenement/expo-de-latelier-photo-de-larc-2-2-2-2/",
+     "image": null,
+     "classeParIa": true
+    },
     {
      "titre": "Visite de la maison littéraire de Victor Hugo à Bièvres",
      "debut": "2026-12-12",
@@ -1063,26 +1081,8 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Visite de l'ancien salon littéraire du château des Roches, où Victor Hugo fut souvent invité par Bertin l'Aîné.",
+     "resume": "Visite du château des Roches, ancien salon littéraire où Victor Hugo fut souvent invité. Une plongée dans l’histoire littéraire de la vallée.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/visite-de-la-maison-litteraire-de-victor-hugo-a-bievres/",
-     "image": null,
-     "classeParIa": true
-    },
-    {
-     "titre": "Expo de l'Atelier photo de l'ARC 26",
-     "debut": "2026-12-12",
-     "fin": "2026-12-13",
-     "heure": "10:00",
-     "lieu": "Espace Jean Racine",
-     "adresse": "Rue Ditte",
-     "ville": "Saint-Rémy-lès-Chevreuse",
-     "categorie": "expo",
-     "public": "tous",
-     "ageMin": null,
-     "gratuit": null,
-     "prix": null,
-     "resume": "Les clichés de l'atelier photo de l'ARC sont exposés au public de 10h à 18h : l'occasion de découvrir les talents et regards capturés par les participants.",
-     "url": "https://www.ville-st-remy-chevreuse.fr/evenement/expo-de-latelier-photo-de-larc-2-2-2-2/",
      "image": null,
      "classeParIa": true
     },
@@ -1099,7 +1099,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Le Rotary Club de Chevreuse invite au concert de l'ensemble Note et Bien, un après-midi musical ouvert à tous.",
+     "resume": "Le Rotary Club de Chevreuse invite au concert de l’ensemble Note et Bien à l’Espace Jean Racine.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/concert-note-et-bien-3/",
      "image": null,
      "classeParIa": true
@@ -1117,13 +1117,13 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Pièce de Frédéric Dubost : une chanteuse célèbre, trente ans de carrière, reçoit une jeune journaliste pour une interview qui va tourner au jeu de miroirs.",
+     "resume": "Une chanteuse célèbre, trente ans de carrière, reçoit une jeune journaliste pour une interview. Une pièce de Frédéric Dubost, mise en scène de Gilles Millot.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/sa-vie-dans-un-miroir/",
      "image": null,
      "classeParIa": true
     },
     {
-     "titre": "La tribu au cœur de l'Amour",
+     "titre": "La tribu au cœur de l’Amour",
      "debut": "2026-12-19",
      "fin": "2026-12-20",
      "heure": null,
@@ -1135,7 +1135,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Spectacle programmé les 19 et 20 décembre à l'Espace Jean Racine, à 15h le 20 et à 20h, selon les séances.",
+     "resume": "Spectacle à l’Espace Jean Racine les 19 et 20 décembre, avec des séances à 20h et à 15h.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/la-tribu-au-coeur-de-lamour/",
      "image": null,
      "classeParIa": true
@@ -1153,7 +1153,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Événement littéraire national organisé par le Centre national du livre, avec des animations autour de la lecture et un temps dédié au jeune public.",
+     "resume": "Les 11es Nuits de la lecture, organisées par le Centre national du livre, invitent le public à se réunir autour du livre du 20 au 24 janvier 2027.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/nuits-de-la-lecture-26/",
      "image": null,
      "classeParIa": true
@@ -1171,7 +1171,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Ciné-débat : cinq sages de la communauté Kogis descendent le Rhône, de sa source suisse jusqu'en Camargue, avec des scientifiques européens.",
+     "resume": "Ciné-débat : cinq sages de la communauté Kogis de Colombie parcourent le Rhône, de sa source à la Camargue, pour un dialogue sur la terre et l’urbanisation.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/cine-debat-lurbanisation-des-terres-agricoles-2-3/",
      "image": null,
      "classeParIa": true
@@ -1189,7 +1189,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Nouveau spectacle des Décaféinés : une vision percutante et drôle du monde actuel, entre Instagram, Netflix et nouvelles religions.",
+     "resume": "Le nouveau spectacle des Décaféinés livre une vision percutante du monde actuel, entre Instagram, Netflix et nos nouvelles religions. De l’humour grinçant.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/les-decafeines/",
      "image": null,
      "classeParIa": true
@@ -1207,7 +1207,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Visite d'un lieu scientifique et magique consacré à la lumière, avec des équipements étonnants et un atelier de bricolage et prototypage.",
+     "resume": "Un lieu scientifique magique à Orsay, avec des équipements étonnants et un atelier pour bricoler et prototyper. Visite guidée par l’équipe de Sciences ACO.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/visite-du-musee-de-la-lumiere-a-orsay/",
      "image": null,
      "classeParIa": true
@@ -1225,13 +1225,13 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Spectacle jeune public : Turlututu la tortue nage, plonge et refait surface au milieu d'une mer pleine de personnages drôles et attachants.",
+     "resume": "Turlututu la tortue nage, plonge et refait surface, entourée d’une étoile de mer, de poissons et d’une baleine. Un spectacle pour la petite enfance.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/turlututu-la-tortue/",
      "image": null,
      "classeParIa": true
     },
     {
-     "titre": "Atelier allaitement du 2 février 2027",
+     "titre": "Atelier allaitement",
      "debut": "2027-02-02",
      "fin": "2027-02-02",
      "heure": null,
@@ -1243,13 +1243,13 @@
      "ageMin": null,
      "gratuit": true,
      "prix": "Gratuit",
-     "resume": "Atelier gratuit du Relais Petite enfance animé par une puéricultrice consultante en lactation, destiné aux futurs parents.",
+     "resume": "Atelier gratuit du Relais Petite enfance animé par une infirmière puéricultrice, pour les futurs parents : conseils personnalisés et échanges sur l’allaitement.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/atelier-allaitement-du-17-mars-3-2/",
      "image": null,
      "classeParIa": true
     },
     {
-     "titre": "Ciné l'InterG – Élio",
+     "titre": "Ciné l’InterG – Élio",
      "debut": "2027-02-16",
      "fin": "2027-02-16",
      "heure": null,
@@ -1261,7 +1261,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Film d'animation Élio : depuis toujours l'humanité lève les yeux vers les étoiles, et cette fois l'univers a répondu.",
+     "resume": "Séance de ciné à l’InterG avec Élio, film d’animation de 1h39 : depuis toujours l’humanité lève les yeux vers les étoiles, et cette fois l’univers a répondu.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/cine-linterg-tous-en-scene-2/",
      "image": null,
      "classeParIa": true
@@ -1279,7 +1279,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Comédie policière : en 1893, Jules Verne et Arthur Conan Doyle défient le crime pour sauver un frère, alors que Conan Doyle prépare la fin de Sherlock Holmes.",
+     "resume": "Comédie policière de 1893 : Jules Verne et Arthur Conan Doyle défient le crime, quand Doyle prépare l’assassinat de Sherlock Holmes et qu’une jeune femme sollicite son aide.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/les-aventuriers-de-minuit/",
      "image": null,
      "classeParIa": true
@@ -1297,7 +1297,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Conférence-débat sur la façon dont le patrimoine et le revenu du travail creusent les inégalités et interrogent la cohésion sociale.",
+     "resume": "Conférence-débat sur la concurrence entre ceux qui vivent de leur travail et les héritiers qui font fructifier leur patrimoine, et ses effets sur la cohésion sociale.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/creusement-des-inegalites-et-cohesion-sociale/",
      "image": null,
      "classeParIa": true
@@ -1315,7 +1315,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Humour : Amaia embarque le public dans un road trip familial des années 90 sur les routes de la Pologne, comme un Little Miss Sunshine.",
+     "resume": "Humour : Amaia embarque le public dans un road trip familial déjanté dans les années 90 sur les routes de la Pologne, façon Little Miss Sunshine.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/tel-un-phenix-amaia/",
      "image": null,
      "classeParIa": true
@@ -1333,7 +1333,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Théâtre robotique : Loomie grandit dans un refuge technologique veillé par une intelligence artificielle, jusqu'au jour où un souffle de liberté l'appelle.",
+     "resume": "Théâtre robotique : Loomie grandit dans un refuge technologique veillé par une intelligence artificielle, jusqu’à ce qu’un souffle de liberté l’appelle.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/loomie/",
      "image": null,
      "classeParIa": true
@@ -1351,7 +1351,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Concert-récit tiré de Jules Verne : le Professeur Lidenbrock raconte ses aventures au cœur de la Terre, entre forêt de champignons, dinosaures et monstres marins.",
+     "resume": "Concert-récit tiré du roman de Jules Verne : le Professeur Lidenbrock raconte sa descente au cœur de la Terre, entre forêt de champignons, dinosaures et monstres marins.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/voyage-au-centre-de-la-terre/",
      "image": null,
      "classeParIa": true
@@ -1369,13 +1369,13 @@
      "ageMin": null,
      "gratuit": true,
      "prix": "Gratuit",
-     "resume": "Atelier gratuit du Relais Petite enfance animé par une puéricultrice consultante en lactation, destiné aux futurs parents.",
+     "resume": "Atelier gratuit du Relais Petite enfance animé par une infirmière puéricultrice, pour les futurs parents : conseils personnalisés et échanges sur l’allaitement.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/atelier-allaitement-du-20-avril/",
      "image": null,
      "classeParIa": true
     },
     {
-     "titre": "Y'a de la joie ! Michaël Hirsch",
+     "titre": "Y’a de la joie ! Michaël Hirsch",
      "debut": "2027-04-24",
      "fin": "2027-04-24",
      "heure": null,
@@ -1387,7 +1387,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Humour : Michaël Hirsch raconte son défi d'un an pour apprendre la joie de vivre, entre succès et échecs.",
+     "resume": "Humour : un an pour apprendre la joie de vivre, un défi relevé par Michaël Hirsch, entre bonheur Instagram et réalité du quotidien.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/ya-de-la-joie-michael-hirsch/",
      "image": null,
      "classeParIa": true
@@ -1400,12 +1400,12 @@
      "lieu": null,
      "adresse": null,
      "ville": "Saint-Rémy-lès-Chevreuse",
-     "categorie": "conference",
+     "categorie": "autre",
      "public": "tous",
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Entretien littéraire et musical organisé par l'association LIRENVAL pendant le Salon du livre de la Vallée, sur le thème « Les métiers au fil du temps ».",
+     "resume": "Entretien littéraire et musical organisé par l’association LIRENVAL avec la ville, dans le cadre de la 27e édition du Salon du livre de la Vallée, sur le thème « Les métiers au fil du temps ».",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/entretien-litteraire-et-musical/",
      "image": null,
      "classeParIa": true
@@ -1423,7 +1423,7 @@
      "ageMin": null,
      "gratuit": true,
      "prix": "Gratuit",
-     "resume": "Atelier gratuit du Relais Petite enfance animé par une puéricultrice consultante en lactation, destiné aux futurs parents.",
+     "resume": "Atelier gratuit du Relais Petite enfance animé par une infirmière puéricultrice, pour les futurs parents : conseils personnalisés et échanges sur l’allaitement.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/atelier-allaitement-du-15-juin/",
      "image": null,
      "classeParIa": true
@@ -1441,7 +1441,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "La Ville célèbre la musique sous toutes ses formes à l'occasion de la Fête de la musique, le lundi 21 juin 2027.",
+     "resume": "Le lundi 21 juin 2027, la Ville célèbre la musique sous toutes ses formes à l’occasion de la Fête de la Musique.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/fete-de-la-musique-6-2/",
      "image": null,
      "classeParIa": true
@@ -1459,13 +1459,13 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Pour sa 24e édition, le festival Musirémy fait découvrir la richesse des orchestres d'harmonie, avec l'Orchestre de la Société Musicale dirigé par Sucen Liu.",
+     "resume": "Pour sa 24e édition, le festival Musirémy fait découvrir la richesse des orchestres d’harmonie, avec l’Orchestre de la Société Musicale dirigé par Sucen Liu.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/festival-musiremy-2027/",
      "image": null,
      "classeParIa": true
     },
     {
-     "titre": "Festival CavrosArts 2027",
+     "titre": "Festival CavrosArts",
      "debut": "2027-07-02",
      "fin": "2027-07-02",
      "heure": null,
@@ -1477,7 +1477,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Ouverture de la 5e édition : l'Ensemble La Ferté présente Rebel·lion·s, création qui fait dialoguer musique baroque, danse baroque et breakdance.",
+     "resume": "Ouverture de la 5e édition du festival : l’Ensemble La Ferté présente Rebel·lion·s, où musique baroque, danse baroque et breakdance dialoguent.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/festival-cavrosarts/",
      "image": null,
      "classeParIa": true
@@ -1495,7 +1495,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Spectacle immersif et participatif : au cours d'une déambulation, le public est invité à suivre un parcours qui interroge notre rapport à la mémoire et à l'avenir.",
+     "resume": "Spectacle immersif et participatif : au cours d’une déambulation, le public suit un parcours qui interroge notre rapport à la mémoire, au temps et à l’avenir.",
      "url": "https://www.ville-st-remy-chevreuse.fr/evenement/les-futurs-nostalgiques/",
      "image": null,
      "classeParIa": true
@@ -18187,7 +18187,7 @@
    "v": 3
   },
   "bel-ebat": {
-   "empreinte": "f013acc784c7e682",
+   "empreinte": "410fee4cc7cbb83f",
    "sorties": [
     {
      "titre": "Les Coquettes",
@@ -18198,11 +18198,11 @@
      "adresse": null,
      "ville": "Guyancourt",
      "categorie": "spectacle",
-     "public": "adultes",
+     "public": "tous",
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Un spectacle d'humour à la Ferme de Bel Ébat pour rire en bonne compagnie.",
+     "resume": "Un spectacle d'humour à la Ferme de Bel Ébat, ce jeudi 11 décembre.",
      "url": "https://www.scenes2guyancourt.fr/agenda/les-coquettes-2/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/20261211_-LES-COQUETTES-%C2%A9-PaulPascot-480x252.jpg",
      "classeParIa": true
@@ -18220,7 +18220,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Une soirée jazz à découvrir au restaurant de La Batterie, pour une ambiance musicale conviviale.",
+     "resume": "Une soirée jazz au restaurant de La Batterie, le samedi 12 décembre, pour une sortie en tête-à-tête ou entre adultes.",
      "url": "https://www.scenes2guyancourt.fr/agenda/jazzclub-au-restaurant-5/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2024/09/SITES-WEB-24251-480x252.png",
      "classeParIa": true
@@ -18238,7 +18238,7 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Un spectacle d'humour musical à la Ferme de Bel Ébat, à partager en famille ou entre adultes.",
+     "resume": "Un spectacle d'humour musical à la Ferme de Bel Ébat, le 15 décembre, pour rire et chanter en famille ou entre adultes.",
      "url": "https://www.scenes2guyancourt.fr/agenda/oum-pa-pa-opus-2/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/20261215_OUMPAPA-cFranck_HARSCOUET-480x252.jpg",
      "classeParIa": true
@@ -18256,27 +18256,9 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Le groupe de reggae Danakil en concert à la salle de concerts de La Batterie.",
+     "resume": "Le groupe de reggae Danakil en concert à La Batterie, salle de concerts, le 17 décembre.",
      "url": "https://www.scenes2guyancourt.fr/agenda/danakil/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/05/PAGES-AGENDA-11-480x252.png",
-     "classeParIa": true
-    },
-    {
-     "titre": "Trajectoire(s)",
-     "debut": "2027-01-08",
-     "fin": "2027-01-08",
-     "heure": null,
-     "lieu": "Ferme de Bel Ébat",
-     "adresse": null,
-     "ville": "Guyancourt",
-     "categorie": "autre",
-     "public": "tous",
-     "ageMin": null,
-     "gratuit": null,
-     "prix": null,
-     "resume": "Une proposition à la Ferme de Bel Ébat, à découvrir à partir du 8 janvier 2027.",
-     "url": "https://www.scenes2guyancourt.fr/agenda/trajectoires/",
-     "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/Copie-de-PAGES-AGENDA1-480x252.jpg",
      "classeParIa": true
     },
     {
@@ -18292,9 +18274,27 @@
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Un concert tous styles mettant en avant la scène locale, à la salle de concerts de La Batterie.",
+     "resume": "Un concert de musiques tous styles, mettant en avant les groupes locaux, à La Batterie, le 8 janvier 2027.",
      "url": "https://www.scenes2guyancourt.fr/agenda/lecho-du-local/",
      "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/05/PAGES-AGENDA-12-480x252.png",
+     "classeParIa": true
+    },
+    {
+     "titre": "Trajectoire(s)",
+     "debut": "2027-01-08",
+     "fin": "2027-01-08",
+     "heure": null,
+     "lieu": "Ferme de Bel Ébat",
+     "adresse": null,
+     "ville": "Guyancourt",
+     "categorie": "autre",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Un événement à la Ferme de Bel Ébat le 8 janvier 2027, dont la page ne détaille pas le contenu.",
+     "url": "https://www.scenes2guyancourt.fr/agenda/trajectoires/",
+     "image": "https://www.scenes2guyancourt.fr/wp-content/uploads/sites/5/2026/06/Copie-de-PAGES-AGENDA1-480x252.jpg",
      "classeParIa": true
     }
    ],
@@ -19804,23 +19804,582 @@
    "v": 3
   },
   "jds-gif-spectacles": {
-   "empreinte": "777439761727c6a9",
+   "empreinte": "a934bffd01bc4cdf",
+   "sorties": [],
+   "avecIa": true,
+   "v": 3
+  },
+  "theatre-sqy-spectacles": {
+   "empreinte": "6d4ee845711db85e",
+   "sorties": [],
+   "avecIa": true,
+   "v": 3
+  },
+  "mjc-tati-orsay": {
+   "empreinte": "58486aa94b2d1b3d",
    "sorties": [
     {
-     "titre": "D'Jal - en Pleine Conscience - Tournée",
+     "titre": "Programme cinéma 235",
+     "debut": "2026-11-25",
+     "fin": "2026-12-22",
+     "heure": null,
+     "lieu": null,
+     "adresse": null,
+     "ville": "Orsay",
+     "categorie": "cinema",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Le programme cinéma 235 de la MJC Jacques Tati court du 25 novembre au 22 décembre 2026, avec les films de la période à découvrir en famille ou entre amis.",
+     "url": "https://www.mjctati.fr/wp-content/uploads/2026/11/PROG_235.pdf",
+     "image": "https://www.mjctati.fr/wp-content/uploads/2026/11/banniere-site-PROG_235-scaled.jpg",
+     "classeParIa": true
+    }
+   ],
+   "avecIa": true,
+   "v": 3
+  },
+  "paul-b-massy": {
+   "empreinte": "1935776f270a4d21",
+   "sorties": [
+    {
+     "titre": "Kalika + MDNS",
      "debut": "2026-12-12",
      "fin": "2026-12-12",
      "heure": null,
-     "lieu": "Les Arènes",
+     "lieu": "Paul B",
      "adresse": null,
-     "ville": "Évry",
-     "categorie": "spectacle",
+     "ville": "Massy",
+     "categorie": "concert",
      "public": "adultes",
      "ageMin": null,
      "gratuit": null,
      "prix": null,
-     "resume": "Spectacle d'humour de D'Jal, « en Pleine Conscience », en tournée aux Arènes d'Évry le 12 décembre 2026. Hors Gif, à voir en sortie à deux.",
-     "url": "https://www.jds.fr/paris/spectacles/humour/d-jal-en-pleine-conscience-tournee-1232086_A",
+     "resume": "Concert pop et new wave punk avec Kalika et MDNS au Paul B.",
+     "url": "https://paul-b.fr/evenements/kalika-2/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Apéro-fanfare avec Paul Brass & invités",
+     "debut": "2026-12-15",
+     "fin": "2026-12-15",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Apéro-fanfare avec Paul Brass et invités, un moment festif en musique au Paul B.",
+     "url": "https://paul-b.fr/evenements/apero-fanfare-2/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Henri Texier Essential Quartet",
+     "debut": "2027-01-07",
+     "fin": "2027-01-07",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de jazz du Henri Texier Essential Quartet au Paul B.",
+     "url": "https://paul-b.fr/evenements/henri-texier-quartet/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Birds on a Wire + Courant d'air",
+     "debut": "2027-01-12",
+     "fin": "2027-01-12",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Chansons aventureuses de Birds on a Wire, en première partie de Courant d'air, au Paul B.",
+     "url": "https://paul-b.fr/evenements/birds-on-a-wire/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Birds on a Wire + Moera June",
+     "debut": "2027-01-13",
+     "fin": "2027-01-13",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Chansons aventureuses de Birds on a Wire, en première partie de Moera June, au Paul B.",
+     "url": "https://paul-b.fr/evenements/birds-on-a-wire-2/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Pelouse Extended",
+     "debut": "2027-01-23",
+     "fin": "2027-01-23",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de chanson augmentée, Pelouse Extended, au Paul B.",
+     "url": "https://paul-b.fr/evenements/pelouse-extended/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Les apéros-sensibles : DeLaurentis",
+     "debut": "2027-01-26",
+     "fin": "2027-01-26",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Apéro-concert DeLaurentis, dans le format des apéros-sensibles du Paul B.",
+     "url": "https://paul-b.fr/evenements/les-aperos-sensibles-delaurentis/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Poney Club #29 - avec Sophie de bleu + Nora Aurée + Jack Lena",
+     "debut": "2027-01-30",
+     "fin": "2027-01-30",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Soirée scène émergente du Poney Club #29 avec Sophie de bleu, Nora Aurée et Jack Lena.",
+     "url": "https://paul-b.fr/evenements/poney-club-29-avec-sophie-de-bleu-nora-auree-jack-lena/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Chassol feat. Ala.Ni",
+     "debut": "2027-02-04",
+     "fin": "2027-02-04",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de jazz imagé de Chassol feat. Ala.Ni au Paul B.",
+     "url": "https://paul-b.fr/evenements/chassol-feat-ala-ni/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Lucas Santtana",
+     "debut": "2027-02-25",
+     "fin": "2027-02-25",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de chansons tropicales de Lucas Santtana au Paul B.",
+     "url": "https://paul-b.fr/evenements/lucas-santtana-3/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Ethno France 2027",
+     "debut": "2027-02-27",
+     "fin": "2027-02-27",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Orchestre éphémère de musiques du monde, Ethno France 2027, au Paul B.",
+     "url": "https://paul-b.fr/evenements/ethno-france-2027/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Zélie + nuit noire",
+     "debut": "2027-03-04",
+     "fin": "2027-03-04",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de chanson pop de Zélie, suivi d'une nuit noire, au Paul B.",
+     "url": "https://paul-b.fr/evenements/zelie/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "daoud",
+     "debut": "2027-03-05",
+     "fin": "2027-03-05",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de jazz groove de daoud au Paul B.",
+     "url": "https://paul-b.fr/evenements/daoud/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Vinyl & Chillin' #11",
+     "debut": "2027-03-06",
+     "fin": "2027-03-06",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "brocante",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Bourse aux vinyles Vinyl & Chillin' #11 au Paul B.",
+     "url": "https://paul-b.fr/evenements/vinyl-chillin-11/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Les apéros-savants : « Instruments rares et originaux dans les musiques d'aujourd'hui »",
+     "debut": "2027-03-09",
+     "fin": "2027-03-09",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "conference",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Apéro-savant par Ignatus sur les instruments rares et originaux dans les musiques d'aujourd'hui.",
+     "url": "https://paul-b.fr/evenements/les-aperos-savants-instruments-rares-et-originaux-dans-les-musiques-daujourdhui/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Sona Jobarteh",
+     "debut": "2027-03-11",
+     "fin": "2027-03-11",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de kora maestra de Sona Jobarteh au Paul B.",
+     "url": "https://paul-b.fr/evenements/sona-jobarteh/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Colin James",
+     "debut": "2027-03-17",
+     "fin": "2027-03-17",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert blues rock swing de Colin James au Paul B.",
+     "url": "https://paul-b.fr/evenements/colin-james/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Jessie Lee & The Alchemists",
+     "debut": "2027-03-17",
+     "fin": "2027-03-17",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de blues rock de Jessie Lee & The Alchemists au Paul B.",
+     "url": "https://paul-b.fr/evenements/jessie-lee-the-alchemists/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Dear Jason, Dear Andrew",
+     "debut": "2027-03-24",
+     "fin": "2027-03-24",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "spectacle",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Pièce de théâtre Dear Jason, Dear Andrew au Paul B.",
+     "url": "https://paul-b.fr/evenements/dear-jason-dear-andrew/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Changeline",
+     "debut": "2027-03-25",
+     "fin": "2027-03-25",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert dark pop et rap de Changeline au Paul B.",
+     "url": "https://paul-b.fr/evenements/changeline/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Nina Attal + Lowland Brothers",
+     "debut": "2027-03-30",
+     "fin": "2027-03-30",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert blues rock soul de Nina Attal avec Lowland Brothers au Paul B.",
+     "url": "https://paul-b.fr/evenements/nina-attal-zac-schulze-gang/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Arthur H + Roxane Sigaux",
+     "debut": "2027-04-22",
+     "fin": "2027-04-22",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de chanson d'Arthur H, avec Roxane Sigaux en première partie, au Paul B.",
+     "url": "https://paul-b.fr/evenements/arthur-h-2/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Robinson Khoury « Aria »",
+     "debut": "2027-04-23",
+     "fin": "2027-04-23",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de jazz « Aria » de Robinson Khoury au Paul B.",
+     "url": "https://paul-b.fr/evenements/robinson-khoury-aria/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Teknibal : La Ciguë + Cocanha + Inizi & Cie Enezeg",
+     "debut": "2027-04-24",
+     "fin": "2027-04-24",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Danses et musiques traditionnelles du futur avec La Ciguë, Cocanha et Inizi & Cie Enezeg au Paul B.",
+     "url": "https://paul-b.fr/evenements/teknibal-la-cigue-cocanha-inizi-cie-enezeg/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Apéro-Boum",
+     "debut": "2027-04-30",
+     "fin": "2027-04-30",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "fete",
+     "public": "tous",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Apéro-boum inclusive au Paul B, une soirée festive ouverte à tous.",
+     "url": "https://paul-b.fr/evenements/apero-boum/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Orchestre National de Jazz « With Carla »",
+     "debut": "2027-05-04",
+     "fin": "2027-05-04",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert de jazz de l'Orchestre National de Jazz, « With Carla », au Paul B.",
+     "url": "https://paul-b.fr/evenements/orchestre-national-de-jazz-with-carla/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Les apéros-sensibles : Harpā",
+     "debut": "2027-05-11",
+     "fin": "2027-05-11",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Apéro-concert Harpā dans le format des apéros-sensibles du Paul B.",
+     "url": "https://paul-b.fr/evenements/les-aperos-sensibles-harpa/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Clinton Fearon",
+     "debut": "2027-05-12",
+     "fin": "2027-05-12",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert reggae de Clinton Fearon au Paul B.",
+     "url": "https://paul-b.fr/evenements/clinton-fearon/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Electro Deluxe",
+     "debut": "2027-05-13",
+     "fin": "2027-05-13",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert groove de Electro Deluxe au Paul B.",
+     "url": "https://paul-b.fr/evenements/electro-deluxe/",
+     "image": null,
+     "classeParIa": true
+    },
+    {
+     "titre": "Jay-Jay Johanson + Eya Patterns",
+     "debut": "2027-05-20",
+     "fin": "2027-05-20",
+     "heure": null,
+     "lieu": "Paul B",
+     "adresse": null,
+     "ville": "Massy",
+     "categorie": "concert",
+     "public": "adultes",
+     "ageMin": null,
+     "gratuit": null,
+     "prix": null,
+     "resume": "Concert folk et trip hop de Jay-Jay Johanson avec Eya Patterns au Paul B.",
+     "url": "https://paul-b.fr/evenements/jay-jay-johanson/",
      "image": null,
      "classeParIa": true
     }
@@ -21408,27 +21967,7 @@
    "c": "concert",
    "g": true
   },
-  "7c6a1b0a580f": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
   "a6510cfe9849": {
-   "p": "famille",
-   "c": "spectacle",
-   "g": true
-  },
-  "4acf7a45b4df": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "9c0ebec95ee6": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "dae0fc82d1dc": {
    "p": "famille",
    "c": "spectacle",
    "g": true
@@ -21438,11 +21977,6 @@
    "c": "concert",
    "g": true
   },
-  "2c96d47ac26d": {
-   "p": "famille",
-   "c": "spectacle",
-   "g": true
-  },
   "a4606687a156": {
    "p": "tous",
    "c": "concert",
@@ -21450,11 +21984,6 @@
   },
   "59151f69672d": {
    "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "7713c4589bc3": {
-   "p": "tous",
    "c": "concert",
    "g": true
   },
@@ -21483,18 +22012,8 @@
    "c": "spectacle",
    "g": true
   },
-  "10dc87a4b356": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
   "d919db85f8bf": {
    "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "29504266748b": {
-   "p": "tous",
    "c": "concert",
    "g": true
   },
@@ -21526,161 +22045,6 @@
   "2768067e99a9": {
    "p": "tous",
    "c": "autre",
-   "g": true
-  },
-  "d1228d59ac24": {
-   "p": "tous",
-   "c": "marche",
-   "g": true
-  },
-  "238bb8a3d1f2": {
-   "p": "famille",
-   "c": "spectacle",
-   "g": true
-  },
-  "72c6702280a1": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "215cfd1082ff": {
-   "p": "adultes",
-   "c": "conference",
-   "g": true
-  },
-  "1a7c62868008": {
-   "p": "tous",
-   "c": "nature",
-   "g": true
-  },
-  "9afc724b91db": {
-   "p": "adultes",
-   "c": "conference",
-   "g": true
-  },
-  "f14e61adaf44": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "cee70963afeb": {
-   "p": "adultes",
-   "c": "conference",
-   "g": true
-  },
-  "4aa18c394fc6": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "f46e60a688aa": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "ec86cad77552": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "c017ad4f556a": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "93c878ab8eee": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "d5f1803144b5": {
-   "p": "famille",
-   "c": "expo",
-   "g": true
-  },
-  "243eff4240bb": {
-   "p": "tous",
-   "c": "expo",
-   "g": true
-  },
-  "a0ca091b3b81": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "34a49339c0bd": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "a4aa502a48cf": {
-   "p": "famille",
-   "c": "expo",
-   "g": true
-  },
-  "36d6d19e47d8": {
-   "p": "famille",
-   "c": "spectacle",
-   "g": true
-  },
-  "cac69f366480": {
-   "p": "tous",
-   "c": "autre",
-   "g": true
-  },
-  "b21057223be2": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "b7856691422a": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "70e9b3093e11": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "d27d4217b16e": {
-   "p": "famille",
-   "c": "autre",
-   "g": true
-  },
-  "f0db75e869de": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "06c656a3013a": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "88ae002a3373": {
-   "p": "adultes",
-   "c": "expo",
-   "g": true
-  },
-  "7125155e01ee": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "3c7decb0f963": {
-   "p": "adultes",
-   "c": "conference",
-   "g": true
-  },
-  "a0017631c053": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "e1f79940a00d": {
-   "p": "tous",
-   "c": "spectacle",
    "g": true
   },
   "1eb9acb4c0d4": {
@@ -22459,9 +22823,6 @@
    "c": "concert",
    "g": true
   },
-  "09ade501ebe6": {
-   "g": false
-  },
   "6b975cc47c0a": {
    "p": "tous",
    "c": "concert",
@@ -22594,31 +22955,6 @@
    "g": true
   },
   "ec01c8afd247": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "22fff965924f": {
-   "p": "tous",
-   "c": "expo",
-   "g": true
-  },
-  "1809f6928cce": {
-   "p": "tous",
-   "c": "expo",
-   "g": true
-  },
-  "fbc70f889a19": {
-   "p": "tous",
-   "c": "expo",
-   "g": true
-  },
-  "7517ad6c719f": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "b3868e39e6b2": {
    "p": "tous",
    "c": "spectacle",
    "g": true
@@ -22906,12 +23242,9 @@
   "https://www.villebon-sur-yvette.fr/evenements/noel-a-la-mediatheque/": "https://www.villebon-sur-yvette.fr/app/uploads/2025/10/AdobeStock_968491953-scaled.jpeg",
   "https://www.ville-gif.fr/8-11973/agenda/fiche/concours-d-eloquence-a-pleine-voix-2027.htm": "https://www.ville-gif.fr/fileadmin/_processed_/7/8/csm_Banniere_concours_d_elequence_73a21f271b.jpg?&modified_at=1790341398&width=644",
   "https://www.alentoor.fr/chevreuse/agenda/5989032-expo-entre-les-mondes-a-chevreuse": "https://www.alentoor.fr/photos/classifieds/f7/6e/f76e0d676e10c9311c4e0b80a010c94c3b8ee4f1d27faf755b67254aed96d128-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6393529-zingarelli-romeo-et-juliette-opera-royal-de-versailles": "https://www.alentoor.fr/photos/classifieds/8e/dd/8edd11dd7d2d779b10c3e2ea869560d48cbff8b9bd4649b8b4255c47bee8542e-large.jpg",
   "https://www.saclay.fr/agenda/expo-photo-a-la-maison-de-sante-madeleine-bres/": "https://www.saclay.fr/wp-content/uploads/2026/12/Exposition-saclayvisions-dec-janv-2027.jpg",
   "https://www.theatresqy.org/saison/spectacle/laffaire-lexre-elle-expire.htm": "https://photo.theatresqy.org/media/s/958/95890/l_affaire_l_13_285_285r.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6439569-l-ame-de-la-parfumerie-francaise-voyage-au-coeur-de-l-elegance-et-du-savoir-faire": "https://www.alentoor.fr/photos/classifieds/84/c6/84c65c3ad3e371bdf2a807eac55b7fbb1e4879651b307a9d7e93e55eae976d45-large.jpg",
   "https://www.villebon-sur-yvette.fr/evenements/soiree-jeux-ados-10/": "https://www.villebon-sur-yvette.fr/app/uploads/2025/03/IMG_5247-scaled.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6393687-bach-oratorio-de-noel-chapelle-royale-versailles": "https://www.alentoor.fr/photos/classifieds/a8/4d/a84dae641da48552014bfe0665915e5f7b83a62cc1450974363820c815c09b58-large.jpg",
   "https://www.mairie-orsay.fr/agenda/concert-autour-du-jazz/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/clefs_orsay.png",
   "https://www.mairie-orsay.fr/agenda/concerts-symphoniques-2/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/cps_concertsympho.png",
   "https://www.ville-gif.fr/8-12655/agenda/fiche/marche-de-noel-2026.htm": "https://www.ville-gif.fr/fileadmin/_processed_/3/e/csm_2026MDN1600_ac00cba061.png?&modified_at=1795622262&width=572",
@@ -22954,7 +23287,6 @@
   "https://vide-greniers.org/evenement/1045370": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1049911/20261213": "https://vide-greniers.org/images/theme/1/app.png",
   "https://www.lesulis.fr/14-6003/sortir/agenda/fiche/cine-the-il-faut-bruler-maman.htm": "https://www.lesulis.fr/Files/0/8/csm_PHOTO_ILFAUTBRULERMAMAN_05fa1c5c32.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6488969-exposition-playmobil-il-etait-une-fois-les-chateaux": "https://www.alentoor.fr/photos/classifieds/43/ce/43ce905bd1537f3c1ec726eeb75ca3ed79ab4b58d5af36909eeac24305c95c86-large.jpg",
   "https://www.theatresqy.org/saison/spectacle/vincent-peirani-quintet-.htm": "https://photo.theatresqy.org/media/s/958/95894/vincent_peirani_quintet_living_being_iv_time_reflections_jazz_elisa_ramirez_1_285_285r.jpg",
   "https://www.offi.fr/theatre/londe-2876/lordre-des-choses-107486.html": "https://files.offi.fr/programmation/3316348/images/1000/f0ec80f55f04857d155586c75c4bba74.jpg",
   "https://www.ville-gif.fr/8-10947/agenda/fiche/alzheimer-cafe-memoire.htm": "https://www.ville-gif.fr/fileadmin/_processed_/d/6/csm_Alzheimer_1600_70e6ef17e9.jpg?&modified_at=1690896507&width=572",
@@ -22962,7 +23294,6 @@
   "https://www.villebon-sur-yvette.fr/evenements/tournoi-des-4-nations-trophee-georges-iltis-2/": "https://www.villebon-sur-yvette.fr/app/uploads/2026/10/KV-U18_4N_GENE_DEC_2026_YD_NO-PLAYERS_A3-v2-scaled.jpg",
   "https://www.ville-gif.fr/8-11039/agenda/fiche/espace-ligue-rencontres-patients-aidants.htm": "https://www.ville-gif.fr/fileadmin/_processed_/5/d/csm_Espace_ligue_cancer_1600_c465b690d5.jpg?&modified_at=1698236311&width=613",
   "https://www.mairie-orsay.fr/agenda/soiree-douverture-au-parc-boucher/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/super-show.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6446696-visite-commentee-de-l-exposition-le-costume-a-versailles-au-xviiie-siecle": "https://www.alentoor.fr/photos/classifieds/a8/f2/a8f2d9586b7bd813269bf08766354dc9a3570a6cf852dbdff353f0e5de589484-large.jpg",
   "https://www.villebon-sur-yvette.fr/evenements/concert-de-noel-du-conservatoire/": "https://www.villebon-sur-yvette.fr/app/uploads/2026/12/affiche-concert-art-du-temps-scaled.png",
   "https://www.mairie-orsay.fr/agenda/orsay-en-fetes-jour-1/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/actu-orsay-en-fetes.jpg",
   "https://www.mairie-orsay.fr/agenda/un-sapin-dans-les-annees-80/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/roue_de_la_fortune.jpg",
@@ -22970,41 +23301,28 @@
   "https://billetterie.opera-massy.com/selection/event/date?productId=10230029783803": "https://grs.assets.secutix.com/images/catalog/product/med/8600268f-66a5-4633-9dd2-aeb0429333e6.jpg",
   "https://www.mairie-orsay.fr/agenda/orsay-en-fetes-jour-2/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/actu-orsay-en-fetes.jpg",
   "https://www.villebon-sur-yvette.fr/evenements/robin-des-bois-la-legende-ou-presque/": "https://www.villebon-sur-yvette.fr/app/uploads/2026/11/SLIDESHOW-ROBIN-DES-BOIS.png",
-  "https://www.alentoor.fr/versailles/agenda/6390699-nash-bonchour-tournee": "https://www.alentoor.fr/photos/classifieds/da/6a/da6a9d046a87729a6c438d5d2d7364c47ac233b5ebd628e2b460a10f03ac585d-large.jpg",
   "https://www.mairie-orsay.fr/agenda/letrange-noel-dorsay/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/bal-de-la-vie.jpg",
   "https://www.alentoor.fr/longjumeau/agenda/5935918-la-legende-d-auria-tournee": "https://www.alentoor.fr/photos/classifieds/ce/50/ce506f593c97af2d271c07f2fbb6a9cc25911d03598ffa8881f9da60f5b3e74c-large.jpg",
   "https://www.mairie-orsay.fr/agenda/orsay-en-fetes-jour-3/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/actu-orsay-en-fetes.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6485517-visite-creative-noel-feerique-au-musee-lambinet": "https://www.alentoor.fr/photos/classifieds/77/94/77943dff975b24740c388161a035148a4ac97f4ea44f21941b776d38ec94b0c9-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6393521-vivaldi-gloria-chapelle-royale-versailles": "https://www.alentoor.fr/photos/classifieds/1c/b6/1cb6d7104191eb0597b38c07260eb78371357510f14adf7c8cfb7c1526b00e77-large.jpg",
   "https://www.lesulis.fr/14-6004/sortir/agenda/fiche/cine-gouter-le-pole-express.htm": "https://www.lesulis.fr/Files/0/4/csm_PHOTO_POLE_EXPRESS3_d1f65a55da.png",
-  "https://www.alentoor.fr/versailles/agenda/6393717-donizetti-la-fille-du-regiment-opera-royal-de-versailles": "https://www.alentoor.fr/photos/classifieds/22/a8/22a8044309133e97e768118d79b5f59a2ce7e9aece3604c6fac866cd46840dfc-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6519821-mais-ou-est-passe-le-professeur-dino": "https://www.alentoor.fr/photos/classifieds/ac/23/ac2362ac5eff8fbf8d55bad97eb3316e4d866cc7c549d6d1f867dad51ba1c6b7-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6485518-atelier-gouter-de-noel-au-musee": "https://www.alentoor.fr/photos/classifieds/3d/3b/3d3bb9d5cdd8900e481fb63d5e83f361ee1256e9b34f3257b214d22728762aeb-large.jpg",
   "https://www.saclay.fr/agenda/concert-du-nouvel-an-de-paris-saclay/": "https://www.saclay.fr/wp-content/uploads/2026/12/Concert-nouvel-an-27.jpg",
   "https://www.saclay.fr/agenda/reveillon-de-la-saint-sylvestre/": "https://www.saclay.fr/wp-content/uploads/2022/11/fond-nouvelan.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229945107026": "https://grs.assets.secutix.com/images/catalog/product/med/1f1634c9-6097-4edd-8f17-c634158cce54.jpg",
-  "https://www.alentoor.fr/velizy-villacoublay/agenda/6393023-abd-al-malik": "https://www.alentoor.fr/photos/classifieds/5e/4d/5e4d47e938badd289f76418f687ec33aceaf19576b9e622bbcab4b33a692d74e-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6393677-ballet-preljocaj-soulevement-opera-royal-de-versailles": "https://www.alentoor.fr/photos/classifieds/d3/2b/d32b36a0cd9e99fe2a39bbd45295ccc53febeaad9446df0af15e3e8d9ada37ba-large.jpg",
   "https://www.offi.fr/theatre/les-gemeaux-2384/photons-x-claire-lamothe-etats-de-nuit-107390.html": "https://files.offi.fr/programmation/3312318/images/1000/599f2cf5356b3d1d5cc32850a5cdac8e.jpg",
   "https://www.alentoor.fr/longjumeau/agenda/5901835-olivier-de-benoist-le-droit-au-bonheur-tournee": "https://www.alentoor.fr/photos/classifieds/63/10/631065a5ebf3659bd7f0a2639869dcd90e5d27c5b9c90d3c766696851e68b909-large.jpg",
   "https://www.villebon-sur-yvette.fr/evenements/les-amazones/": "https://www.villebon-sur-yvette.fr/app/uploads/2026/08/Les-Lucioles-Production-Spectacle-Les-amazones-Affiche.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890610": "https://grs.assets.secutix.com/images/catalog/product/med/801f194a-2807-44f8-8f18-646772241e4d.jpg",
   "https://www.alentoor.fr/la-ville-du-bois/agenda/6438390-dark-revenges-live-a-l-amik-ale": "https://www.alentoor.fr/photos/classifieds/fb/30/fb30dfad099f86aefdf9edea4a1ca43d74e07e35f7f6ee13427d1f565bc14df7-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6476524-tcgcon-versailles-salon-pokemon-et-one-piece": "https://www.alentoor.fr/photos/classifieds/fb/a1/fba1b280f0e852de7a5911c4c00bf9cba6d7f5c349dd28da83556e03ff0104b6-large.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890611": "https://grs.assets.secutix.com/images/catalog/product/med/7052c7e9-48e7-45c8-98ef-d81563021641.jpg",
   "https://www.offi.fr/theatre/les-gemeaux-2384/le-canard-sauvage-107391.html": "https://files.offi.fr/programmation/3312319/images/1000/2148bd06c5e97ce4d40787f05500b170.jpg",
   "https://www.alentoor.fr/buc-78/agenda/6392419-le-jeu-de-l-amour-et-du-hasard": "https://www.alentoor.fr/photos/classifieds/c8/8f/c88fb1a7ab0ddb9a536a7958620a2386b2a427e2734cf72ff821bc06ebf4dad4-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6521050-concert-w-a-mozart-et-m-haydn-par-le-ch-ur-de-chambre-de-versailles": "https://www.alentoor.fr/photos/classifieds/c3/0f/c30f3152771012b0e37111d78ebec94eace198d28f41cc363e58df719c7c63c3-large.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229870630451": "https://grs.assets.secutix.com/images/catalog/product/med/2d212f20-eb24-4f77-a766-dd0abc78e56f.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890636": "https://grs.assets.secutix.com/images/catalog/product/med/cc91c568-bb58-4977-9640-9bb44536fd1c.jpg",
   "https://www.alentoor.fr/orsay/agenda/6219991-le-jeu-de-l-amour-et-du-hasard": "https://www.alentoor.fr/photos/classifieds/55/d8/55d89e53bd0b58cad6181d285bef2f7901acbe20a3a7d70503552f12a1c2b191-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6485519-visite-degustation-art-et-vin-le-costume-a-versailles-au-xviiie-siecle": "https://www.alentoor.fr/photos/classifieds/80/be/80bea74cc010241018357325db3b134d7581fc5e747e78a21b9dd7938f997f29-large.jpg",
   "https://www.billetreduc.com/spectacle/c-est-decide-je-deviens-une-connasse-401727": "https://www.billetreduc.com/static/event/401727.jpeg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890613": "https://grs.assets.secutix.com/images/catalog/product/med/af2a25da-f2ed-4641-a994-af1b50932339.jpg",
-  "https://www.alentoor.fr/meudon/agenda/6487434-etat-s-de-nuit-s": "https://www.alentoor.fr/photos/classifieds/8e/5c/8e5c34591be01230579799bc73c5a0c37ab96cd5e622778bd8b2c89e28a9f5ed-large.jpg",
   "https://www.saclay.fr/agenda/que-dis-tu/": "https://www.saclay.fr/wp-content/uploads/2026/08/quedis-tu%C2%A9dites_donc.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229912831155": "https://grs.assets.secutix.com/images/catalog/product/med/c405ad8a-61a5-4cc0-a022-37e360233032.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6485533-conference-les-maisons-militaires-des-princes-freres-du-roi-1771-1792": "https://www.alentoor.fr/photos/classifieds/54/f5/54f58ca769f3c61a492e7df66cd59565e9e26cd59067dd1c419ae6eb7c42fda8-large.jpg",
   "https://www.offi.fr/theatre/londe-2876/lecole-des-femmes-107487.html": "https://files.offi.fr/programmation/3316350/images/1000/580602269f066f5cfb8388d0d42af105.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229912831156": "https://grs.assets.secutix.com/images/catalog/product/med/7fe0bd4b-cd45-47f5-93d3-dfcce95444f5.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890614": "https://grs.assets.secutix.com/images/catalog/product/med/b64ce3c0-88e0-40ce-8f85-e5ed487f4304.jpg",
@@ -23026,14 +23344,12 @@
   "https://www.alentoor.fr/orsay/agenda/6219994-pourquoi-les-gens-qui-sement-theatre-lepic-paris": "https://www.alentoor.fr/photos/classifieds/66/0b/660be567f1cffa3772a26678b13051fb51414901f3816eb09ca0c2c29c3293d0-large.jpg",
   "https://www.offi.fr/theatre/londe-2876/danemark-106344.html": "https://files.offi.fr/programmation/3316363/images/1000/03d00c9eb2bc8675cf5f2c82f74634a3.jpg",
   "https://www.saclay.fr/agenda/mon-cote-cote-wertheimer/": "https://www.saclay.fr/wp-content/uploads/2026/08/moncotewertheimer.jpg",
-  "https://www.alentoor.fr/massy-91/agenda/6431415-thomas-enhco": "https://www.alentoor.fr/photos/classifieds/e9/df/e9dfa065f8101dac47ab70003a2195bc7f3d9478abbc2374540cafa59f67272c-large.jpg",
   "https://www.offi.fr/concerts/les-gemeaux-2384/leon-phal-3312756.html": "https://files.offi.fr/lieu/2384/images/1000/48cd59f03d41a7574d9d504f95e4c564.png",
   "https://www.offi.fr/theatre/londe-2876/au-nom-des-arbres-107502.html": "https://files.offi.fr/programmation/3316365/images/1000/0ee194b7da81cb7c82c61add74abd634.jpg",
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890623": "https://grs.assets.secutix.com/images/catalog/product/med/69c143c7-554a-4e23-a02b-fd9680adab03.jpg",
   "https://vide-greniers.org/evenement/1051447/20261211": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/299628/20261211": "https://vide-greniers.org/images/theme/1/app.png",
   "https://www.alentoor.fr/montigny-le-bretonneux/agenda/6391265-le-roi-et-l-oiseau": "https://www.alentoor.fr/photos/classifieds/2c/30/2c302c030a137ddc10c1e3d003a6d7c29ca4016b51a2598ace58756194482931-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6411013-le-costume-a-versailles-au-xxiii-siecle-de-la-parure-a-la-loque": "https://www.alentoor.fr/photos/classifieds/f7/ef/f7efd4f4e8a2864155b96c7aab7f8dd200a9bf9fb3c4abafbc3c57cf87c51f63-large.jpg",
   "https://www.alentoor.fr/verrieres-le-buisson/agenda/6098625-alea-moretti-l-aventure-immersive-a-verrieres-le-buisson": "https://www.alentoor.fr/photos/classifieds/5d/4d/5d4de68ae0b7fd90e10c07a0dd7299e0d4cbf8f6cbe066ece5c29342183d3e7a-large.jpg",
   "https://www.mairie-orsay.fr/agenda/concerts-symphoniques/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/11/cps_concertsympho.png",
   "https://vide-greniers.org/evenement/1049373": "https://assets.agenda.org/photo/8/01a21d4f-7f4c-76dc-be44-254a1994102f.jpg",
@@ -23113,6 +23429,20 @@
   "https://www.ville-st-remy-chevreuse.fr/evenement/les-aventuriers-de-minuit/": "https://www.ville-st-remy-chevreuse.fr/wp-content/uploads/2026/09/Aventuriers_cStephane-Audran-752x497.jpg",
   "https://openagenda.com/scare/events/don-giovanni-opera-de-paris": null,
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229870630453": "https://grs.assets.secutix.com/images/catalog/product/med/b3a0301e-9acc-4754-a260-aed9c8c04006.jpg",
-  "https://www.jds.fr/paris/spectacles/humour/d-jal-en-pleine-conscience-tournee-1232086_A": "https://www.fnacspectacles.com/obj/mam/france/46/85/d-jal-tickets_313373_2619330_222x222.jpg"
+  "https://paul-b.fr/evenements/apero-fanfare-2/": "https://paul-b.fr/wp-content/uploads/2025/12/fanfare_BD-e1766081834458.png",
+  "https://paul-b.fr/evenements/les-aperos-sensibles-delaurentis/": "https://paul-b.fr/wp-content/uploads/2026/07/Design-sans-titre-1-6.png",
+  "https://paul-b.fr/evenements/poney-club-29-avec-sophie-de-bleu-nora-auree-jack-lena/": "https://paul-b.fr/wp-content/uploads/2025/12/elements_prog_web_BD.png",
+  "https://paul-b.fr/evenements/birds-on-a-wire/": "https://paul-b.fr/wp-content/uploads/2026/06/banniere-2.png",
+  "https://paul-b.fr/evenements/birds-on-a-wire-2/": "https://paul-b.fr/wp-content/uploads/2026/06/banniere-2.png",
+  "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890609": "https://grs.assets.secutix.com/images/catalog/product/med/5943da40-8230-42a6-b449-3ddd2f350330.jpg",
+  "https://paul-b.fr/evenements/zelie/": "https://paul-b.fr/wp-content/uploads/2026/07/Design-sans-titre-2-4.png",
+  "https://paul-b.fr/evenements/vinyl-chillin-11/": "https://paul-b.fr/wp-content/uploads/2025/07/elements_prog_web2_BD.png",
+  "https://paul-b.fr/evenements/ethno-france-2027/": "https://paul-b.fr/wp-content/uploads/2026/06/Design-sans-titre-3-3.png",
+  "https://paul-b.fr/evenements/les-aperos-savants-instruments-rares-et-originaux-dans-les-musiques-daujourdhui/": "https://paul-b.fr/wp-content/uploads/2025/07/Ignatus-portrait-mains1_copymariemonteiro2024_JPEG_BD.jpg",
+  "https://paul-b.fr/evenements/jessie-lee-the-alchemists/": "https://paul-b.fr/wp-content/uploads/2026/11/banniere.png",
+  "https://paul-b.fr/evenements/changeline/": "https://paul-b.fr/wp-content/uploads/2026/07/1.png",
+  "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890616": "https://grs.assets.secutix.com/images/catalog/product/med/fa1395f6-30f2-4800-bffb-cb8d98542510.jpg",
+  "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890624": "https://grs.assets.secutix.com/images/catalog/product/med/b10c56b9-2ac6-4de2-8633-9bf3be7ae417.jpg",
+  "https://billetterie.opera-massy.com/selection/event/date?productId=10229772890620": "https://grs.assets.secutix.com/images/catalog/product/med/01f8645d-7687-40d5-aea0-3988440bb839.jpg"
  }
 }
