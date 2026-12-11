@@ -314,13 +314,28 @@ $lignes"""
                 setPadding(0, Briques.dp(e, 10), 0, 0)
             })
             if (s.resume != null) addView(Briques.texte(e, s.resume, 15f, R.color.text, margeHaut = 14))
-            if (s.sourceNom.isNotEmpty()) addView(Briques.texte(e, "Repéré sur : ${s.sourceNom}", 12f, R.color.muted, margeHaut = 12))
+            // « Repéré sur » : touchable, il ouvre la page d'agenda où le robot a lu la sortie
+            if (s.sourceNom.isNotEmpty()) addView(Briques.texte(e, if (s.pageAgenda && !s.url.isNullOrBlank()) "Repéré sur : ${s.sourceNom}  ›" else "Repéré sur : ${s.sourceNom}", 12f, R.color.muted, margeHaut = 12).apply {
+                if (s.pageAgenda && !s.url.isNullOrBlank()) setOnClickListener { e.ouvrir(s.url) }
+            })
 
             // --- Les actions : la page de réservation, puis trois boutons ronds (pouces, partage)
             addView(View(e), LinearLayout.LayoutParams(1, Briques.dp(e, 18)))
             val ronds = LinearLayout(e).apply { gravity = android.view.Gravity.CENTER_VERTICAL }
             if (!s.url.isNullOrBlank()) {
-                ronds.addView(Briques.bouton(e, if (s.complet) "Voir (annoncé complet)" else "Voir et réserver", plein = true) { e.ouvrir(s.url) },
+                // Sans fiche propre, la page d'agenda (souvent d'une autre commune) ne parle pas de la sortie :
+                // on la cherche plutôt sur le web, avec son titre, son lieu et sa ville
+                val action: () -> Unit = if (s.pageAgenda) {
+                    { e.ouvrir("https://www.google.com/search?q=" + Uri.encode(listOfNotNull(s.titre, s.lieu, s.ville.ifBlank { null }).joinToString(" "))) }
+                } else {
+                    { e.ouvrir(s.url) }
+                }
+                val libelle = when {
+                    s.pageAgenda -> "Chercher sur le web"
+                    s.complet -> "Voir (annoncé complet)"
+                    else -> "Voir et réserver"
+                }
+                ronds.addView(Briques.bouton(e, libelle, plein = true, action = action),
                     LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Briques.dp(e, 6) })
             }
             if (r.actif(Reglages.F_POUCES)) {

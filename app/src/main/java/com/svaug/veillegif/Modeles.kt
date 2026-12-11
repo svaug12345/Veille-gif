@@ -35,6 +35,7 @@ data class Sortie(
     val image: String?,        // adresse de l'image de la sortie (affiche, photo), si la source en donne une
     val paris: Boolean,        // true = sortie de la rubrique « Paris »
     val complet: Boolean,      // true = la source annonce que c'est complet
+    val pageAgenda: Boolean,   // true = « url » est la page d'agenda générale, pas une fiche propre à la sortie
     val lat: Double?,          // position du lieu, pour la carte (null = inconnue)
     val lon: Double?,
 ) {
@@ -72,6 +73,7 @@ data class Sortie(
                 image = o.texte("image"),
                 paris = o.texte("zone") == "paris",
                 complet = o.optBoolean("complet", false),
+                pageAgenda = o.optBoolean("pageAgenda", false),
                 lat = if (o.isNull("lat")) null else o.optDouble("lat"),
                 lon = if (o.isNull("lon")) null else o.optDouble("lon"),
             )

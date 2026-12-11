@@ -108,6 +108,12 @@ export function nettoyer(brute, source, aujourdhui) {
     resume: brute.resume ? String(brute.resume).replace(/\s+/g, " ").trim().slice(0, 260) : null,
     // On n'accepte que de vraies adresses web (jamais de « javascript: » ou autre)
     url: /^https?:\/\//.test(brute.url ?? "") ? brute.url : source.url ?? null,
+    // true quand on n'a pas de page propre à la sortie : le lien mène seulement à l'agenda où on l'a lue
+    // (ex. l'expo du Val Fleury lue sur le site de Gometz). L'appli propose alors de la chercher sur le web.
+    // On ne le signale que si la sortie a lieu dans une AUTRE commune que celle de la page : la page de la MJC
+    // de Gif décrit bien ses propres spectacles, celle de Gometz ne dit presque rien du Val Fleury à Gif.
+    pageAgenda: (!/^https?:\/\//.test(brute.url ?? "") || brute.url === source.url)
+      && !!brute.ville && !!source.ville && normaliser(brute.ville) !== normaliser(source.ville),
     image: /^https?:\/\//.test(brute.image ?? "") ? brute.image : null,
     autresDates: Number.isInteger(brute.autresDates) && brute.autresDates > 0 ? brute.autresDates : null, // d'autres jours prévus plus tard
     source: source.id,
