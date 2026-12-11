@@ -127,18 +127,46 @@ export function nettoyer(brute, source, aujourdhui) {
  * On les reconnaît à « même titre + même jour de début » et on garde la fiche la plus complète,
  * complétée par les informations de l'autre.
  */
+/**
+ * Deux titres parlent-ils du même événement ?
+ * « Alea Moretti : l'aventure immersive » et « Alea Moretti : l'aventure immersive à Verrières-le-Buisson » : oui.
+ * On compare les mots (sans accents ni petits mots) : l'un contient l'autre, ou ils partagent 70 % de leurs mots.
+ */
+export function titresProches(a, b, ville = "") {
+  // Le nom de la ville ne compte pas : « Marché de Noël de Marcoussis » = « Marché de noël » à Marcoussis
+  const villes = new Set(normaliser(ville).split(" "));
+  const mots = (t) => new Set(normaliser(t).split(" ").filter((m) => m.length > 2 && !villes.has(m)));
+  // Des nombres différents désignent deux séances distinctes : « Atelier codage 8-11 ans » ≠ « 11-15 ans »
+  const nombres = (t) => (t.match(/\d+/g) ?? []).sort().join(",");
+  if (nombres(a) && nombres(b) && nombres(a) !== nombres(b)) return false;
+  const A = mots(a), B = mots(b);
+  if (!A.size || !B.size) return false;
+  const communs = [...A].filter((m) => B.has(m)).length;
+  const petit = Math.min(A.size, B.size);
+  // Tous les mots du titre court se retrouvent dans le long (3 mots au moins, pour ne pas confondre
+  // deux « Vide-greniers » différents), ou bien les deux titres se recouvrent à 70 %
+  return (communs === petit && petit >= 3) || communs / (A.size + B.size - communs) >= 0.7;
+}
+
+/**
+ * La même sortie peut arriver par plusieurs sources (deux pages Alentoor, la mairie et OpenAgenda…).
+ * Deux sorties sont des doublons si elles ont la même date de début, des titres proches,
+ * et la même ville ou la même page. On garde la plus complète, enrichie des champs de l'autre.
+ */
 export function dedoublonner(sorties) {
   const richesse = (s) => Object.values(s).filter((v) => v !== null && v !== "").length;
-  const parCle = new Map();
+  const parJour = new Map();          // regroupe par date de début : on ne compare que des sorties du même jour
   for (const s of sorties) {
-    const cle = `${normaliser(s.titre)}|${s.debut}`;
-    const deja = parCle.get(cle);
-    if (!deja) { parCle.set(cle, s); continue; }
+    const groupe = parJour.get(s.debut) ?? [];
+    const i = groupe.findIndex((d) => titresProches(d.titre, s.titre, s.ville ?? "")
+      && (normaliser(d.ville ?? "") === normaliser(s.ville ?? "") || (d.url && d.url === s.url)));
+    if (i < 0) { groupe.push(s); parJour.set(s.debut, groupe); continue; }
+    const deja = groupe[i];
     const [meilleure, autre] = richesse(s) > richesse(deja) ? [s, deja] : [deja, s];
     for (const [champ, valeur] of Object.entries(autre)) if (meilleure[champ] == null) meilleure[champ] = valeur;
-    parCle.set(cle, meilleure);
+    groupe[i] = meilleure;
   }
-  return [...parCle.values()];
+  return [...parJour.values()].flat();
 }
 
 // ============================================================================
@@ -435,23 +463,48 @@ async function retrouverCommunes(sorties, memoire) {
 // Images : la plupart des pages d'événement annoncent leur visuel (balise og:image)
 // ============================================================================
 
-/** Lit le visuel annoncé par une page web (og:image ou twitter:image), ou null. */
+/**
+ * Trouve le visuel d'une page d'événement, du plus fiable au moins fiable :
+ *   1. les balises de partage (og:image, twitter:image, image_src) ;
+ *   2. le champ "image" des données structurées (JSON-LD) ;
+ *   3. sinon la première vraie image du contenu (pas un logo, une icône ou un pictogramme).
+ *      Ex. lesulis.fr n'a pas de balise de partage, mais l'affiche est dans la page.
+ */
 export function imageDeLaPage(html, adresse) {
-  const m = /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)(?::url)?["'][^>]*content=["']([^"']+)["']/i.exec(html)
-    ?? /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i.exec(html);
-  if (!m) return null;
-  try {
-    const url = new URL(m[1].replace(/&amp;/g, "&"), adresse).href;
-    // Les logos de site ne sont pas des visuels de sortie
-    return /logo|favicon|default|placeholder/i.test(url) ? null : url;
-  } catch { return null; }
+  const absolue = (x) => { try { return new URL(x.replace(/&amp;/g, "&").trim(), adresse).href; } catch { return null; } };
+  const pasUnLogo = (u) => u && !/logo|favicon|default|placeholder|icon|picto|sprite|blank|pixel|avatar|\.svg(\?|$)|\.gif(\?|$)/i.test(u);
+
+  const meta = /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)(?::url|:src)?["'][^>]*content=["']([^"']+)["']/i.exec(html)
+    ?? /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i.exec(html)
+    ?? /<link[^>]+rel=["']image_src["'][^>]*href=["']([^"']+)["']/i.exec(html);
+  const parMeta = meta && absolue(meta[1]);
+  if (pasUnLogo(parMeta)) return parMeta;
+
+  const ld = /"image"\s*:\s*(?:\[\s*)?(?:\{[^}]*?"url"\s*:\s*)?"([^"]+\.(?:jpe?g|png|webp)[^"]*)"/i.exec(html);
+  const parLd = ld && absolue(ld[1].replace(/\\\//g, "/"));
+  if (pasUnLogo(parLd)) return parLd;
+
+  // Le contenu commence en général après <main>, <article> ou le titre <h1> : on saute l'en-tête du site
+  const debut = Math.max(0, ...["<main", "<article", "<h1"].map((b) => html.toLowerCase().indexOf(b)).filter((x) => x >= 0).slice(0, 1));
+  const corps = html.slice(debut);
+  for (const m of corps.matchAll(/<img\b[^>]*>/gi)) {
+    const balise = m[0];
+    const src = /\s(?:data-src|data-lazy-src|src)=["']([^"']+)["']/i.exec(balise)?.[1]
+      ?? /\ssrcset=["']([^"'\s,]+)/i.exec(balise)?.[1];
+    const largeur = Number(/\swidth=["']?(\d+)/i.exec(balise)?.[1] ?? 999);
+    const url = src && !src.startsWith("data:") && absolue(src);
+    if (pasUnLogo(url) && largeur >= 150 && /\.(jpe?g|png|webp)(\?|$)|\/(uploads?|medias?|images?|photos?|files?)\//i.test(url)) return url;
+  }
+  return null;
 }
 
 /** Complète les sorties sans image en lisant leur page (au plus 150 nouvelles pages par nuit, gardées en mémoire). */
 async function chercherImages(sorties, memoire) {
   const pagesSources = new Set(lireJson(F_SOURCES, []).map((x) => x.url));
   const sansImage = sorties.filter((s) => !s.image && s.url && !pagesSources.has(s.url));
-  const aLire = [...new Set(sansImage.map((s) => s.url))].filter((u) => !(u in memoire)).slice(0, 150);
+  // Version 2 de la recherche d'images : les pages restées sans image sont relues une fois
+  if (memoire._v !== 2) { for (const u of Object.keys(memoire)) if (memoire[u] === null) delete memoire[u]; memoire._v = 2; }
+  const aLire = [...new Set(sansImage.map((s) => s.url))].filter((u) => !(u in memoire)).slice(0, 200);
   let suivante = 0;
   await Promise.all([1, 2, 3, 4, 5, 6].map(async () => {
     while (suivante < aLire.length) {
@@ -465,7 +518,7 @@ async function chercherImages(sorties, memoire) {
   for (const s of sansImage) if (memoire[s.url]) s.image = memoire[s.url];
   // On oublie les pages des sorties passées
   const vivantes = new Set(sorties.map((s) => s.url));
-  for (const u of Object.keys(memoire)) if (!vivantes.has(u)) delete memoire[u];
+  for (const u of Object.keys(memoire)) if (u !== "_v" && !vivantes.has(u)) delete memoire[u];
   console.log(`  Images : ${aLire.length} page(s) lue(s), ${sansImage.filter((s) => s.image).length} visuel(s) trouvé(s)`);
 }
 

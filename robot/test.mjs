@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { ajouterTrajets, normaliser, trouverCommune, rerDepuisGif, voitureEstimee } from "./trajets.mjs";
 import { htmlEnTexte, evenementsJsonLd, empreinte } from "./texte.mjs";
 import { extraireJson } from "./ia.mjs";
-import { depuisParis, prochaineSeance, titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, lieuEtAdresse, imageDeLaPage, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
+import { depuisParis, prochaineSeance, titreEcarte, devinerPublic, nettoyer, dedoublonner, depuisOpenAgenda, devinerCategorie, titresProches, lieuEtAdresse, imageDeLaPage, occurrences, plusJours, jourSemaine, aujourdhuiParis, enIdentifiant } from "./collecte.mjs";
 import { prochainWeekEnd, selection, composer, aPortee } from "./mail.mjs";
 
 let n = 0;
@@ -168,6 +168,13 @@ test("filtres : marchés de la semaine écartés, marchés de Noël gardés", ()
   assert.equal(devinerCategorie(normaliser("Vide-greniers du printemps")), "brocante");
   assert.deepEqual(lieuEtAdresse("Rue de Limours", null), { lieu: null, adresse: "Rue de Limours" });
   assert.deepEqual(lieuEtAdresse("Théâtre de la Chouette", "2 rue de Limours"), { lieu: "Théâtre de la Chouette", adresse: "2 rue de Limours" });
+  assert.ok(titresProches("Alea Moretti : l'aventure immersive", "Alea Moretti : l'aventure immersive à Verrières-le-Buisson"));
+  assert.ok(!titresProches("Concert de Noël", "Marché de Noël"));
+  assert.ok(!titresProches("Atelier codage 8-11 ans", "Atelier codage 11-15 ans"));
+  assert.ok(titresProches("Marché de Noël de Marcoussis", "Marché de noël", "Marcoussis"));
+  assert.equal(dedoublonner([{ titre: "Alea Moretti : l'aventure immersive", debut: "2026-12-11", ville: "Verrières-le-Buisson" },
+    { titre: "Alea Moretti : l'aventure immersive à Verrières-le-Buisson", debut: "2026-12-11", ville: "Verrières-le-Buisson", image: "x.jpg" }]).length, 1);
+  assert.equal(imageDeLaPage('<header><img src="/logo.png"></header><main><h1>Fluo</h1><img src="/medias/affiche-fluo.jpg" alt=""></main>', "https://www.lesulis.fr/a/b.htm"), "https://www.lesulis.fr/medias/affiche-fluo.jpg");
   assert.equal(imageDeLaPage('<meta property="og:image" content="/img/affiche.jpg">', "https://ville.fr/agenda/x"), "https://ville.fr/img/affiche.jpg");
 });
 
