@@ -174,6 +174,7 @@ test("filtres : marchés de la semaine écartés, marchés de Noël gardés", ()
   assert.ok(titresProches("Marché de Noël de Marcoussis", "Marché de noël", "Marcoussis"));
   assert.equal(dedoublonner([{ titre: "Alea Moretti : l'aventure immersive", debut: "2026-12-11", ville: "Verrières-le-Buisson" },
     { titre: "Alea Moretti : l'aventure immersive à Verrières-le-Buisson", debut: "2026-12-11", ville: "Verrières-le-Buisson", image: "x.jpg" }]).length, 1);
+  assert.equal(imageDeLaPage('<meta property="og:image" content="https://magny-les-hameaux.fr/sites/default/files/image/2026-11/179.jpg">', "https://magny-les-hameaux.fr/agenda/x"), "https://magny-les-hameaux.fr/sites/default/files/image/2026-11/179.jpg");
   assert.equal(imageDeLaPage('<header><img src="/logo.png"></header><main><h1>Fluo</h1><img src="/medias/affiche-fluo.jpg" alt=""></main>', "https://www.lesulis.fr/a/b.htm"), "https://www.lesulis.fr/medias/affiche-fluo.jpg");
   assert.equal(imageDeLaPage('<meta property="og:image" content="/img/affiche.jpg">', "https://ville.fr/agenda/x"), "https://ville.fr/img/affiche.jpg");
 });

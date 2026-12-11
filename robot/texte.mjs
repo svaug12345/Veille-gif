@@ -35,6 +35,18 @@ export function htmlEnTexte(html, adresseDeBase) {
       if (/^(mailto|tel|javascript):/i.test(url)) return libelle;
       return `${libelle} (${url}) `;
     })
+    // 2 bis. Les images du contenu : <img src="/affiche.jpg">  →  [image : https://…/affiche.jpg]
+    //        L'IA peut ainsi rattacher chaque affiche à sa sortie (logos et icônes écartés)
+    .replace(/<img\b[^>]*>/gi, (balise) => {
+      const src = /\s(?:data-src|data-lazy-src|src)\s*=\s*["']([^"']+)["']/i.exec(balise)?.[1]
+        ?? /\ssrcset\s*=\s*["']([^"'\s,]+)/i.exec(balise)?.[1];
+      if (!src || src.startsWith("data:")) return " ";
+      let url = src;
+      try { url = new URL(src.replace(/&amp;/g, "&"), adresseDeBase).href; } catch { return " "; }
+      const fichier = url.split("?")[0].split("/").pop() ?? "";
+      if (/logo|favicon|icon|picto|sprite|blank|pixel|avatar|\.svg$|\.gif$/i.test(fichier)) return " ";
+      return ` [image : ${url}] `;
+    })
     // 3. Les fins de blocs deviennent des retours à la ligne
     .replace(/<\/(p|div|li|tr|h[1-6]|article|section|time|span)>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")

@@ -27,7 +27,7 @@ const F_MANUELS = RACINE + "data/manuels.json";    // ce que Sébastien a signal
 // ----- Réglages -----
 const JOURS_A_VENIR = 120;       // on ne garde pas ce qui commence dans plus de 4 mois
 // Changer ce numéro force la relecture de toutes les pages (quand on demande de nouveaux champs à l'IA)
-const VERSION_LECTURE = 2;
+const VERSION_LECTURE = 3;   // 3 : l'IA rend aussi l'image de chaque sortie
 const TAILLE_MAX_PAGE = 60000;   // caractères de texte envoyés à l'IA par page (limite le coût)
 const VOITURE_MAX = 50;          // au-delà (et sans RER pratique), c'est trop loin : on ne garde pas
 
@@ -472,7 +472,8 @@ async function retrouverCommunes(sorties, memoire) {
  */
 export function imageDeLaPage(html, adresse) {
   const absolue = (x) => { try { return new URL(x.replace(/&amp;/g, "&").trim(), adresse).href; } catch { return null; } };
-  const pasUnLogo = (u) => u && !/logo|favicon|default|placeholder|icon|picto|sprite|blank|pixel|avatar|\.svg(\?|$)|\.gif(\?|$)/i.test(u);
+  // On ne regarde que le NOM du fichier : « /sites/default/files/affiche.jpg » (Drupal, sites des mairies) est une vraie image
+  const pasUnLogo = (u) => u && !/logo|favicon|default|placeholder|icon|picto|sprite|blank|pixel|avatar|\.svg$|\.gif$/i.test(u.split("?")[0].split("/").pop() ?? "");
 
   const meta = /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)(?::url|:src)?["'][^>]*content=["']([^"']+)["']/i.exec(html)
     ?? /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i.exec(html)
@@ -502,8 +503,8 @@ export function imageDeLaPage(html, adresse) {
 async function chercherImages(sorties, memoire) {
   const pagesSources = new Set(lireJson(F_SOURCES, []).map((x) => x.url));
   const sansImage = sorties.filter((s) => !s.image && s.url && !pagesSources.has(s.url));
-  // Version 2 de la recherche d'images : les pages restées sans image sont relues une fois
-  if (memoire._v !== 2) { for (const u of Object.keys(memoire)) if (memoire[u] === null) delete memoire[u]; memoire._v = 2; }
+  // Version 3 de la recherche d'images (Drupal accepté) : les pages restées sans image sont relues une fois
+  if (memoire._v !== 3) { for (const u of Object.keys(memoire)) if (memoire[u] === null) delete memoire[u]; memoire._v = 3; }
   const aLire = [...new Set(sansImage.map((s) => s.url))].filter((u) => !(u in memoire)).slice(0, 200);
   let suivante = 0;
   await Promise.all([1, 2, 3, 4, 5, 6].map(async () => {

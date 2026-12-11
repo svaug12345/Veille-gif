@@ -32,6 +32,7 @@ CE QU'ON NE GARDE PAS : conseils municipaux, réunions publiques, permanences, c
 CHAMPS :
 - "categorie" : une valeur parmi ${CATEGORIES.join(", ")}. Théâtre, conte, comédie musicale, magie, cirque, danse, humour, impro → "spectacle". Vide-greniers, brocantes, foires à tout, bourses aux jouets ou aux vêtements → "brocante" (et non "marche", réservé aux marchés de Noël, de créateurs ou du terroir). "autre" seulement si rien ne convient.
 - "lieu" : le NOM de la salle ou du lieu (« Théâtre de la Chouette », « Espace Jean Racine », « Parc de la mairie »), jamais une adresse. null si aucun nom n'est donné.
+- "image" : l'adresse de l'affiche ou de la photo de CETTE sortie si la page en montre une (repères « [image : …] » placés juste avant ou après la sortie), sinon null. Jamais un logo.
 - "adresse" : la rue (« 12 rue de Limours »), sinon null.
 - "public" : "famille" si c'est bien avec des enfants (jeune public, tout public, fête, impro, atelier enfants…), "adultes" si c'est plutôt une sortie à deux (soirée tardive, sujet adulte, bar, conférence pointue), "tous" si les deux conviennent.
 - "ageMin" : âge minimum conseillé s'il est indiqué, sinon null.
@@ -99,7 +100,7 @@ RÈGLES :
 - N'invente rien : si une information n'est pas dans le texte, mets null.
 
 Réponds UNIQUEMENT par un tableau JSON, sans texte autour :
-[{"titre":"","debut":"","fin":"","heure":null,"lieu":null,"adresse":null,"ville":"","categorie":"","public":"","ageMin":null,"gratuit":null,"prix":null,"resume":"","url":null}]
+[{"titre":"","debut":"","fin":"","heure":null,"lieu":null,"adresse":null,"ville":"","categorie":"","public":"","ageMin":null,"gratuit":null,"prix":null,"resume":"","url":null,"image":null}]
 
 TEXTE DE LA PAGE :
 ${textePage}`;
