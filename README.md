@@ -23,6 +23,38 @@ vie associative, plateau de Moulon… pour ne plus passer à côté.
    (`robot/communes.json`) et en RER B (`robot/gares-rer.json`), puis écrit `data/evenements.json`.
 4. L'appli télécharge ce fichier. Le jeudi soir, `robot/mail.mjs` envoie les idées du week-end.
 
+## Technologies
+
+| Partie | Techno |
+|---|---|
+| Appli Android (`app/`) | Kotlin, vues Android classiques (Material, RecyclerView), OkHttp, Coil pour les images, osmdroid pour la carte ; Android 8 minimum |
+| Robot (`robot/`) | Node.js (fichiers `.mjs`, sans dépendance à installer), API Claude pour lire les pages d'agenda, Resend pour le mail |
+| Automatisation | GitHub Actions (`.github/workflows/`) : collecte chaque nuit, mail le jeudi, compilation de l'APK, publication Play Store |
+
+## Installer et lancer
+
+**L'appli sur un téléphone** : télécharger le dernier APK dans « Releases » du dépôt et l'ouvrir,
+ou passer par le Play Store (piste de test interne, sur invitation).
+
+**Compiler l'appli soi-même** : il faut Java 17 et Gradle 8.11.1 ou plus récent (le dépôt ne contient pas
+le lanceur `gradlew`). À la racine du dépôt :
+
+```
+gradle assembleRelease
+```
+
+L'APK se trouve ensuite dans `app/build/outputs/apk/release/`. Le plus simple reste de laisser
+GitHub Actions le faire (voir « Mise à jour de l'appli »).
+
+**Lancer le robot sur son ordinateur** : il faut Node.js. À la racine du dépôt :
+
+```
+node robot/test.mjs       # vérifie le robot sans toucher au réseau ni aux données
+node robot/collecte.mjs   # vraie collecte : réécrit data/evenements.json
+```
+
+Sans la variable d'environnement `ANTHROPIC_API_KEY`, seule la base OpenAgenda est lue.
+
 ## Mise à jour de l'appli
 
 Chaque changement dans `app/` poussé sur `main` (avec `versionCode` et `versionName` augmentés) publie
