@@ -534,6 +534,10 @@ async function chercherImages(sorties, memoire) {
   // (ex. alentoor.fr met une photo de musée « assets/img/event/default/exposition-medium.jpg » sur toutes ses expos)
   const GENERIQUE = /nimg|no[-_]?image|placeholder|\/(assets|static|img)\/(.*\/)?default\//i;
   for (const s of sorties) if (s.image && GENERIQUE.test(s.image)) s.image = null;
+  // Une sortie sans image emprunte celle d'une autre date du même événement (même titre)
+  const parTitre = new Map();
+  for (const s of sorties) if (s.image && !parTitre.has(normaliser(s.titre))) parTitre.set(normaliser(s.titre), s.image);
+  for (const s of sorties) if (!s.image) s.image = parTitre.get(normaliser(s.titre)) ?? null;
   for (const s of sorties) delete s.imageDeListe;   // drapeau interne, inutile pour l'appli
   // On oublie les pages des sorties passées
   const vivantes = new Set(sorties.map((s) => s.url));
