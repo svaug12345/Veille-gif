@@ -124,6 +124,10 @@ export function nettoyer(brute, source, aujourdhui) {
   // (dans une description, « programme complet » ne voudrait rien dire).
   if (/\b(complet|complete|sold out|guichets fermes)\b/.test(normaliser(`${titre} ${brute.prix ?? ""} ${brute.conditions ?? ""}`))) sortie.complet = true;
   if (brute.classeParIa) sortie.classeParIa = true; // déjà classée par l'IA : inutile de la reclasser
+  // Une image lue par l'IA sur une page LISTE (plusieurs événements) peut appartenir au voisin
+  // (ex. l'affiche d'un spectacle d'humour collée sur la visite du musée Devos). Si la sortie a sa propre
+  // page, on vérifiera plus tard l'image sur cette page-là, qui fait foi.
+  if (brute.classeParIa && sortie.image && sortie.url && sortie.url !== source.url) sortie.imageDeListe = true;
   sortie.id = identifiant(sortie);
   return sortie;
 }
@@ -479,7 +483,7 @@ async function retrouverCommunes(sorties, memoire) {
 export function imageDeLaPage(html, adresse) {
   const absolue = (x) => { try { return new URL(x.replace(/&amp;/g, "&").trim(), adresse).href; } catch { return null; } };
   // On ne regarde que le NOM du fichier : « /sites/default/files/affiche.jpg » (Drupal, sites des mairies) est une vraie image
-  const pasUnLogo = (u) => u && !/logo|favicon|default|placeholder|icon|picto|sprite|blank|pixel|avatar|\.svg$|\.gif$/i.test(u.split("?")[0].split("/").pop() ?? "");
+  const pasUnLogo = (u) => u && !/logo|favicon|default|placeholder|icon|picto|sprite|blank|pixel|avatar|nimg|no[-_]?image|fb_|share|\.svg$|\.gif$/i.test(u.split("?")[0].split("/").pop() ?? "");
 
   const meta = /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)(?::url|:src)?["'][^>]*content=["']([^"']+)["']/i.exec(html)
     ?? /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i.exec(html)
@@ -508,10 +512,12 @@ export function imageDeLaPage(html, adresse) {
 /** Complète les sorties sans image en lisant leur page (au plus 150 nouvelles pages par nuit, gardées en mémoire). */
 async function chercherImages(sorties, memoire) {
   const pagesSources = new Set(lireJson(F_SOURCES, []).map((x) => x.url));
-  const sansImage = sorties.filter((s) => !s.image && s.url && !pagesSources.has(s.url));
-  // Version 3 de la recherche d'images (Drupal accepté) : les pages restées sans image sont relues une fois
-  if (memoire._v !== 3) { for (const u of Object.keys(memoire)) if (memoire[u] === null) delete memoire[u]; memoire._v = 3; }
-  const aLire = [...new Set(sansImage.map((s) => s.url))].filter((u) => !(u in memoire)).slice(0, 200);
+  // Les sorties sans image, ET celles dont l'image vient d'une page liste (à vérifier sur leur propre page)
+  const sansImage = sorties.filter((s) => (!s.image || s.imageDeListe) && s.url && !pagesSources.has(s.url));
+  // Version 4 : images des pages listes vérifiées, images génériques (« fest_fb_nimg.png ») refusées :
+  // on oublie toute la mémoire pour tout relire une fois
+  if (memoire._v !== 4) { for (const u of Object.keys(memoire)) delete memoire[u]; memoire._v = 4; }
+  const aLire = [...new Set(sansImage.map((s) => s.url))].filter((u) => !(u in memoire)).slice(0, 400);
   let suivante = 0;
   await Promise.all([1, 2, 3, 4, 5, 6].map(async () => {
     while (suivante < aLire.length) {
@@ -522,7 +528,11 @@ async function chercherImages(sorties, memoire) {
       } catch { memoire[url] = null; }
     }
   }));
+  // La page propre de la sortie fait foi : son image remplace celle devinée sur la liste
   for (const s of sansImage) if (memoire[s.url]) s.image = memoire[s.url];
+  // Image générique d'un site (pas une vraie affiche) : mieux vaut pas d'image que la mauvaise
+  for (const s of sorties) if (s.image && /nimg|no[-_]?image|placeholder/i.test(s.image)) s.image = null;
+  for (const s of sorties) delete s.imageDeListe;   // drapeau interne, inutile pour l'appli
   // On oublie les pages des sorties passées
   const vivantes = new Set(sorties.map((s) => s.url));
   for (const u of Object.keys(memoire)) if (u !== "_v" && !vivantes.has(u)) delete memoire[u];
