@@ -531,7 +531,9 @@ async function chercherImages(sorties, memoire) {
   // La page propre de la sortie fait foi : son image remplace celle devinée sur la liste
   for (const s of sansImage) if (memoire[s.url]) s.image = memoire[s.url];
   // Image générique d'un site (pas une vraie affiche) : mieux vaut pas d'image que la mauvaise
-  for (const s of sorties) if (s.image && /nimg|no[-_]?image|placeholder/i.test(s.image)) s.image = null;
+  // (ex. alentoor.fr met une photo de musée « assets/img/event/default/exposition-medium.jpg » sur toutes ses expos)
+  const GENERIQUE = /nimg|no[-_]?image|placeholder|\/(assets|static|img)\/(.*\/)?default\//i;
+  for (const s of sorties) if (s.image && GENERIQUE.test(s.image)) s.image = null;
   for (const s of sorties) delete s.imageDeListe;   // drapeau interne, inutile pour l'appli
   // On oublie les pages des sorties passées
   const vivantes = new Set(sorties.map((s) => s.url));
