@@ -474,5 +474,13 @@
   "ville": "Bures-sur-Yvette",
   "ajoutePar": "demande",
   "ajouteLe": "2026-12-11"
+ },
+ {
+  "id": "lumen",
+  "nom": "Lumen",
+  "type": "page",
+  "url": "https://www.lumen.universite-paris-saclay.fr/",
+  "ajoutePar": "demande",
+  "ajouteLe": "2026-12-14"
  }
 ]
