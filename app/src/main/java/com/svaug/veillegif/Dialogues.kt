@@ -355,6 +355,15 @@ $lignes"""
             if (r.actif(Reglages.F_PARTAGE)) ronds.addView(Briques.rond(e, R.drawable.ic_share, "Partager", actif = false) { e.partager(s) })
             addView(ronds)
             if (r.actif(Reglages.F_POUCES)) addView(Briques.texte(e, "👍 ça nous tente   ·   👎 pas pour nous", 12f, R.color.muted, margeHaut = 8).apply { gravity = android.view.Gravity.END })
+
+            // « Masquer » : la sortie disparaît de la liste (comme en la balayant dans la liste),
+            // et la fiche passe directement à la suivante. « Annuler » en bas de l'écran pour revenir en arrière.
+            addView(Briques.lien(e, "🙈  Masquer cette sortie") {
+                val suivante = suite.getOrNull(rang + 1) ?: suite.getOrNull(rang - 1)
+                e.masquerParBalayage(s)
+                if (suivante != null && rang >= 0) fiche(e, suivante, feuille, 1) else feuille.dismiss()
+            }.apply { gravity = Gravity.CENTER; setTextColor(Briques.couleur(e, R.color.muted)) },
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Briques.dp(e, 6) })
         }
 
         val page = LinearLayout(e).apply {
