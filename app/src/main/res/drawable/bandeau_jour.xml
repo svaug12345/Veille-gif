@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond du bandeau du jour : la couleur de fond de l'appli, avec un fin trait en bas (charte SV) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/track" /></shape></item>
+    <item android:bottom="1dp"><shape><solid android:color="@color/bg" /></shape></item>
+</layer-list>

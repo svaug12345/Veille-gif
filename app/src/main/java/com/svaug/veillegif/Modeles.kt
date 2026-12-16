@@ -109,6 +109,7 @@ data class Veille(
 /** Les rubriques proposées en haut de l'écran. */
 enum class Periode(val titre: String) {
     WEEKEND("Ce week-end"),
+    JOURS("Tous les jours"),   // chaque jour à venir, semaine comprise, sur trois mois
     SEMAINE("7 jours"),
     PLUS_TARD("À réserver"),
     PARIS("Paris"),           // spectacles et sorties enfants à Paris, sans filtre de trajet
@@ -182,6 +183,7 @@ object Dates {
             plusTardif(vendredi, aujourdhui) to dimanche
         }
         Periode.SEMAINE -> aujourdhui to aujourdhui.plusDays(6)
+        Periode.JOURS -> aujourdhui to aujourdhui.plusDays(90)
         Periode.PLUS_TARD -> aujourdhui.plusDays(7) to aujourdhui.plusDays(120)
         // Paris et « Ça nous tente » : tout ce qui est à venir
         Periode.PARIS, Periode.ENVIES, Periode.LIEUX -> aujourdhui to aujourdhui.plusDays(120)

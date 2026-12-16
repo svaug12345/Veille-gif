@@ -119,6 +119,22 @@
             android:paddingEnd="16dp"
             android:paddingBottom="28dp" />
 
+        <!-- Le bandeau du jour : reste collé en haut quand on fait défiler la liste -->
+        <TextView
+            android:id="@+id/jourCollant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bandeau_jour"
+            android:elevation="4dp"
+            android:paddingStart="20dp"
+            android:paddingTop="9dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="9dp"
+            android:textColor="@color/accent"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/vide"
             android:layout_width="match_parent"

@@ -263,10 +263,19 @@ $lignes"""
     // La fiche d'une sortie : elle monte du bas de l'écran quand on touche une carte
     // =====================================================================================
 
-    fun fiche(e: MainActivity, s: Sortie) {
+    /**
+     * La fiche détaillée d'une sortie. On peut la balayer : vers la gauche pour la sortie suivante
+     * de la liste, vers la droite pour la précédente (dans l'ordre affiché à l'écran).
+     * `feuilleExistante` : la fiche déjà ouverte, qu'on remplit avec la nouvelle sortie ;
+     * `sens` : +1 si la nouvelle arrive par la droite, -1 par la gauche (pour l'animation).
+     */
+    fun fiche(e: MainActivity, s: Sortie, feuilleExistante: BottomSheetDialog? = null, sens: Int = 0) {
         val r = e.reglages
         val aujourdhui = LocalDate.now(MainActivity.PARIS)
-        val feuille = BottomSheetDialog(e)
+        val feuille = feuilleExistante ?: BottomSheetDialog(e)
+        // La place de cette sortie dans la liste affichée, pour savoir laquelle vient avant / après
+        val suite = e.sortiesAffichees.distinctBy { it.id }
+        val rang = suite.indexOfFirst { it.id == s.id }
 
         // --- Le visuel en grand : photo de la sortie par-dessus le visuel maison de sa catégorie
         val fond = TextView(e).apply { gravity = Gravity.CENTER; textSize = 84f }
@@ -354,10 +363,43 @@ $lignes"""
             addView(visuel, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Briques.dp(e, 210)))
             addView(corps)
         }
-        feuille.setContentView(NestedScrollView(e).apply { addView(page) })
+        // Petit repère sous la photo : « ‹ 3 / 42 › » rappelle qu'on peut balayer
+        if (rang >= 0 && suite.size > 1) {
+            corps.addView(Briques.texte(e, "${if (rang > 0) "‹  " else ""}${rang + 1} / ${suite.size}${if (rang < suite.size - 1) "  ›" else ""}   ·   balayez pour voir les autres", 12f, R.color.muted, margeHaut = 14).apply { gravity = Gravity.CENTER })
+        }
+
+        // Détection du balayage horizontal (un geste franc, plus large que haut, pour ne pas gêner le défilement)
+        val seuil = Briques.dp(e, 70)
+        val detecteur = android.view.GestureDetector(e, object : android.view.GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(debut: android.view.MotionEvent?, fin: android.view.MotionEvent, vx: Float, vy: Float): Boolean {
+                if (debut == null || rang < 0) return false
+                val dx = fin.x - debut.x
+                val dy = fin.y - debut.y
+                if (Math.abs(dx) < seuil || Math.abs(dx) < Math.abs(dy) * 1.5f) return false
+                val cible = if (dx < 0) rang + 1 else rang - 1          // vers la gauche = la suivante
+                val autre = suite.getOrNull(cible) ?: return false
+                fiche(e, autre, feuille, if (dx < 0) 1 else -1)
+                return true
+            }
+        })
+        // On écoute le doigt AVANT les boutons de la fiche, sans rien leur voler
+        val defilement = object : NestedScrollView(e) {
+            override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+                detecteur.onTouchEvent(ev)
+                return super.dispatchTouchEvent(ev)
+            }
+        }
+        defilement.addView(page)
+        feuille.setContentView(defilement)
         // Les coins arrondis de la feuille découpent aussi la photo
         feuille.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.clipToOutline = true
-        Briques.ouvrirEnGrand(feuille)
+        if (sens != 0) {
+            // La nouvelle fiche glisse depuis le côté d'où elle vient
+            page.translationX = sens * e.resources.displayMetrics.widthPixels * 0.6f
+            page.alpha = 0f
+            page.animate().translationX(0f).alpha(1f).setDuration(220).start()
+        }
+        if (feuilleExistante == null) Briques.ouvrirEnGrand(feuille)
     }
 
     // =====================================================================================

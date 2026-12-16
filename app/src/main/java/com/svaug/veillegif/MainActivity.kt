@@ -82,6 +82,23 @@ class MainActivity : AppCompatActivity() {
         // Balayer une carte vers la gauche ou la droite la masque (voir Balayage.kt)
         Balayage.brancher(this, liste, adaptateur)
 
+        // Le bandeau du jour : quand l'en-tête d'une journée sort de l'écran par le haut,
+        // son titre reste affiché en haut de la liste. On sait ainsi toujours quel jour on regarde.
+        val bandeau = findViewById<TextView>(R.id.jourCollant)
+        liste.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+                val gestion = rv.layoutManager as LinearLayoutManager
+                val premiere = gestion.findFirstVisibleItemPosition()
+                if (premiere == RecyclerView.NO_POSITION) { bandeau.visibility = View.GONE; return }
+                // Si la première ligne visible est un en-tête encore bien visible, inutile de le doubler
+                val vue = gestion.findViewByPosition(premiere)
+                val enTeteVisible = adaptateur.estEnTete(premiere) && (vue?.top ?: -1) >= -Briques.dp(this@MainActivity, 20)
+                val titre = if (enTeteVisible) null else adaptateur.titreDuGroupe(premiere)
+                bandeau.text = titre
+                bandeau.visibility = if (titre == null) View.GONE else View.VISIBLE
+            }
+        })
+
         // ----- Rubriques : des pilules cliquables -----
         pilulesRubriques = Pilules(findViewById(R.id.rubriques), plein = true) { position ->
             periode = rubriquesVisibles()[position]
@@ -487,6 +504,22 @@ class Adaptateur(private val ecran: MainActivity) : RecyclerView.Adapter<Recycle
 
     /** La sortie de la ligne n° `position`, si c'est une carte de sortie (pas un en-tête de jour). */
     fun sortieA(position: Int): Sortie? = (lignes.getOrNull(position) as? Ligne.Carte)?.sortie
+
+    /**
+     * Le titre du jour (ou du lieu) auquel appartient la ligne n° `position` : on remonte la liste
+     * jusqu'au dernier en-tête. Renvoie null avant le premier en-tête (la grande carte « À l'affiche »).
+     */
+    fun titreDuGroupe(position: Int): String? {
+        for (i in position downTo 0) when (val l = lignes.getOrNull(i)) {
+            is Ligne.Jour -> return if (l.numero.isEmpty()) l.jour else "${l.jour} ${l.numero} ${l.mois}  ·  ${l.compte}"
+            is Ligne.Lieu -> return "${l.nom}  ·  ${l.nombre}"
+            else -> {}
+        }
+        return null
+    }
+
+    /** true si la ligne n° `position` est elle-même un en-tête (jour ou lieu). */
+    fun estEnTete(position: Int): Boolean = lignes.getOrNull(position).let { it is Ligne.Jour || it is Ligne.Lieu }
 
     fun remplacer(nouvelles: List<Ligne>) {
         lignes = nouvelles
