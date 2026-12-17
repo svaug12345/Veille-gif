@@ -372,27 +372,44 @@ $lignes"""
             addView(visuel, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Briques.dp(e, 210)))
             addView(corps)
         }
-        // Petit repère sous la photo : « ‹ 3 / 42 › » rappelle qu'on peut balayer
+        // Petit repère sous la photo : « 3 / 42 » rappelle qu'on peut passer d'une sortie à l'autre
         if (rang >= 0 && suite.size > 1) {
-            corps.addView(Briques.texte(e, "${if (rang > 0) "‹  " else ""}${rang + 1} / ${suite.size}${if (rang < suite.size - 1) "  ›" else ""}   ·   balayez pour voir les autres", 12f, R.color.muted, margeHaut = 14).apply { gravity = Gravity.CENTER })
+            corps.addView(Briques.texte(e, "${rang + 1} / ${suite.size}   ·   glissez vers le haut ou le bas pour voir les autres", 12f, R.color.muted, margeHaut = 14).apply { gravity = Gravity.CENTER })
         }
 
-        // Détection du balayage horizontal (un geste franc, plus large que haut, pour ne pas gêner le défilement)
+        // La fiche défile ; on écoute le doigt AVANT les boutons, sans rien leur voler
+        lateinit var defilement: NestedScrollView
+        // Au moment où le doigt se pose : la fiche était-elle déjà tout en haut / tout en bas ?
+        // (sinon un même geste qui finit de faire défiler la fiche changerait aussi de sortie)
+        var enHaut = true
+        var enBas = true
         val seuil = Briques.dp(e, 70)
         val detecteur = android.view.GestureDetector(e, object : android.view.GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(ev: android.view.MotionEvent): Boolean {
+                enHaut = !defilement.canScrollVertically(-1)
+                enBas = !defilement.canScrollVertically(1)
+                return false
+            }
             override fun onFling(debut: android.view.MotionEvent?, fin: android.view.MotionEvent, vx: Float, vy: Float): Boolean {
                 if (debut == null || rang < 0) return false
                 val dx = fin.x - debut.x
                 val dy = fin.y - debut.y
-                if (Math.abs(dx) < seuil || Math.abs(dx) < Math.abs(dy) * 1.5f) return false
-                val cible = if (dx < 0) rang + 1 else rang - 1          // vers la gauche = la suivante
+                val cible = when {
+                    // Geste vertical franc : vers le haut = la suivante (si on est en bas de la fiche),
+                    // vers le bas = la précédente (si on est en haut de la fiche)
+                    Math.abs(dy) >= seuil && Math.abs(dy) > Math.abs(dx) * 1.5f ->
+                        if (dy < 0 && enBas) rang + 1 else if (dy > 0 && enHaut) rang - 1 else return false
+                    // Geste horizontal franc : on le garde aussi (gauche = suivante)
+                    Math.abs(dx) >= seuil && Math.abs(dx) > Math.abs(dy) * 1.5f -> if (dx < 0) rang + 1 else rang - 1
+                    else -> return false
+                }
                 val autre = suite.getOrNull(cible) ?: return false
-                fiche(e, autre, feuille, if (dx < 0) 1 else -1)
+                val vertical = Math.abs(dy) > Math.abs(dx)
+                fiche(e, autre, feuille, (if (cible > rang) 1 else -1) * (if (vertical) 2 else 1))
                 return true
             }
         })
-        // On écoute le doigt AVANT les boutons de la fiche, sans rien leur voler
-        val defilement = object : NestedScrollView(e) {
+        defilement = object : NestedScrollView(e) {
             override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
                 detecteur.onTouchEvent(ev)
                 return super.dispatchTouchEvent(ev)
@@ -402,11 +419,16 @@ $lignes"""
         feuille.setContentView(defilement)
         // Les coins arrondis de la feuille découpent aussi la photo
         feuille.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.clipToOutline = true
+        // La feuille ne se ferme plus en la tirant vers le bas (ce geste sert à revenir à la sortie précédente) :
+        // on la ferme avec le bouton retour du téléphone, ou en touchant au-dessus d'elle
+        feuille.behavior.isDraggable = false
         if (sens != 0) {
-            // La nouvelle fiche glisse depuis le côté d'où elle vient
-            page.translationX = sens * e.resources.displayMetrics.widthPixels * 0.6f
+            // La nouvelle fiche arrive du côté d'où on l'appelle : par le bas (suivante) ou le haut (précédente)
+            val m = e.resources.displayMetrics
+            if (Math.abs(sens) == 2) page.translationY = (sens / 2) * m.heightPixels * 0.4f
+            else page.translationX = sens * m.widthPixels * 0.6f
             page.alpha = 0f
-            page.animate().translationX(0f).alpha(1f).setDuration(220).start()
+            page.animate().translationX(0f).translationY(0f).alpha(1f).setDuration(220).start()
         }
         if (feuilleExistante == null) Briques.ouvrirEnGrand(feuille)
     }
