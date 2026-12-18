@@ -254,12 +254,31 @@ class MainActivity : AppCompatActivity() {
         } else null
         if (affiche != null) lignes += Ligne.Affiche(affiche)
 
-        ponctuelles
-            // Une sortie sur plusieurs jours apparaît à son premier jour dans la période
-            .groupBy { Dates.plusTardif(it.debut, du) }
+        // Une sortie sur plusieurs jours apparaît à son premier jour dans la période
+        val parJour = ponctuelles.groupBy { Dates.plusTardif(it.debut, du) }.toMutableMap()
+        // « Tous les jours » et « 7 jours » : on n'a pas le droit de sauter des dates sans prévenir.
+        // Un jour sans nouvelle sortie garde son en-tête, avec le nombre de sorties déjà en cours ce jour-là
+        // (marché de Noël commencé la veille, exposition…), pour que le calendrier reste continu.
+        val sansTrou = periode == Periode.JOURS || periode == Periode.SEMAINE
+        val dernier = parJour.keys.maxOrNull()
+        if (sansTrou && dernier != null) {
+            var jour = du
+            while (jour <= dernier) { parJour.getOrPut(jour) { emptyList() }; jour = jour.plusDays(1) }
+        }
+        parJour
             .toList()
             .sortedBy { it.first }
             .forEach { (jour, sortiesDuJour) ->
+                if (sortiesDuJour.isEmpty()) {
+                    val enCours = retenues.count { it.debut < jour && it.fin >= jour }
+                    lignes += Ligne.Jour(
+                        numero = jour.dayOfMonth.toString(),
+                        jour = Dates.jourSemaine(jour, aujourdhui),
+                        mois = if (enCours > 0) "${Dates.mois(jour)} · rien de nouveau, $enCours déjà en cours" else "${Dates.mois(jour)} · rien de prévu",
+                        compte = "—",
+                    )
+                    return@forEach
+                }
                 lignes += Ligne.Jour(
                     numero = jour.dayOfMonth.toString(),
                     jour = Dates.jourSemaine(jour, aujourdhui),
