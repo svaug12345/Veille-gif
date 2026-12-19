@@ -87,6 +87,25 @@ object PageReglages {
                 .show()
         })
 
+        // Suggestions de filtres d'après ce qui a été masqué : une ligne par idée, on touche pour l'appliquer
+        val idees = Suggestions.calculer(e)
+        if (idees.isNotEmpty()) {
+            gouts.addView(Briques.texte(e, "💡 D'après ce que vous avez masqué, on vous propose :", 15f, R.color.text, margeHaut = 16))
+            for (idee in idees) {
+                val ligne = Briques.ligneChoix(e, idee.symbole, "${idee.phrase}\n${idee.pourquoi}") {}
+                ligne.setOnClickListener {
+                    idee.appliquer()
+                    ligne.alpha = 0.4f
+                    ligne.isEnabled = false
+                    e.afficher()
+                    e.message("✔ ${idee.phrase}")
+                }
+                gouts.addView(ligne, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = Briques.dp(e, 8) })
+            }
+        } else if (r.nombreAvis() > 0) {
+            gouts.addView(Briques.texte(e, "💡 Pas encore de suggestion de filtre : il faut au moins 3 sorties masquées qui se ressemblent.", 13f, R.color.muted, margeHaut = 12))
+        }
+
         // ----- IA -----
         val ia = rubrique("Les idées de l'IA")
         val profil = Briques.champ(e, r.profil, "Ex. : deux parents et trois enfants de 7 à 14 ans", lignes = 2)
