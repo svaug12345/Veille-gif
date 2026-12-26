@@ -25743,9 +25743,6 @@
    "c": "spectacle",
    "g": true
   },
-  "cff5b6b40367": {
-   "g": false
-  },
   "223c8d1277d5": {
    "g": false
   },
@@ -25986,41 +25983,6 @@
   "e6379235a97e": {
    "p": "tous",
    "c": "spectacle",
-   "g": true
-  },
-  "3e65a8daa480": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "8d3e6d355aeb": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "c40e3b5a1d04": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "43751b24ca57": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "0474b949442c": {
-   "p": "famille",
-   "c": "autre",
-   "g": true
-  },
-  "86a89e30d931": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "eb23ff175f0f": {
-   "p": "famille",
-   "c": "cinema",
    "g": true
   },
   "2ac94a80ee4f": {
@@ -26362,11 +26324,6 @@
   "ef829ea844eb": {
    "p": "adultes",
    "c": "concert",
-   "g": true
-  },
-  "e3247d9378c3": {
-   "p": "famille",
-   "c": "brocante",
    "g": true
   },
   "116c88a07c48": {
@@ -26938,71 +26895,71 @@
   }
  },
  "exempleParis": {
-  "id": "129304",
-  "event_id": 96891,
-  "url": "https://www.paris.fr/evenements/theo-naishtat-quartet-sortie-d-album-au-38riv-jazz-club-129304",
-  "title": "Theo Naishtat Quartet, Sortie d'album au 38Riv Jazz Club",
-  "lead_text": "Theo Naishtat est un guitariste de jazz originaire de Buenos Aires, installé à Amsterdam.",
-  "description": "<p>Theo Naishtat est un guitariste de jazz originaire de Buenos Aires, installé à Amsterdam. Pour ce concert, il sera rejoint par trois figures de la scène jazz néerlandaise, avec lesquelles il a développé une grande complicité musicale : Yehorii Uzvha au saxophone ténor, Marija Rebcinska à la contrebasse et Aviv Maya à la batterie. Ensemble, ils interprètent le répertoire de leur prochain album, \"The Trace\".</p><p>Après avoir fait ses débuts sur la scène du prestigieux Bimhuis à Amsterdam, le quartet poursuit aujourd'hui ses concerts à travers l'Europe. Avec un subtil équilibre entre virtuosité et sensibilité, le jeu et les compositions de Theo Naishtat se situent entre la tradition du jazz et une approche plus moderne des idées harmoniques, rythmiques et mélodiques, tout en intégrant des sonorités inspirées de Buenos Aires.</p><p>Line-up : Theo Naishtat : guitare ; Yehorii Uzhva : saxophone ténor ; Marija Rebcinska : contrebasse ; Aviv Maya : batterie</p><p>Le 38Riv Jazz Club est une salle intimiste au cœur du Marais (38 rue de Rivoli, Paris 4e), dédiée au jazz et aux musiques improvisées.</p>",
-  "date_start": "2027-02-08T21:30:00+00:00",
-  "date_end": "2027-02-08T22:30:00+00:00",
-  "occurrences": "2027-02-08T19:30:00+02:00_2027-02-08T20:30:00+02:00;2027-02-08T21:30:00+02:00_2027-02-08T22:30:00+02:00",
-  "date_description": "Le lundi 08 février 2027<br />de 21h30 à 22h30<br />Le lundi 08 février 2027<br />de 19h30 à 20h30<br />",
-  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/10/huge-fc6798396238478266cd697e0911e221.jpg",
-  "cover_alt": null,
-  "cover_credit": null,
+  "id": "112047",
+  "event_id": 85561,
+  "url": "https://www.paris.fr/evenements/forever-the-best-show-about-the-king-of-pop-112047",
+  "title": "Forever the best show about the King of Pop",
+  "lead_text": "Michael Jackson a laissé un héritage immense, toujours actuel. « FOREVER », seul spectacle approuvé par la famille Jackson, célèbre ses 15 ans et plus d’un million de spectateurs. Un show exceptionnel pour revivre ses plus grands succès.",
+  "description": "<p>Le 25 juin 2009, le monde a perdu l'artiste POP\nle plus influent de tous les temps.</p><p>Un départ inattendu qui a bouleversé la planète.</p><p><strong>MICHAEL JACKSON</strong> a laissé derrière lui un héritage bien plus\ngrand que la musique.</p><p>Son message et son amour pour la Terre et la\nnature sont aujourd'hui plus pertinents que jamais.</p><p><strong>Richard Walter Productions</strong> est fier de présenter en France : « <strong>FOREVER</strong> » LE SEUL SPECTACLE AU MONDE rendant hommage au <strong>ROI</strong> de la <strong>POP</strong>\net approuvé par les membres de LA FAMILLE JACKSON : Joseph, Jermaine, LaToya.</p><p>Un spectacle qui a déjà réuni plus <strong>d'1.000.000 de SPECTATEURS</strong>, dans de multiples pays tels que la France, le\nDanemark, la République Tchèque, l’Allemagne, le Portugal, la Pologne, la\nSuisse, Israël, le Mexique et bien plus encore… !</p><p><strong>FOREVER</strong> célèbre ses 15 ans sur scène et c’est une\noccasion unique de [re]vivre la musique de <strong>MICHAEL</strong> <strong>JACKSON</strong> qui a marqué à tout jamais l’histoire de la POP.</p><p>Venez vibrer, danser et chanter avec les 20\nartistes de <strong>FOREVER</strong> qui vous feront vivre\nune expérience fascinante et intense à travers les plus grands succès de\nMICHAEL JACKSON.</p><p>Une mise en scène époustouflante qui captivera\nles fans et les admirateurs de son œuvre, toutes générations confondues.</p><p><strong>FOREVER, en tournée dans\nles plus grandes salles de France !</strong></p>",
+  "date_start": "2027-02-09T20:30:00+00:00",
+  "date_end": "2027-02-10T22:30:00+00:00",
+  "occurrences": "2027-02-09T20:30:00+02:00_2027-02-09T22:30:00+02:00;2027-02-10T20:30:00+02:00_2027-02-10T22:30:00+02:00",
+  "date_description": "Le mercredi 10 février 2027<br />de 20h30 à 22h30<br />Le mardi 09 février 2027<br />de 20h30 à 22h30<br />",
+  "cover_url": "https://cdn.paris.fr/qfapv4/2026/10/08/huge-15325d0aed578cc3de59a29b56249053.jpg",
+  "cover_alt": "FOREVER THE BEST SHOW ABOUT THE KING OF POP",
+  "cover_credit": "Richard Walter Productions",
   "locations": [
    {
     "accessibility": {
      "blind": null,
-     "pmr": null,
+     "pmr": 1,
      "deaf": null,
      "sign_language": null,
      "mental": null
     },
-    "address_street": "38, rue de Rivoli",
-    "address_zipCode": "75004",
+    "address_street": "34 BOULEVARD VICTOR",
+    "address_zipCode": "75015",
     "address_details": "",
-    "address_name": "38Riv Jazz Club",
-    "address_lat_lon": "48.856427003097,2.3564829781449",
+    "address_name": "LE DOME DE PARIS",
+    "address_lat_lon": "48.8338529871934,2.28435997026244",
     "location_type": "address",
-    "address_city": "Paris"
+    "address_city": "PARIS"
    }
   ],
-  "address_name": "38Riv Jazz Club",
-  "address_street": "38, rue de Rivoli",
-  "address_zipcode": "75004",
+  "address_name": "LE DOME DE PARIS",
+  "address_street": "34 BOULEVARD VICTOR",
+  "address_zipcode": "75015",
   "address_city": "Paris",
   "lat_lon": {
-   "lon": 2.3564829781449,
-   "lat": 48.856427003097
+   "lon": 2.28435997026244,
+   "lat": 48.8338529871934
   },
-  "pmr": null,
+  "pmr": 1,
   "blind": null,
   "deaf": null,
   "sign_language": null,
   "mental": null,
   "transport": null,
-  "contact_url": "https://38riv.com/",
-  "contact_phone": null,
-  "contact_mail": "contact@38riv.com",
-  "contact_facebook": null,
+  "contact_url": "https://www.leconcertextraordinaire.com/en-tournee/forever-concerts",
+  "contact_phone": "+33321265294",
+  "contact_mail": "info@haracom.fr",
+  "contact_facebook": "https://www.facebook.com/leconcertextraordinaire",
   "contact_twitter": null,
   "price_type": "payant",
-  "price_detail": "<p>Tarif plein en ligne : 24€</p>",
-  "access_type": "conseillée",
-  "access_link": null,
-  "access_link_text": null,
-  "updated_at": "2026-12-10T14:29:25+00:00",
+  "price_detail": "<p><b>Tarifs&nbsp;: </b></p><p>Carré Or&nbsp;: 98 €&nbsp; / &lt;25 ans&nbsp;: 49 €</p><p>Cat. 1&nbsp;: 79 € &nbsp;/ &lt;\r\n25 ans&nbsp;: 39.50 €</p><p>Cat.2&nbsp;: 62 € / &lt; 25\r\nans&nbsp;: 31 €</p><p>Cat. 3&nbsp;: 45 € /&nbsp;&lt; 25 ans :</p><p><b>Infos Groupes et CE</b>&nbsp;:\r\nHaracom Tél&nbsp;: 03.21.26.52.94</p><p>https://www.ticketmaster.fr/fr/manifestation/forever-billet/idmanif/659601/idtier/28239479</p>",
+  "access_type": "obligatoire",
+  "access_link": "https://www.leconcertextraordinaire.com/en-tournee/forever-concerts",
+  "access_link_text": "Lien de réservation",
+  "updated_at": "2026-10-08T11:47:26+00:00",
   "image_couverture": null,
   "programs": null,
   "address_url": null,
   "address_url_text": null,
   "address_text": null,
-  "title_event": "Theo Naishtat Quartet — Sortie d'album",
-  "audience": "Tout public.",
+  "title_event": "FOREVER THE BEST SHOW ABOUT THE KING OF POP",
+  "audience": "Public enfants, jeunes et adultes.",
   "childrens": null,
-  "group": "Aucun",
+  "group": "Agenda",
   "locale": "fr",
   "rank": 500,
   "weight": 1,
@@ -27010,19 +26967,19 @@
   "universe_tags": null,
   "event_indoor": 1,
   "event_pets_allowed": 0,
-  "contact_organisation_name": "38Riv",
+  "contact_organisation_name": "Richard Walter Productions",
   "contact_url_text": null,
   "contact_vimeo": null,
   "contact_deezer": null,
   "contact_tiktok": null,
   "contact_twitch": null,
   "contact_spotify": null,
-  "contact_youtube": null,
+  "contact_youtube": "https://youtu.be/AvZMndJo2yk",
   "contact_bandcamp": null,
   "contact_linkedin": null,
   "contact_snapchat": null,
   "contact_whatsapp": null,
-  "contact_instagram": null,
+  "contact_instagram": "https://www.instagram.com/leconcertextraordinaire/",
   "contact_messenger": null,
   "contact_pinterest": null,
   "contact_soundcloud": null,
@@ -27434,6 +27391,10 @@
   "saint jean de beauregard": {
    "lat": 48.6666,
    "lon": 2.1723
+  },
+  "la queue les yvelines": {
+   "lat": 48.8042,
+   "lon": 1.7603
   }
  },
  "images": {
@@ -27762,7 +27723,6 @@
   "https://magny-les-hameaux.fr/agenda/vente-de-vetements-de-seconde-main-2eme-vente-de-janvier-et-derniere-vente-avant-les-vacances-dhiver": null,
   "https://www.mairie-orsay.fr/agenda/atelier-de-gestion-du-stress-et-des-emotions-3/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/12/France-alzheimer_gestion-du-stress.png",
   "https://openagenda.com/shotgun/events/arthur-h-massy": null,
-  "https://openagenda.com/seeticket/events/chassol-feat-alani-6032006": null,
   "https://www.offi.fr/theatre/les-gemeaux-2384/le-motel-des-destins-croises-107258.html": "https://files.offi.fr/programmation/3312328/images/1000/b3a5ed32001eabaa0ffe8f0a91447ba4.jpg",
   "https://magny-les-hameaux.fr/agenda/recolte-et-temps-convivial-au-composteur": "https://magny-les-hameaux.fr/sites/default/files/image/2026-12/9324.png",
   "https://www.alentoor.fr/versailles/agenda/6488969-exposition-playmobil-il-etait-une-fois-les-chateaux": "https://www.alentoor.fr/photos/classifieds/43/ce/43ce905bd1537f3c1ec726eeb75ca3ed79ab4b58d5af36909eeac24305c95c86-large.jpg",
@@ -27824,7 +27784,6 @@
   "https://www.mairie-orsay.fr/agenda/cafe-voisinage-8/": "https://www.mairie-orsay.fr/wp-content/uploads/2025/05/cafevoisinage-1.jpg",
   "https://www.alentoor.fr/gif-sur-yvette/agenda/6564241-le-peril-ia-individualisme-democratie-regulations": "https://www.alentoor.fr/assets/img/event/default/conference-medium.jpg",
   "https://www.mairie-orsay.fr/agenda/stage-de-chant-musiques-actuelles/": "https://www.mairie-orsay.fr/wp-content/uploads/2025/10/conference-web.png",
-  "https://openagenda.com/seeticket/events/henri-texier-essential-quartet-8586827": null,
   "https://openagenda.com/fnac-spectacles/events/i-will-survive-theatre-de-saint-quentin-en-yvelines-scene-nationale": null,
   "https://www.alentoor.fr/meudon/agenda/6487434-etat-s-de-nuit-s": "https://www.alentoor.fr/photos/classifieds/8e/5c/8e5c34591be01230579799bc73c5a0c37ab96cd5e622778bd8b2c89e28a9f5ed-large.jpg",
   "https://www.alentoor.fr/orsay/agenda/6219993-parler-pointu-tournee": "https://www.alentoor.fr/photos/classifieds/54/b6/54b6549a2512cdcb5e959b537c4b64072bcd7be9d88de68e466ab5f163f73ed0-large.jpg",
@@ -27837,9 +27796,8 @@
   "https://openagenda.com/fnac-spectacles/events/michael-hirsch-ya-de-la-joie-tournee-635822": null,
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229870630453": "https://grs.assets.secutix.com/images/catalog/product/med/b3a0301e-9acc-4754-a260-aed9c8c04006.jpg",
   "https://openagenda.com/fnac-spectacles/events/mehdi-djaadi-couleur-framboise-tournee-5517928": null,
-  "https://www.bures-sur-yvette.fr/carnaval-de-bures/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/carnaval.jpg",
-  "https://www.bures-sur-yvette.fr/les-21-kilometres-de-lyvette-edition-2026/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2026/03/21KMYvette2026Banner.jpg",
-  "https://www.bures-sur-yvette.fr/chasse-aux-oeufs-2025/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/chasse-aux-oeufs-2025-bann.jpg"
+  "https://openagenda.com/shotgun/events/henri-texier-essential-quartet-massy": null,
+  "https://openagenda.com/shotgun/events/chassol-feat-alani-massy": null
  },
  "tempsForts": {
   "https://www.gometzlechatel.fr/fr/rb/1712076/sortir": {
