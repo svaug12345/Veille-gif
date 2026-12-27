@@ -24806,9 +24806,6 @@
    "c": "spectacle",
    "g": true
   },
-  "3aa85d32d52c": {
-   "g": false
-  },
   "26a3f1aacea3": {
    "p": "tous",
    "c": "concert",
@@ -24844,11 +24841,6 @@
   },
   "7bb5b5f71e16": {
    "g": false
-  },
-  "28cc40af0a6a": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
   },
   "5060e255e02d": {
    "g": false
@@ -25730,22 +25722,6 @@
    "c": "spectacle",
    "g": true
   },
-  "85deac3a52e2": {
-   "p": "tous",
-   "c": "nature",
-   "g": true
-  },
-  "d386faccab1c": {
-   "g": false
-  },
-  "aea500d932a7": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "223c8d1277d5": {
-   "g": false
-  },
   "4a5c38d9cc7e": {
    "g": false
   },
@@ -25755,9 +25731,6 @@
    "g": true
   },
   "dc8041352469": {
-   "g": false
-  },
-  "c6146b791bb8": {
    "g": false
   },
   "7c45b3caa814": {
@@ -25803,64 +25776,9 @@
    "c": "sport",
    "g": true
   },
-  "0b6fce34d15b": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "8f152e378b51": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "904200275469": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "539c7af08cba": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "de2fc3d70e5b": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "e7debf064e38": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "3cab636519d8": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "8c4afa76093e": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "4bed49f407d5": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "f30ddd276320": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
   "543934d978ed": {
    "p": "adultes",
    "c": "spectacle",
-   "g": true
-  },
-  "8172928e72b5": {
-   "p": "tous",
-   "c": "expo",
    "g": true
   },
   "cbd1f75eb731": {
@@ -25972,19 +25890,6 @@
    "c": "brocante",
    "g": true
   },
-  "2b0ff9c32d3a": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "2b4b17e52218": {
-   "g": false
-  },
-  "e6379235a97e": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
   "2ac94a80ee4f": {
    "p": "adultes",
    "c": "conference",
@@ -26033,11 +25938,6 @@
   "f330aacb1c78": {
    "p": "tous",
    "c": "brocante",
-   "g": true
-  },
-  "2e287190bd19": {
-   "p": "tous",
-   "c": "concert",
    "g": true
   },
   "7bef073e28dd": {
@@ -26326,11 +26226,6 @@
    "c": "concert",
    "g": true
   },
-  "116c88a07c48": {
-   "p": "famille",
-   "c": "brocante",
-   "g": true
-  },
   "011d32428a4d": {
    "p": "famille",
    "c": "brocante",
@@ -26581,11 +26476,6 @@
    "c": "nature",
    "g": true
   },
-  "78d9e8a83d3e": {
-   "p": "tous",
-   "c": "expo",
-   "g": true
-  },
   "a19aa09e076b": {
    "g": false
   },
@@ -26653,9 +26543,6 @@
    "p": "tous",
    "c": "fete",
    "g": true
-  },
-  "39cf7865cb2a": {
-   "g": false
   },
   "14e4f721a131": {
    "g": false
@@ -26895,71 +26782,71 @@
   }
  },
  "exempleParis": {
-  "id": "112047",
-  "event_id": 85561,
-  "url": "https://www.paris.fr/evenements/forever-the-best-show-about-the-king-of-pop-112047",
-  "title": "Forever the best show about the King of Pop",
-  "lead_text": "Michael Jackson a laissé un héritage immense, toujours actuel. « FOREVER », seul spectacle approuvé par la famille Jackson, célèbre ses 15 ans et plus d’un million de spectateurs. Un show exceptionnel pour revivre ses plus grands succès.",
-  "description": "<p>Le 25 juin 2009, le monde a perdu l'artiste POP\nle plus influent de tous les temps.</p><p>Un départ inattendu qui a bouleversé la planète.</p><p><strong>MICHAEL JACKSON</strong> a laissé derrière lui un héritage bien plus\ngrand que la musique.</p><p>Son message et son amour pour la Terre et la\nnature sont aujourd'hui plus pertinents que jamais.</p><p><strong>Richard Walter Productions</strong> est fier de présenter en France : « <strong>FOREVER</strong> » LE SEUL SPECTACLE AU MONDE rendant hommage au <strong>ROI</strong> de la <strong>POP</strong>\net approuvé par les membres de LA FAMILLE JACKSON : Joseph, Jermaine, LaToya.</p><p>Un spectacle qui a déjà réuni plus <strong>d'1.000.000 de SPECTATEURS</strong>, dans de multiples pays tels que la France, le\nDanemark, la République Tchèque, l’Allemagne, le Portugal, la Pologne, la\nSuisse, Israël, le Mexique et bien plus encore… !</p><p><strong>FOREVER</strong> célèbre ses 15 ans sur scène et c’est une\noccasion unique de [re]vivre la musique de <strong>MICHAEL</strong> <strong>JACKSON</strong> qui a marqué à tout jamais l’histoire de la POP.</p><p>Venez vibrer, danser et chanter avec les 20\nartistes de <strong>FOREVER</strong> qui vous feront vivre\nune expérience fascinante et intense à travers les plus grands succès de\nMICHAEL JACKSON.</p><p>Une mise en scène époustouflante qui captivera\nles fans et les admirateurs de son œuvre, toutes générations confondues.</p><p><strong>FOREVER, en tournée dans\nles plus grandes salles de France !</strong></p>",
-  "date_start": "2027-02-09T20:30:00+00:00",
+  "id": "129865",
+  "event_id": 97434,
+  "url": "https://www.paris.fr/evenements/sylvain-rifflet-getz-100-autour-de-stan-getz-au-38riv-ja-129865",
+  "title": "Sylvain Rifflet - Getz 100’, Autour de Stan Getz au 38Riv Ja",
+  "lead_text": "Dans le prolongement de son travail autour des répertoires de Stan Getz, icône intemporelle du saxophone ténor (Refocus, Remember Stan Getz…), Sylvain Rifflet revisite en quartet une sélection des thèmes emblématiques qui ont fait la renommée de celui que l’on surnommait « The Sound ».",
+  "description": "<p>Line-up : Sylvain Rifflet : saxophone ; Sandro Zerafa : guitare ; Etienne Renard : contrebasse ; Guilhem Flouzat : batterie</p><p>Le 38Riv Jazz Club est une salle intimiste au cœur du Marais (38 rue de Rivoli, Paris 4e), dédiée au jazz et aux musiques improvisées.</p>",
+  "date_start": "2027-02-10T21:30:00+00:00",
   "date_end": "2027-02-10T22:30:00+00:00",
-  "occurrences": "2027-02-09T20:30:00+02:00_2027-02-09T22:30:00+02:00;2027-02-10T20:30:00+02:00_2027-02-10T22:30:00+02:00",
-  "date_description": "Le mercredi 10 février 2027<br />de 20h30 à 22h30<br />Le mardi 09 février 2027<br />de 20h30 à 22h30<br />",
-  "cover_url": "https://cdn.paris.fr/qfapv4/2026/10/08/huge-15325d0aed578cc3de59a29b56249053.jpg",
-  "cover_alt": "FOREVER THE BEST SHOW ABOUT THE KING OF POP",
-  "cover_credit": "Richard Walter Productions",
+  "occurrences": "2027-02-10T19:30:00+02:00_2027-02-10T20:30:00+02:00;2027-02-10T21:30:00+02:00_2027-02-10T22:30:00+02:00",
+  "date_description": "Le mercredi 10 février 2027<br />de 21h30 à 22h30<br />Le mercredi 10 février 2027<br />de 19h30 à 20h30<br />",
+  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/17/huge-c9856710230609a535d6b1486d9456cf.jpg",
+  "cover_alt": null,
+  "cover_credit": null,
   "locations": [
    {
     "accessibility": {
      "blind": null,
-     "pmr": 1,
+     "pmr": null,
      "deaf": null,
      "sign_language": null,
      "mental": null
     },
-    "address_street": "34 BOULEVARD VICTOR",
-    "address_zipCode": "75015",
+    "address_street": "38, rue de Rivoli",
+    "address_zipCode": "75004",
     "address_details": "",
-    "address_name": "LE DOME DE PARIS",
-    "address_lat_lon": "48.8338529871934,2.28435997026244",
+    "address_name": "38Riv Jazz Club",
+    "address_lat_lon": "48.856427003097,2.3564829781449",
     "location_type": "address",
-    "address_city": "PARIS"
+    "address_city": "Paris"
    }
   ],
-  "address_name": "LE DOME DE PARIS",
-  "address_street": "34 BOULEVARD VICTOR",
-  "address_zipcode": "75015",
+  "address_name": "38Riv Jazz Club",
+  "address_street": "38, rue de Rivoli",
+  "address_zipcode": "75004",
   "address_city": "Paris",
   "lat_lon": {
-   "lon": 2.28435997026244,
-   "lat": 48.8338529871934
+   "lon": 2.3564829781449,
+   "lat": 48.856427003097
   },
-  "pmr": 1,
+  "pmr": null,
   "blind": null,
   "deaf": null,
   "sign_language": null,
   "mental": null,
   "transport": null,
-  "contact_url": "https://www.leconcertextraordinaire.com/en-tournee/forever-concerts",
-  "contact_phone": "+33321265294",
-  "contact_mail": "info@haracom.fr",
-  "contact_facebook": "https://www.facebook.com/leconcertextraordinaire",
+  "contact_url": "https://38riv.com/concerts/sylvain-rifflet-getz-100",
+  "contact_phone": null,
+  "contact_mail": "contact@38riv.com",
+  "contact_facebook": null,
   "contact_twitter": null,
   "price_type": "payant",
-  "price_detail": "<p><b>Tarifs&nbsp;: </b></p><p>Carré Or&nbsp;: 98 €&nbsp; / &lt;25 ans&nbsp;: 49 €</p><p>Cat. 1&nbsp;: 79 € &nbsp;/ &lt;\r\n25 ans&nbsp;: 39.50 €</p><p>Cat.2&nbsp;: 62 € / &lt; 25\r\nans&nbsp;: 31 €</p><p>Cat. 3&nbsp;: 45 € /&nbsp;&lt; 25 ans :</p><p><b>Infos Groupes et CE</b>&nbsp;:\r\nHaracom Tél&nbsp;: 03.21.26.52.94</p><p>https://www.ticketmaster.fr/fr/manifestation/forever-billet/idmanif/659601/idtier/28239479</p>",
-  "access_type": "obligatoire",
-  "access_link": "https://www.leconcertextraordinaire.com/en-tournee/forever-concerts",
-  "access_link_text": "Lien de réservation",
-  "updated_at": "2026-10-08T11:47:26+00:00",
+  "price_detail": "<p>Tarif plein en ligne : 24€</p>",
+  "access_type": "conseillée",
+  "access_link": "https://38riv.com/concerts/sylvain-rifflet-getz-100",
+  "access_link_text": "Réservation / Billetterie",
+  "updated_at": "2026-12-17T12:59:55+00:00",
   "image_couverture": null,
   "programs": null,
   "address_url": null,
   "address_url_text": null,
   "address_text": null,
-  "title_event": "FOREVER THE BEST SHOW ABOUT THE KING OF POP",
-  "audience": "Public enfants, jeunes et adultes.",
+  "title_event": "Sylvain Rifflet - Getz 100’ — Autour de Stan Getz",
+  "audience": "Tout public.",
   "childrens": null,
-  "group": "Agenda",
+  "group": "Aucun",
   "locale": "fr",
   "rank": 500,
   "weight": 1,
@@ -26967,19 +26854,19 @@
   "universe_tags": null,
   "event_indoor": 1,
   "event_pets_allowed": 0,
-  "contact_organisation_name": "Richard Walter Productions",
+  "contact_organisation_name": "38Riv",
   "contact_url_text": null,
   "contact_vimeo": null,
   "contact_deezer": null,
   "contact_tiktok": null,
   "contact_twitch": null,
   "contact_spotify": null,
-  "contact_youtube": "https://youtu.be/AvZMndJo2yk",
+  "contact_youtube": null,
   "contact_bandcamp": null,
   "contact_linkedin": null,
   "contact_snapchat": null,
   "contact_whatsapp": null,
-  "contact_instagram": "https://www.instagram.com/leconcertextraordinaire/",
+  "contact_instagram": null,
   "contact_messenger": null,
   "contact_pinterest": null,
   "contact_soundcloud": null,
@@ -27410,7 +27297,6 @@
   "https://www.destination-yvelines.fr/evenement/hotel-les-lumieres-le-petit-dejeuner-royal/": "https://www.destination-yvelines.fr/app/uploads/cache/2026/12/capture-decran-2026-12-09-105019/1100562547.png",
   "https://www.destination-yvelines.fr/evenement/trianon-palace-les-ateliers-patisserie-secrets-douceurs-sucrees/": "https://www.destination-yvelines.fr/app/uploads/cache/2026/12/7-1/1761533620.png",
   "https://www.destination-yvelines.fr/evenement/concert-du-choeur-philmusic-a-rambouillet/": "https://www.destination-yvelines.fr/app/uploads/cache/2026/11/concerts-philmusic/2018103298.jpg",
-  "https://www.destination-yvelines.fr/evenement/visite-commentee-100-ans-de-diplomatie-a-rambouillet/": "https://www.destination-yvelines.fr/app/uploads/2026/06/nouveau-circuit-visite-chateau-rbt-min.jpg",
   "https://www.essonnetourisme.com/p/programme-animakt-septembre-decembre-2026/": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/166/33/42607014-diaporama.jpg",
   "https://www.parc-naturel-chevreuse.fr/balades-des-guides-du-parc": "https://www.parc-naturel-chevreuse.fr/sites/default/files/styles/meta/public/2023-06/2019-06-08-sb-groupe_0.png?h=e54b63f1&itok=OfNhEyjX",
   "https://www.parc-naturel-chevreuse.fr/exposition-metamorphoses-photographiques-caroline-leite": "https://www.parc-naturel-chevreuse.fr/sites/default/files/styles/meta/public/2026-11/42830984-990x1400.jpg?itok=RFDXHo2A",
@@ -27767,7 +27653,6 @@
   "https://openagenda.com/fnac-spectacles/events/le-retour-dulysse-dans-sa-patrie-5528818": null,
   "https://openagenda.com/boxsons/events/pauline-croze-9678734": null,
   "https://vide-greniers.org/evenement/1051447/20261225": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://vide-greniers.org/evenement/1029124": "https://vide-greniers.org/images/theme/1/app.png",
   "https://www.alentoor.fr/versailles/agenda/6521233-eloge-de-l-ombre-photographies-de-yasumichi-morita": "https://www.alentoor.fr/assets/img/event/default/exposition-medium.jpg",
   "https://vide-greniers.org/evenement/483561": "https://vide-greniers.org/images/theme/1/app.png",
   "https://www.alentoor.fr/versailles/agenda/6557278-le-parcours-du-roi-2026": null,
@@ -27791,13 +27676,25 @@
   "https://www.theatresqy.org/saison/spectacle/bezperan-.htm": "https://photo.theatresqy.org/media/s/959/95907/bezperan_bilaka_daniel_san_pedro_danse_musique_charlotte-costa_1_285_285r.jpg",
   "https://www.alentoor.fr/saint-remy-les-chevreuse/agenda/6397114-amaia-tel-un-phenix": "https://www.alentoor.fr/photos/classifieds/6a/1c/6a1cf30caa7d66b20d8e3fdc26812a9582de388b582f289da68ebe6e7f88a96c-large.jpg",
   "https://www.villebon-sur-yvette.fr/evenements/trocnroll-2/": "https://www.villebon-sur-yvette.fr/app/uploads/2025/03/Trocnroll-2.png",
-  "https://openagenda.com/seeticket/events/robinson-khoury-aria-9605253": null,
   "https://openagenda.com/seeticket/events/teknibal-la-cigue-cocanha-inizi-and-cie-enezeg-2454161": null,
   "https://openagenda.com/fnac-spectacles/events/michael-hirsch-ya-de-la-joie-tournee-635822": null,
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229870630453": "https://grs.assets.secutix.com/images/catalog/product/med/b3a0301e-9acc-4754-a260-aed9c8c04006.jpg",
   "https://openagenda.com/fnac-spectacles/events/mehdi-djaadi-couleur-framboise-tournee-5517928": null,
   "https://openagenda.com/shotgun/events/henri-texier-essential-quartet-massy": null,
-  "https://openagenda.com/shotgun/events/chassol-feat-alani-massy": null
+  "https://vide-greniers.org/evenement/1051681": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1052685": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1052720": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1052729": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1052890": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1052740": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1053268": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://www.alentoor.fr/cernay-la-ville/agenda/6391966-les-aventures-de-noel-a-la-chouette": "https://www.alentoor.fr/photos/classifieds/37/1c/371cf0f9677ade60fb6924ce683daaed08be757567625c575dce1d7721c9332a-large.jpg",
+  "https://vide-greniers.org/evenement/1053385/20261226": "https://assets.agenda.org/photo/8/01a29a5d-dfdb-73b2-bf51-29c5d1d0a884.jpg",
+  "https://openagenda.com/shotgun/events/robinson-khoury-aria-massy": null,
+  "https://openagenda.com/seeticket/events/chassol-feat-alani-6032006": null,
+  "https://www.bures-sur-yvette.fr/carnaval-de-bures/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/carnaval.jpg",
+  "https://www.bures-sur-yvette.fr/chasse-aux-oeufs-2025/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/chasse-aux-oeufs-2025-bann.jpg",
+  "https://www.bures-sur-yvette.fr/les-21-kilometres-de-lyvette-edition-2026/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2026/03/21KMYvette2026Banner.jpg"
  },
  "tempsForts": {
   "https://www.gometzlechatel.fr/fr/rb/1712076/sortir": {
