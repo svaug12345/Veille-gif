@@ -24816,9 +24816,6 @@
    "c": "nature",
    "g": true
   },
-  "be3dce491fbb": {
-   "g": false
-  },
   "e2ffa47e5388": {
    "p": "tous",
    "c": "expo",
@@ -25722,45 +25719,8 @@
    "c": "spectacle",
    "g": true
   },
-  "4a5c38d9cc7e": {
-   "g": false
-  },
-  "933da3ba98de": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
-  },
   "dc8041352469": {
    "g": false
-  },
-  "7c45b3caa814": {
-   "g": false
-  },
-  "78d8e715531f": {
-   "g": false
-  },
-  "d24f6631692d": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
-  },
-  "6cc92632ddc7": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
-  },
-  "9a313fa73f79": {
-   "g": false
-  },
-  "bb0c3067ad12": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
-  },
-  "3bfb71632c8f": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
   },
   "53d20811fa16": {
    "g": false
@@ -25770,11 +25730,6 @@
   },
   "0cf8643182a2": {
    "g": false
-  },
-  "ebb1cd7f1eda": {
-   "p": "tous",
-   "c": "sport",
-   "g": true
   },
   "543934d978ed": {
    "p": "adultes",
@@ -25799,11 +25754,6 @@
   "779ab64bfd01": {
    "p": "famille",
    "c": "spectacle",
-   "g": true
-  },
-  "ed4d239ec0c9": {
-   "p": "famille",
-   "c": "brocante",
    "g": true
   },
   "99011033fd7d": {
@@ -25930,16 +25880,6 @@
    "c": "concert",
    "g": true
   },
-  "e442d77748dc": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
-  },
-  "f330aacb1c78": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
-  },
   "7bef073e28dd": {
    "p": "famille",
    "c": "atelier",
@@ -25992,44 +25932,6 @@
   },
   "21f6ab7c41f6": {
    "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "4d35e5359823": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "405ad97a6ea4": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "0176a5ecce48": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "138bd8ffcaf5": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "d3412e8ecd00": {
-   "p": "famille",
-   "c": "concert",
-   "g": true
-  },
-  "d5b00c9ac9a3": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "770670464a6d": {
-   "g": false
-  },
-  "51daae5e79ee": {
-   "p": "tous",
    "c": "spectacle",
    "g": true
   },
@@ -26224,11 +26126,6 @@
   "ef829ea844eb": {
    "p": "adultes",
    "c": "concert",
-   "g": true
-  },
-  "011d32428a4d": {
-   "p": "famille",
-   "c": "brocante",
    "g": true
   },
   "6d440398cf64": {
@@ -26544,9 +26441,6 @@
    "c": "fete",
    "g": true
   },
-  "14e4f721a131": {
-   "g": false
-  },
   "92c3ee62785f": {
    "g": false
   },
@@ -26624,11 +26518,6 @@
   },
   "cee70963afeb": {
    "g": false
-  },
-  "cac69f366480": {
-   "p": "adultes",
-   "c": "autre",
-   "g": true
   },
   "c14934d8b384": {
    "p": "famille",
@@ -26782,17 +26671,17 @@
   }
  },
  "exempleParis": {
-  "id": "129865",
-  "event_id": 97434,
-  "url": "https://www.paris.fr/evenements/sylvain-rifflet-getz-100-autour-de-stan-getz-au-38riv-ja-129865",
-  "title": "Sylvain Rifflet - Getz 100’, Autour de Stan Getz au 38Riv Ja",
-  "lead_text": "Dans le prolongement de son travail autour des répertoires de Stan Getz, icône intemporelle du saxophone ténor (Refocus, Remember Stan Getz…), Sylvain Rifflet revisite en quartet une sélection des thèmes emblématiques qui ont fait la renommée de celui que l’on surnommait « The Sound ».",
-  "description": "<p>Line-up : Sylvain Rifflet : saxophone ; Sandro Zerafa : guitare ; Etienne Renard : contrebasse ; Guilhem Flouzat : batterie</p><p>Le 38Riv Jazz Club est une salle intimiste au cœur du Marais (38 rue de Rivoli, Paris 4e), dédiée au jazz et aux musiques improvisées.</p>",
-  "date_start": "2027-02-10T21:30:00+00:00",
-  "date_end": "2027-02-10T22:30:00+00:00",
-  "occurrences": "2027-02-10T19:30:00+02:00_2027-02-10T20:30:00+02:00;2027-02-10T21:30:00+02:00_2027-02-10T22:30:00+02:00",
-  "date_description": "Le mercredi 10 février 2027<br />de 21h30 à 22h30<br />Le mercredi 10 février 2027<br />de 19h30 à 20h30<br />",
-  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/17/huge-c9856710230609a535d6b1486d9456cf.jpg",
+  "id": "129427",
+  "event_id": 97006,
+  "url": "https://www.paris.fr/evenements/carte-blanche-a-malou-oheix-en-concert-au-38riv-jazz-club-129427",
+  "title": "Carte blanche à Malou Oheix en concert au 38Riv Jazz Club",
+  "lead_text": "Vocaliste et improvisatrice, Malou Oheix nous invite à découvrir son univers personnel, nourri des multiples influences et rencontres musicales qui jalonnent son parcours.",
+  "description": "<p>Vocaliste et improvisatrice, Malou Oheix nous invite à découvrir son univers personnel, nourri des multiples influences et rencontres musicales qui jalonnent son parcours. Active depuis plusieurs années sur la scène jazz parisienne, elle s’est illustrée dans différents projets en tant que sidewoman. Récemment lauréate du Herbie Hancock International Vocal Competition 2026, elle présente aujourd’hui pour la première fois son propre projet, au gré de ses inspirations.</p><p>Line-up : Malou Oheix : voix ; Sylvain Le Ray : piano ; Léo Tochon : batterie ; Ludovic Prieur : contrebasse</p><p>Le 38Riv Jazz Club est une salle intimiste au cœur du Marais (38 rue de Rivoli, Paris 4e), dédiée au jazz et aux musiques improvisées.</p>",
+  "date_start": "2027-02-11T21:30:00+00:00",
+  "date_end": "2027-02-11T22:30:00+00:00",
+  "occurrences": "2027-02-11T19:30:00+02:00_2027-02-11T20:30:00+02:00;2027-02-11T21:30:00+02:00_2027-02-11T22:30:00+02:00",
+  "date_description": "Le jeudi 11 février 2027<br />de 21h30 à 22h30<br />Le jeudi 11 février 2027<br />de 19h30 à 20h30<br />",
+  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/14/huge-4a9b0974c667453e03cc413a15aa0b97.jpg",
   "cover_alt": null,
   "cover_credit": null,
   "locations": [
@@ -26827,7 +26716,7 @@
   "sign_language": null,
   "mental": null,
   "transport": null,
-  "contact_url": "https://38riv.com/concerts/sylvain-rifflet-getz-100",
+  "contact_url": "https://38riv.com/concerts/carte-blanche-malou-oheix",
   "contact_phone": null,
   "contact_mail": "contact@38riv.com",
   "contact_facebook": null,
@@ -26835,15 +26724,15 @@
   "price_type": "payant",
   "price_detail": "<p>Tarif plein en ligne : 24€</p>",
   "access_type": "conseillée",
-  "access_link": "https://38riv.com/concerts/sylvain-rifflet-getz-100",
+  "access_link": "https://38riv.com/concerts/carte-blanche-malou-oheix",
   "access_link_text": "Réservation / Billetterie",
-  "updated_at": "2026-12-17T12:59:55+00:00",
+  "updated_at": "2026-12-15T11:23:12+00:00",
   "image_couverture": null,
   "programs": null,
   "address_url": null,
   "address_url_text": null,
   "address_text": null,
-  "title_event": "Sylvain Rifflet - Getz 100’ — Autour de Stan Getz",
+  "title_event": "Carte blanche à Malou Oheix",
   "audience": "Tout public.",
   "childrens": null,
   "group": "Aucun",
@@ -27282,6 +27171,14 @@
   "la queue les yvelines": {
    "lat": 48.8042,
    "lon": 1.7603
+  },
+  "viry chatillon": {
+   "lat": 48.6662,
+   "lon": 2.3758
+  },
+  "richebourg": {
+   "lat": 48.825,
+   "lon": 1.634
   }
  },
  "images": {
@@ -27553,8 +27450,6 @@
   "https://openagenda.com/fnac-spectacles/events/le-jeu-de-lamour-et-du-hasard-490488": null,
   "https://www.theatresqy.org/saison/spectacle/atelier-dinitiation-a-la-danse-basque.htm": "https://photo.theatresqy.org/media/s/963/96314/bezperan_bilaka_daniel_san_pedro_danse_musique_mcmonin_285_285r.jpg",
   "https://www.destination-yvelines.fr/evenement/le-village-de-montreuil-visite-guidee/": "https://www.destination-yvelines.fr/app/uploads/cache/2023/12/internet-montreuil-@ville-de-versailles/836489470.jpg",
-  "https://vide-greniers.org/evenement/483561/20261226": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://vide-greniers.org/evenement/1028339": "https://vide-greniers.org/images/theme/1/app.png",
   "https://openagenda.com/fnac-spectacles/events/eternels-6703478": null,
   "https://www.lesbordsdescenes.fr/spectacle/midi-labcine/": "https://www.lesbordsdescenes.fr/wp-content/uploads/2026/11/DSC03176-scaled.jpg",
   "https://openagenda.com/fnac-spectacles/events/thais-fille-de-joie-tournee-2967701": null,
@@ -27663,8 +27558,6 @@
   "https://vide-greniers.org/evenement/299628": "https://vide-greniers.org/images/theme/1/app.png",
   "https://l-azimut.fr/evenements/les-contes-de-perrault/": "https://l-azimut.fr/wp-content/uploads/2026/06/mise-en-avant-c-dr-1.png",
   "https://www.alentoor.fr/trappes/agenda/6393323-effractions": "https://www.alentoor.fr/photos/classifieds/7f/52/7f52c0b6bbea6510a53d03e0a2f2310d72869603f3b5af96859fe8ae82eb0a54-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6444291-le-parcours-du-roi-chateau-de-versailles": "https://www.alentoor.fr/photos/classifieds/27/b2/27b2f62b7c638aecc08881dd37ae9c1ce4a373a1c3f4b7861290a38468461bad-large.jpg",
-  "https://www.alentoor.fr/versailles/agenda/4650029-la-voie-de-l-ecuyere-academie-equestre-de-versailles": "https://www.alentoor.fr/photos/classifieds/b3/22/b322310fc0e5fb2e03bdb46d449300fe72b2d4d7b7bcace558f99e35c8dbf67f-large.jpg",
   "https://www.mairie-orsay.fr/agenda/diva-de-marie-busato/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/12/concert_maison.png",
   "https://www.mairie-orsay.fr/agenda/cafe-voisinage-8/": "https://www.mairie-orsay.fr/wp-content/uploads/2025/05/cafevoisinage-1.jpg",
   "https://www.alentoor.fr/gif-sur-yvette/agenda/6564241-le-peril-ia-individualisme-democratie-regulations": "https://www.alentoor.fr/assets/img/event/default/conference-medium.jpg",
@@ -27689,12 +27582,16 @@
   "https://vide-greniers.org/evenement/1052740": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1053268": "https://vide-greniers.org/images/theme/1/app.png",
   "https://www.alentoor.fr/cernay-la-ville/agenda/6391966-les-aventures-de-noel-a-la-chouette": "https://www.alentoor.fr/photos/classifieds/37/1c/371cf0f9677ade60fb6924ce683daaed08be757567625c575dce1d7721c9332a-large.jpg",
-  "https://vide-greniers.org/evenement/1053385/20261226": "https://assets.agenda.org/photo/8/01a29a5d-dfdb-73b2-bf51-29c5d1d0a884.jpg",
   "https://openagenda.com/shotgun/events/robinson-khoury-aria-massy": null,
-  "https://openagenda.com/seeticket/events/chassol-feat-alani-6032006": null,
   "https://www.bures-sur-yvette.fr/carnaval-de-bures/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/carnaval.jpg",
   "https://www.bures-sur-yvette.fr/chasse-aux-oeufs-2025/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/chasse-aux-oeufs-2025-bann.jpg",
-  "https://www.bures-sur-yvette.fr/les-21-kilometres-de-lyvette-edition-2026/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2026/03/21KMYvette2026Banner.jpg"
+  "https://www.bures-sur-yvette.fr/les-21-kilometres-de-lyvette-edition-2026/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2026/03/21KMYvette2026Banner.jpg",
+  "https://vide-greniers.org/evenement/1049911": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/516283": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1053272": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1053540": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-greniers.org/evenement/1052686": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://openagenda.com/shotgun/events/chassol-feat-alani-massy": null
  },
  "tempsForts": {
   "https://www.gometzlechatel.fr/fr/rb/1712076/sortir": {
