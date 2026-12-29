@@ -25722,9 +25722,6 @@
   "dc8041352469": {
    "g": false
   },
-  "53d20811fa16": {
-   "g": false
-  },
   "967d5dd4347a": {
    "g": false
   },
@@ -25880,61 +25877,6 @@
    "c": "concert",
    "g": true
   },
-  "7bef073e28dd": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "40f42c5cc9d3": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "adffaac4f32c": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "e54376964a9c": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "60ca0775eb60": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "ece4bd4b6283": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "6e988a0d8ad3": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "76d4c293f7e8": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "3176084aeeeb": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "5f001343ed44": {
-   "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "21f6ab7c41f6": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
   "f089be4fc765": {
    "p": "adultes",
    "c": "concert",
@@ -26010,53 +25952,13 @@
    "c": "concert",
    "g": true
   },
-  "ed49b3cb2d07": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
-  "2cfa488d04f7": {
-   "p": "adultes",
-   "c": "spectacle",
-   "g": true
-  },
   "0f26e745c82f": {
-   "p": "adultes",
-   "c": "concert",
-   "g": true
-  },
-  "43790670b131": {
    "p": "adultes",
    "c": "concert",
    "g": true
   },
   "26ef59825dde": {
    "p": "tous",
-   "c": "spectacle",
-   "g": true
-  },
-  "63d50e2ba83b": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "353b426db81d": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "4886355dac46": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "4f695003dbba": {
-   "p": "tous",
-   "c": "autre",
-   "g": true
-  },
-  "2766df1dbdc3": {
-   "p": "adultes",
    "c": "spectacle",
    "g": true
   },
@@ -26077,11 +25979,6 @@
   },
   "b7baef32cc90": {
    "g": false
-  },
-  "fff04c9a5cd3": {
-   "p": "famille",
-   "c": "spectacle",
-   "g": true
   },
   "d671967be242": {
    "p": "tous",
@@ -26441,9 +26338,6 @@
    "c": "fete",
    "g": true
   },
-  "92c3ee62785f": {
-   "g": false
-  },
   "b9422499933b": {
    "g": false
   },
@@ -26671,18 +26565,18 @@
   }
  },
  "exempleParis": {
-  "id": "129427",
-  "event_id": 97006,
-  "url": "https://www.paris.fr/evenements/carte-blanche-a-malou-oheix-en-concert-au-38riv-jazz-club-129427",
-  "title": "Carte blanche à Malou Oheix en concert au 38Riv Jazz Club",
-  "lead_text": "Vocaliste et improvisatrice, Malou Oheix nous invite à découvrir son univers personnel, nourri des multiples influences et rencontres musicales qui jalonnent son parcours.",
-  "description": "<p>Vocaliste et improvisatrice, Malou Oheix nous invite à découvrir son univers personnel, nourri des multiples influences et rencontres musicales qui jalonnent son parcours. Active depuis plusieurs années sur la scène jazz parisienne, elle s’est illustrée dans différents projets en tant que sidewoman. Récemment lauréate du Herbie Hancock International Vocal Competition 2026, elle présente aujourd’hui pour la première fois son propre projet, au gré de ses inspirations.</p><p>Line-up : Malou Oheix : voix ; Sylvain Le Ray : piano ; Léo Tochon : batterie ; Ludovic Prieur : contrebasse</p><p>Le 38Riv Jazz Club est une salle intimiste au cœur du Marais (38 rue de Rivoli, Paris 4e), dédiée au jazz et aux musiques improvisées.</p>",
-  "date_start": "2027-02-11T21:30:00+00:00",
-  "date_end": "2027-02-11T22:30:00+00:00",
-  "occurrences": "2027-02-11T19:30:00+02:00_2027-02-11T20:30:00+02:00;2027-02-11T21:30:00+02:00_2027-02-11T22:30:00+02:00",
-  "date_description": "Le jeudi 11 février 2027<br />de 21h30 à 22h30<br />Le jeudi 11 février 2027<br />de 19h30 à 20h30<br />",
-  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/14/huge-4a9b0974c667453e03cc413a15aa0b97.jpg",
-  "cover_alt": null,
+  "id": "130216",
+  "event_id": 97774,
+  "url": "https://www.paris.fr/evenements/the-dedication-big-band-130216",
+  "title": "The Dedication Big Band",
+  "lead_text": "Dedication Big Band réunit la fine fleur de la nouvelle génération française du jazz, rencontrée lors du passage du batteur Philippe Maniez au Conservatoire National Supérieur de Paris.",
+  "description": "<p>La France est une terre de big bands.</p><p>Elle a même inventé un Orchestre National de Jazz !</p><p>Régulièrement dans l’Hexagone, de fines plumes font leur apparition et continuent à vouloir penser le jazz en grand format. Batteur franco-américain qui a étudié avec le grand arrangeur Vince Mendoza et collaboré avec Kurt Rosenwinkel, Philippe Maniez est l’une d’entre elles.</p><p>Son Dedication Big Band réunit la fine fleur de la nouvelle génération française du jazz, rencontrée lors de son passage au Conservatoire National Supérieur de Paris : Pierre-Marie Lapprand du groupe Chrones, Balthazar Naturel de Monsieur Mâlâ, et bien d’autres (12, précisément). L'ensemble allie des mises en place extrêmement soignées de partitions sophistiquées à un esprit ludique, faisant souffler un vent de folie particulièrement excitant à entendre. À découvrir !</p><p>Pascal Mabit / saxophone</p><p>Guillaume Guedin / saxophone</p><p>Pierre-Marie Lapprand / saxophone</p><p>Bastien Weeger / saxophone</p><p>Balthazar Naturel / saxophone</p><p>Alexis Bourguignon / trompette</p><p>Léo Jeannet / trompette</p><p>Noé Codjia / trompette</p><p>Jules Jassef / trompette</p><p>Jules Boittin / trombone</p><p>Michael Ballue / trombone</p><p>Vladimir Médail / guitares</p><p>Julia Perminova / piano</p><p>Etienne Renard /contrebasse</p><p>Philippe Maniez / batterie, composition et direction</p>",
+  "date_start": "2027-02-12T21:30:00+00:00",
+  "date_end": "2027-02-12T22:30:00+00:00",
+  "occurrences": "2027-02-12T21:30:00+02:00_2027-02-12T22:30:00+02:00",
+  "date_description": "Le vendredi 12 février 2027<br />de 21h30 à 22h30<br />",
+  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/23/huge-e8856c5bd12c4a11941faab2885a7017.jpeg",
+  "cover_alt": "The Dedication Big Band",
   "cover_credit": null,
   "locations": [
    {
@@ -26693,22 +26587,23 @@
      "sign_language": null,
      "mental": null
     },
-    "address_street": "38, rue de Rivoli",
-    "address_zipCode": "75004",
-    "address_details": "",
-    "address_name": "38Riv Jazz Club",
-    "address_lat_lon": "48.856427003097,2.3564829781449",
-    "location_type": "address",
+    "address_street": "141 Rue de Tolbiac",
+    "address_zipCode": "75013",
+    "address_details": "Concerts à 19h30 & 21h30\nJam sessions à partir de 22h30\nDu mercredi au samedi de 19h à 2h\nDimanche ateliers & concerts de 15h à 00h\n\nInfos & privatisation\nwww.jassclub.paris\ncontact@jassclub.paris",
+    "address_url": "https://jassclub.paris/",
+    "address_name": "JASS CLUB PARIS",
+    "address_lat_lon": "48.8259553,2.3592185",
+    "location_type": "lieu",
     "address_city": "Paris"
    }
   ],
-  "address_name": "38Riv Jazz Club",
-  "address_street": "38, rue de Rivoli",
-  "address_zipcode": "75004",
+  "address_name": "JASS CLUB PARIS",
+  "address_street": "141 Rue de Tolbiac",
+  "address_zipcode": "75013",
   "address_city": "Paris",
   "lat_lon": {
-   "lon": 2.3564829781449,
-   "lat": 48.856427003097
+   "lon": 2.3592185,
+   "lat": 48.8259553
   },
   "pmr": null,
   "blind": null,
@@ -26716,34 +26611,34 @@
   "sign_language": null,
   "mental": null,
   "transport": null,
-  "contact_url": "https://38riv.com/concerts/carte-blanche-malou-oheix",
+  "contact_url": null,
   "contact_phone": null,
-  "contact_mail": "contact@38riv.com",
+  "contact_mail": null,
   "contact_facebook": null,
   "contact_twitter": null,
   "price_type": "payant",
-  "price_detail": "<p>Tarif plein en ligne : 24€</p>",
-  "access_type": "conseillée",
-  "access_link": "https://38riv.com/concerts/carte-blanche-malou-oheix",
-  "access_link_text": "Réservation / Billetterie",
-  "updated_at": "2026-12-15T11:23:12+00:00",
+  "price_detail": "Tarif standard : 19 EUR\r\nTarif réduit : 16 EUR\r\nOffre limitée : 12 EUR",
+  "access_type": "obligatoire",
+  "access_link": "https://billetterie.jassclub.paris/agenda/888-The-Dedication-Big-Band",
+  "access_link_text": "Réserver",
+  "updated_at": "2026-12-23T16:34:04+00:00",
   "image_couverture": null,
   "programs": null,
   "address_url": null,
   "address_url_text": null,
   "address_text": null,
-  "title_event": "Carte blanche à Malou Oheix",
+  "title_event": "The Dedication Big Band",
   "audience": "Tout public.",
   "childrens": null,
   "group": "Aucun",
   "locale": "fr",
   "rank": 500,
   "weight": 1,
-  "qfap_tags": "Concert",
+  "qfap_tags": "Concert;Festival",
   "universe_tags": null,
   "event_indoor": 1,
   "event_pets_allowed": 0,
-  "contact_organisation_name": "38Riv",
+  "contact_organisation_name": null,
   "contact_url_text": null,
   "contact_vimeo": null,
   "contact_deezer": null,
@@ -27209,7 +27104,6 @@
   "https://www.alentoor.fr/chevreuse/agenda/5989032-expo-entre-les-mondes-a-chevreuse": "https://www.alentoor.fr/photos/classifieds/f7/6e/f76e0d676e10c9311c4e0b80a010c94c3b8ee4f1d27faf755b67254aed96d128-large.jpg",
   "https://www.universite-paris-saclay.fr/evenements/voyage-dans-linvisible-manipulez-la-matiere": "https://www.universite-paris-saclay.fr/sites/default/files/media/agenda/219bf3ad552c4d3cbaa68425a3dafd89.full.image.jpg",
   "https://www.alentoor.fr/verrieres-le-buisson/agenda/6098625-alea-moretti-l-aventure-immersive-a-verrieres-le-buisson": "https://www.alentoor.fr/photos/classifieds/5d/4d/5d4de68ae0b7fd90e10c07a0dd7299e0d4cbf8f6cbe066ece5c29342183d3e7a-large.jpg",
-  "https://www.fest.fr/eveil-somatique-2759045.html": "https://www.fest.fr/images/evenements/principales/2759045.jpg",
   "https://www.fest.fr/chateau-de-versailles-jardins-domaine-de-trianon-visite-guidee-transport-2767555.html": null,
   "https://magny-les-hameaux.fr/agenda/ateliers-rap-avec-keurta": "https://magny-les-hameaux.fr/sites/default/files/image/2026-07/flyer-listen-to-this-toussaint.jpg",
   "https://www.lesulis.fr/13-6012/actualites/fiche/programme-des-vacances-de-fin-d-annee.htm": "https://www.lesulis.fr/fileadmin/www.lesulis.fr/MEDIA/Partenaires/IdFMobilites.png",
@@ -27573,7 +27467,6 @@
   "https://openagenda.com/fnac-spectacles/events/michael-hirsch-ya-de-la-joie-tournee-635822": null,
   "https://billetterie.opera-massy.com/selection/event/date?productId=10229870630453": "https://grs.assets.secutix.com/images/catalog/product/med/b3a0301e-9acc-4754-a260-aed9c8c04006.jpg",
   "https://openagenda.com/fnac-spectacles/events/mehdi-djaadi-couleur-framboise-tournee-5517928": null,
-  "https://openagenda.com/shotgun/events/henri-texier-essential-quartet-massy": null,
   "https://vide-greniers.org/evenement/1051681": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1052685": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1052720": "https://vide-greniers.org/images/theme/1/app.png",
@@ -27581,17 +27474,13 @@
   "https://vide-greniers.org/evenement/1052890": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1052740": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1053268": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://www.alentoor.fr/cernay-la-ville/agenda/6391966-les-aventures-de-noel-a-la-chouette": "https://www.alentoor.fr/photos/classifieds/37/1c/371cf0f9677ade60fb6924ce683daaed08be757567625c575dce1d7721c9332a-large.jpg",
-  "https://openagenda.com/shotgun/events/robinson-khoury-aria-massy": null,
   "https://www.bures-sur-yvette.fr/carnaval-de-bures/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/carnaval.jpg",
   "https://www.bures-sur-yvette.fr/chasse-aux-oeufs-2025/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/chasse-aux-oeufs-2025-bann.jpg",
   "https://www.bures-sur-yvette.fr/les-21-kilometres-de-lyvette-edition-2026/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2026/03/21KMYvette2026Banner.jpg",
-  "https://vide-greniers.org/evenement/1049911": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://vide-greniers.org/evenement/516283": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://vide-greniers.org/evenement/1053272": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://vide-greniers.org/evenement/1053540": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://vide-greniers.org/evenement/1052686": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://openagenda.com/shotgun/events/chassol-feat-alani-massy": null
+  "https://vide-maisons.org/evenement/1054069": "https://vide-maisons.org/images/theme/12/app.png",
+  "https://openagenda.com/seeticket/events/chassol-feat-alani-6032006": null,
+  "https://openagenda.com/seeticket/events/robinson-khoury-aria-9605253": null,
+  "https://openagenda.com/seeticket/events/henri-texier-essential-quartet-8586827": null
  },
  "tempsForts": {
   "https://www.gometzlechatel.fr/fr/rb/1712076/sortir": {
