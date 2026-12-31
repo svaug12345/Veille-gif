@@ -24834,14 +24834,6 @@
   "7bb5b5f71e16": {
    "g": false
   },
-  "5060e255e02d": {
-   "g": false
-  },
-  "c57e4fdf40af": {
-   "p": "famille",
-   "c": "spectacle",
-   "g": true
-  },
   "d3957bbc0400": {
    "p": "famille",
    "c": "spectacle",
@@ -25714,9 +25706,6 @@
    "c": "spectacle",
    "g": true
   },
-  "dc8041352469": {
-   "g": false
-  },
   "543934d978ed": {
    "p": "adultes",
    "c": "spectacle",
@@ -25741,17 +25730,6 @@
    "p": "famille",
    "c": "spectacle",
    "g": true
-  },
-  "99011033fd7d": {
-   "g": false
-  },
-  "ac91a2e9ae33": {
-   "p": "tous",
-   "c": "brocante",
-   "g": true
-  },
-  "a75a37ec5991": {
-   "g": false
   },
   "0815c530d366": {
    "p": "tous",
@@ -25926,11 +25904,6 @@
    "c": "concert",
    "g": true
   },
-  "6d440398cf64": {
-   "p": "famille",
-   "c": "brocante",
-   "g": true
-  },
   "3d24d32f6b78": {
    "p": "famille",
    "c": "brocante",
@@ -26031,66 +26004,6 @@
    "c": "concert",
    "g": true
   },
-  "5770e6cc5c14": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "9ffc11681fe2": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "a4b26a87bb74": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "480c831641ff": {
-   "p": "tous",
-   "c": "concert",
-   "g": true
-  },
-  "b7788ad926a8": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "cd6499e7a803": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "1958ac1b849a": {
-   "p": "adultes",
-   "c": "conference",
-   "g": true
-  },
-  "998824f67951": {
-   "p": "tous",
-   "c": "atelier",
-   "g": true
-  },
-  "a9f1ab052099": {
-   "p": "adultes",
-   "c": "autre",
-   "g": true
-  },
-  "5d601be3d514": {
-   "p": "tous",
-   "c": "atelier",
-   "g": true
-  },
-  "25d3bcf55a35": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
-  },
-  "e64f64c7eca5": {
-   "p": "famille",
-   "c": "spectacle",
-   "g": true
-  },
   "6c0bb24979dd": {
    "p": "tous",
    "c": "concert",
@@ -26135,9 +26048,6 @@
    "p": "adultes",
    "c": "nature",
    "g": true
-  },
-  "a19aa09e076b": {
-   "g": false
   },
   "3fed00f205d5": {
    "p": "tous",
@@ -26203,9 +26113,6 @@
    "p": "tous",
    "c": "fete",
    "g": true
-  },
-  "641889d435dc": {
-   "g": false
   },
   "1504dc390272": {
    "g": false
@@ -26275,11 +26182,6 @@
   },
   "cee70963afeb": {
    "g": false
-  },
-  "b7856691422a": {
-   "p": "famille",
-   "c": "atelier",
-   "g": true
   },
   "d27d4217b16e": {
    "p": "famille",
@@ -26423,18 +26325,18 @@
   }
  },
  "exempleParis": {
-  "id": "129778",
-  "event_id": 97347,
-  "url": "https://www.paris.fr/evenements/jam-session-jazz-groove-love-par-le-collectif-la-gelule-129778",
-  "title": "Jam Session Jazz, Groove & Love ! / par le collectif La Gélule",
-  "lead_text": "Le rendez-vous Jam Session Groove & Jazz du samedi soir avec le collectif La Gélule !",
-  "description": "<p>La Gélule Jazz Collectif</p><p>« Because Music IS Medicine »</p><p>Pour La Gélule, la musique est un remède, un langage universel et un espace de rencontre. C'est autour de cette philosophie que le collectif s'est officiellement créé en 2022.</p><p>Acteur culturel de la scène parisienne et toulousaine, il est également à l'initiative du ‘Jazz-Club’ et des jam sessions du festival Jazz In Marciac depuis 2017.</p><p>———</p><p>Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !</p><p>// Piano à queue, contrebasse &amp; batterie sur place</p>",
-  "date_start": "2027-02-13T23:00:00+00:00",
-  "date_end": "2027-02-14T01:30:00+00:00",
-  "occurrences": "2027-02-13T23:00:00+02:00_2027-02-13T01:30:00+02:00",
-  "date_description": "Le samedi 13 février 2027<br />de 23h00 à 01h30<br />",
-  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/16/huge-70ef6a709cdd6678405432213095562f.jpeg",
-  "cover_alt": "Jam Session Jazz, Groove & Love ! / par le collectif La Gélule",
+  "id": "128633",
+  "event_id": 96240,
+  "url": "https://www.paris.fr/evenements/the-art-of-falling-shjazz-saint-valentine-au-38riv-jazz-c-128633",
+  "title": "The Art of Falling — Shjazz, Saint-Valentine au 38Riv Jazz C",
+  "lead_text": "« Before you fall in love, il y a ce moment où vous pourriez encore vous éloigner ».",
+  "description": "<p>« Before you fall in love, il y a ce moment où vous pourriez encore vous éloigner. Et puis, vous vous penchez. »</p><p>Dans The Art of Falling, la vocaliste et conteuse Shjazz nous entraîne à travers les multiples nuances de l’amour, de l’excitation d’un premier regard aux complications du désir, jusqu’au courage nécessaire pour ouvrir à nouveau son cœur. Ludique, tendre et parfois amer, ce spectacle mêle des standards de jazz tels que I Fall in Love Too Easily et My Heart Belongs to Daddy à des compositions originales, dont The Affair. Entre les chansons, de courtes histoires personnelles nous font passer de la légèreté d’une flirtation au silence d’une confession.</p><p>Née à Paramaribo et basée à Groningen, Sharon C. Doelwijt se produit sous le nom de Shjazz. Elle mêle standards de jazz, compositions originales et spoken word. Elle a sorti les albums Slowcookin’ et Off the Record, tandis que son prochain projet, R.E.D. – Reason to Exhale Differently, est en préparation. Depuis 2022, elle s’est produite dans plusieurs salles parisiennes, dont le 38Riv, premier lieu à Paris à avoir invité Shjazz.</p><p>Line-up : Sharon Doelwijt : voix ; Laurent Marode : orgue ; David Sauzay : saxophone ; Jesus Vega : batterie</p><p>Le 38Riv Jazz Club est une salle intimiste au cœur du Marais (38 rue de Rivoli, Paris 4e), dédiée au jazz et aux musiques improvisées.</p>",
+  "date_start": "2027-02-14T21:30:00+00:00",
+  "date_end": "2027-02-14T22:30:00+00:00",
+  "occurrences": "2027-02-14T19:30:00+02:00_2027-02-14T20:30:00+02:00;2027-02-14T21:30:00+02:00_2027-02-14T22:30:00+02:00",
+  "date_description": "Le dimanche 14 février 2027<br />de 21h30 à 22h30<br />Le dimanche 14 février 2027<br />de 19h30 à 20h30<br />",
+  "cover_url": "https://cdn.paris.fr/qfapv4/2026/12/01/huge-e989ada710de59afc2d7e69caabb25d9.jpg",
+  "cover_alt": null,
   "cover_credit": null,
   "locations": [
    {
@@ -26445,23 +26347,22 @@
      "sign_language": null,
      "mental": null
     },
-    "address_street": "141 Rue de Tolbiac",
-    "address_zipCode": "75013",
-    "address_details": "Concerts à 19h30 & 21h30\nJam sessions à partir de 22h30\nDu mercredi au samedi de 19h à 2h\nDimanche ateliers & concerts de 15h à 00h\n\nInfos & privatisation\nwww.jassclub.paris\ncontact@jassclub.paris",
-    "address_url": "https://jassclub.paris/",
-    "address_name": "JASS CLUB PARIS",
-    "address_lat_lon": "48.8259553,2.3592185",
-    "location_type": "lieu",
+    "address_street": "38, rue de Rivoli",
+    "address_zipCode": "75004",
+    "address_details": "",
+    "address_name": "38Riv Jazz Club",
+    "address_lat_lon": "48.856427003097,2.3564829781449",
+    "location_type": "address",
     "address_city": "Paris"
    }
   ],
-  "address_name": "JASS CLUB PARIS",
-  "address_street": "141 Rue de Tolbiac",
-  "address_zipcode": "75013",
+  "address_name": "38Riv Jazz Club",
+  "address_street": "38, rue de Rivoli",
+  "address_zipcode": "75004",
   "address_city": "Paris",
   "lat_lon": {
-   "lon": 2.3592185,
-   "lat": 48.8259553
+   "lon": 2.3564829781449,
+   "lat": 48.856427003097
   },
   "pmr": null,
   "blind": null,
@@ -26469,34 +26370,34 @@
   "sign_language": null,
   "mental": null,
   "transport": null,
-  "contact_url": null,
+  "contact_url": "https://38riv.com/",
   "contact_phone": null,
-  "contact_mail": null,
+  "contact_mail": "contact@38riv.com",
   "contact_facebook": null,
   "contact_twitter": null,
   "price_type": "payant",
-  "price_detail": "Musicien·nes : 0 EUR\r\nTarif : 5 EUR",
-  "access_type": "obligatoire",
-  "access_link": "https://billetterie.jassclub.paris/agenda/857-Jam-Session-Jazz-Groove-Love-par-le-collectif-La-Gelule",
-  "access_link_text": "Réserver",
-  "updated_at": "2026-12-16T16:39:22+00:00",
+  "price_detail": "<p>Tarif plein en ligne : 35€</p>",
+  "access_type": "conseillée",
+  "access_link": null,
+  "access_link_text": null,
+  "updated_at": "2026-12-01T14:04:40+00:00",
   "image_couverture": null,
   "programs": null,
   "address_url": null,
   "address_url_text": null,
   "address_text": null,
-  "title_event": "Jam Session Jazz, Groove & Love ! / par le collectif La Gélule",
+  "title_event": "The Art of Falling — Shjazz — Saint-Valentine",
   "audience": "Tout public.",
   "childrens": null,
   "group": "Aucun",
   "locale": "fr",
   "rank": 500,
   "weight": 1,
-  "qfap_tags": "Concert;Festival",
+  "qfap_tags": "Concert",
   "universe_tags": null,
   "event_indoor": 1,
   "event_pets_allowed": 0,
-  "contact_organisation_name": null,
+  "contact_organisation_name": "38Riv",
   "contact_url_text": null,
   "contact_vimeo": null,
   "contact_deezer": null,
@@ -26932,6 +26833,18 @@
   "richebourg": {
    "lat": 48.825,
    "lon": 1.634
+  },
+  "drancy": {
+   "lat": 48.925,
+   "lon": 2.4446
+  },
+  "chaville": {
+   "lat": 48.8091,
+   "lon": 2.191
+  },
+  "ollainville": {
+   "lat": 48.6068,
+   "lon": 2.2204
   }
  },
  "images": {
@@ -26962,7 +26875,6 @@
   "https://www.alentoor.fr/chevreuse/agenda/5989032-expo-entre-les-mondes-a-chevreuse": "https://www.alentoor.fr/photos/classifieds/f7/6e/f76e0d676e10c9311c4e0b80a010c94c3b8ee4f1d27faf755b67254aed96d128-large.jpg",
   "https://www.universite-paris-saclay.fr/evenements/voyage-dans-linvisible-manipulez-la-matiere": "https://www.universite-paris-saclay.fr/sites/default/files/media/agenda/219bf3ad552c4d3cbaa68425a3dafd89.full.image.jpg",
   "https://www.alentoor.fr/verrieres-le-buisson/agenda/6098625-alea-moretti-l-aventure-immersive-a-verrieres-le-buisson": "https://www.alentoor.fr/photos/classifieds/5d/4d/5d4de68ae0b7fd90e10c07a0dd7299e0d4cbf8f6cbe066ece5c29342183d3e7a-large.jpg",
-  "https://www.fest.fr/chateau-de-versailles-jardins-domaine-de-trianon-visite-guidee-transport-2767555.html": null,
   "https://magny-les-hameaux.fr/agenda/ateliers-rap-avec-keurta": "https://magny-les-hameaux.fr/sites/default/files/image/2026-07/flyer-listen-to-this-toussaint.jpg",
   "https://www.lesulis.fr/13-6012/actualites/fiche/programme-des-vacances-de-fin-d-annee.htm": "https://www.lesulis.fr/fileadmin/www.lesulis.fr/MEDIA/Partenaires/IdFMobilites.png",
   "https://www.ville-gif.fr/8-11489/agenda/fiche/club-ludo.htm": "https://www.ville-gif.fr/fileadmin/_processed_/4/f/csm_Club-Ludo02-1600_825a8ad9b9.jpg?&modified_at=1627311045&width=572",
@@ -27099,7 +27011,6 @@
   "https://openagenda.com/fnac-spectacles/events/generation-80-5136035": null,
   "https://openagenda.com/fnac-spectacles/events/revue-de-la-chouette-1299352": null,
   "https://openagenda.com/fnac-spectacles/events/la-voie-de-lecuyere-academie-equestre-de-versailles": null,
-  "https://openagenda.com/fnac-spectacles/events/les-aventures-de-noel-a-la-chouette": null,
   "https://openagenda.com/fnac-spectacles/events/le-parcours-du-roi-chateau-de-versailles": null,
   "https://openagenda.com/fnac-spectacles/events/bertrand-belin-tournee-360802": null,
   "https://www.helloasso.com/associations/mjc-cyrano/evenements/la-methode-1": null,
@@ -27256,7 +27167,6 @@
   "https://www.alentoor.fr/chilly-mazarin/agenda/6556622-brocante-et-vide-grenier": "https://www.alentoor.fr/assets/img/event/default/brocante-medium.jpg",
   "https://www.lesbordsdescenes.fr/cinema/behemoth/": "https://www.lesbordsdescenes.fr/wp-content/uploads/2026/11/unnamed-file-3.jpg",
   "https://www.lesbordsdescenes.fr/cinema/fatherland/": "https://www.lesbordsdescenes.fr/wp-content/uploads/2026/11/unnamed-file-2.jpg",
-  "https://www.alentoor.fr/versailles/agenda/6485518-atelier-gouter-de-noel-au-musee": "https://www.alentoor.fr/photos/classifieds/3d/3b/3d3bb9d5cdd8900e481fb63d5e83f361ee1256e9b34f3257b214d22728762aeb-large.jpg",
   "https://www.alentoor.fr/velizy-villacoublay/agenda/6393023-abd-al-malik": "https://www.alentoor.fr/photos/classifieds/5e/4d/5e4d47e938badd289f76418f687ec33aceaf19576b9e622bbcab4b33a692d74e-large.jpg",
   "https://www.mairie-orsay.fr/agenda/atelier-patisserie-cookies/": "https://www.mairie-orsay.fr/wp-content/uploads/2026/12/cookies.png",
   "https://www.jds.fr/paris/soirees/nouvel-an/diner-soiree-saint-sylvestre-pour-celibataires-pres-de-versailles-1903830_A": "https://www.jds.fr/medias/image/soirees-du-nouvel-an-et-saint-sylvestre-100334-1200-630.webp",
@@ -27293,7 +27203,6 @@
   "https://www.alentoor.fr/versailles/agenda/6521233-eloge-de-l-ombre-photographies-de-yasumichi-morita": "https://www.alentoor.fr/assets/img/event/default/exposition-medium.jpg",
   "https://vide-greniers.org/evenement/483561": "https://vide-greniers.org/images/theme/1/app.png",
   "https://www.alentoor.fr/versailles/agenda/6557278-le-parcours-du-roi-2026": null,
-  "https://vide-greniers.org/evenement/948374/20261230": "https://assets.agenda.org/photo/8/01a24332-c33d-7b91-86e5-66835774ca47.jpg",
   "https://www.alentoor.fr/versailles/agenda/6376374-le-costume-a-versailles-au-xviiie-siecle-de-la-parure-a-la-loque": "https://www.alentoor.fr/photos/classifieds/ac/8e/ac8e2626ba9beca701eee46f618b4f13cfbe1aeb97a6dad37ea6af7e171c61bc-large.jpg",
   "https://vide-greniers.org/evenement/1051681/20270105": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/299628/20270105": "https://vide-greniers.org/images/theme/1/app.png",
@@ -27322,18 +27231,27 @@
   "https://vide-greniers.org/evenement/1052890": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1052740": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1053268": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://www.bures-sur-yvette.fr/carnaval-de-bures/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/carnaval.jpg",
-  "https://www.bures-sur-yvette.fr/chasse-aux-oeufs-2025/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2025/02/chasse-aux-oeufs-2025-bann.jpg",
-  "https://www.bures-sur-yvette.fr/les-21-kilometres-de-lyvette-edition-2026/": "https://www.bures-sur-yvette.fr/wp-content/uploads/2026/03/21KMYvette2026Banner.jpg",
   "https://vide-maisons.org/evenement/1054069": "https://vide-maisons.org/images/theme/12/app.png",
-  "https://openagenda.com/seeticket/events/chassol-feat-alani-6032006": null,
   "https://openagenda.com/seeticket/events/robinson-khoury-aria-9605253": null,
   "https://openagenda.com/seeticket/events/henri-texier-essential-quartet-8586827": null,
   "https://vide-greniers.org/evenement/1049911": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/516283": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1052686": "https://vide-greniers.org/images/theme/1/app.png",
   "https://vide-greniers.org/evenement/1053272": "https://vide-greniers.org/images/theme/1/app.png",
-  "https://vide-greniers.org/evenement/1053540": "https://vide-greniers.org/images/theme/1/app.png"
+  "https://vide-greniers.org/evenement/1053540": "https://vide-greniers.org/images/theme/1/app.png",
+  "https://vide-maisons.org/evenement/1051447": "https://vide-maisons.org/images/theme/12/app.png",
+  "https://www.offi.fr/theatre/les-gemeaux-2384/le-canard-sauvage-107391.html": "https://files.offi.fr/programmation/3312319/images/1000/2148bd06c5e97ce4d40787f05500b170.jpg",
+  "https://www.offi.fr/theatre/les-gemeaux-2384/berengere-fournier-et-samuel-faccioli-vivarium-107392.html": "https://files.offi.fr/programmation/3312320/images/1000/8fe2d09c8a3474fe67d9de4a27d1ba28.jpg",
+  "https://www.offi.fr/theatre/les-gemeaux-2384/photons-x-claire-lamothe-etats-de-nuit-107390.html": "https://files.offi.fr/programmation/3312318/images/1000/599f2cf5356b3d1d5cc32850a5cdac8e.jpg",
+  "https://www.offi.fr/theatre/les-gemeaux-2384/chiens-102224.html": "https://files.offi.fr/programmation/3312324/images/1000/db13731d7534e2dd0a8b0590feea3000.jpg",
+  "https://openagenda.com/shotgun/events/chassol-feat-alani-massy": null,
+  "https://www.offi.fr/theatre/les-gemeaux-2384/le-motel-des-destins-croises-107258.html": "https://files.offi.fr/programmation/3312328/images/1000/b3a5ed32001eabaa0ffe8f0a91447ba4.jpg",
+  "https://www.alentoor.fr/ollainville-91/agenda/6446714-dark-revenges-live-a-cote-lac": "https://www.alentoor.fr/photos/classifieds/30/1c/301c72db3dd4827953446dab7f200ea3ccee8af1506e8c7522b07640276c150c-large.jpg",
+  "https://openagenda.com/fnac-spectacles/events/booder-ah-lecole-tournee-9280715": null,
+  "https://www.offi.fr/concerts/les-gemeaux-2384/leon-phal-3312756.html": "https://files.offi.fr/lieu/2384/images/1000/48cd59f03d41a7574d9d504f95e4c564.png",
+  "https://www.ville-st-remy-chevreuse.fr/evenement/entretien-litteraire-et-musical/": "https://www.ville-st-remy-chevreuse.fr/wp-content/uploads/2026/09/LIRENVAL-copie-752x497.jpg",
+  "https://paul-b.fr/evenements/apero-boum/": "https://paul-b.fr/wp-content/uploads/2026/07/Design-sans-titre-15.png",
+  "https://www.saclay.fr/agenda/rien/": "https://www.saclay.fr/wp-content/uploads/2026/08/Rien.jpg"
  },
  "tempsForts": {
   "https://www.gometzlechatel.fr/fr/rb/1712076/sortir": {
